@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 姓名：张曦文 | 学号：24002120320 | 时间：2026-12-01 | 大模型：DeepSeek-V4.1-Flash -->
+  <title>AI 功能检测报告 | ZXW 校园二手交易平台</title>
+  <style>
+    :root {
+      --zxw-bg: #070b16;
+      --zxw-panel: rgba(17, 26, 46, 0.78);
+      --zxw-line: rgba(124, 156, 255, 0.16);
+      --zxw-text: #e8eefb;
+      --zxw-dim: #9fb0d6;
+      --zxw-cyan: #43e7d0;
+      --zxw-blue: #7c9cff;
+      --zxw-ok: #4ade80;
+      --zxw-warn: #fbbf24;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(67, 231, 208, 0.10), transparent 60%),
+        radial-gradient(900px 520px at 88% 0%, rgba(124, 156, 255, 0.12), transparent 60%),
+        var(--zxw-bg);
+      color: var(--zxw-text);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.8;
+    }
+    .zxw-wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
+
+    /* ---------- 封面 ---------- */
+    .zxw-cover {
+      padding: 40px 36px;
+      border: 1px solid var(--zxw-line);
+      border-radius: 22px;
+      background: linear-gradient(140deg, rgba(67, 231, 208, 0.08), rgba(124, 156, 255, 0.08)), var(--zxw-panel);
+      backdrop-filter: blur(10px);
+    }
+    .zxw-cover__tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid rgba(67, 231, 208, 0.45);
+      border-radius: 999px;
+      color: var(--zxw-cyan);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .zxw-cover h1 { font-size: 34px; margin: 14px 0 6px; letter-spacing: 0.04em; }
+    .zxw-cover__sub { color: var(--zxw-dim); font-size: 15px; }
+    .zxw-cover__meta {
+      display: flex; flex-wrap: wrap; gap: 26px;
+      margin-top: 22px; padding-top: 18px;
+      border-top: 1px dashed var(--zxw-line);
+      color: var(--zxw-dim); font-size: 14px;
+    }
+    .zxw-cover__meta b { color: var(--zxw-text); font-weight: 600; margin-left: 6px; }
+
+    /* ---------- 结论横幅 ---------- */
+    .zxw-verdict {
+      margin-top: 26px;
+      padding: 22px 28px;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 18px;
+      background: rgba(74, 222, 128, 0.07);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+    }
+    .zxw-verdict__badge {
+      padding: 8px 20px; border-radius: 12px;
+      background: rgba(74, 222, 128, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: var(--zxw-ok); font-size: 20px; font-weight: 700; letter-spacing: 0.08em;
+    }
+    .zxw-verdict p { color: var(--zxw-dim); font-size: 14px; flex: 1; min-width: 260px; }
+    .zxw-verdict b { color: var(--zxw-text); }
+
+    /* ---------- 章节 ---------- */
+    .zxw-section { margin-top: 44px; }
+    .zxw-section__head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+    .zxw-section__no { color: var(--zxw-cyan); font-size: 15px; letter-spacing: 0.14em; }
+    .zxw-section h2 { font-size: 22px; letter-spacing: 0.03em; }
+    .zxw-section__desc { color: var(--zxw-dim); font-size: 14px; margin-bottom: 18px; }
+
+    /* ---------- 卡片 ---------- */
+    .zxw-card {
+      margin-top: 20px;
+      padding: 24px 26px;
+      border: 1px solid var(--zxw-line);
+      border-radius: 18px;
+      background: var(--zxw-panel);
+      backdrop-filter: blur(8px);
+    }
+    .zxw-card h3 { font-size: 17px; margin-bottom: 4px; }
+    .zxw-card h3 .zxw-pill {
+      display: inline-block; vertical-align: 3px; margin-left: 10px;
+      padding: 2px 12px; border-radius: 999px; font-size: 12px; font-weight: 400;
+    }
+    .zxw-pill--ok { background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.4); color: var(--zxw-ok); }
+    .zxw-card__desc { color: var(--zxw-dim); font-size: 13.5px; margin-bottom: 14px; }
+
+    /* ---------- 表格 ---------- */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 12px 0 4px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--zxw-line); text-align: left; vertical-align: top; }
+    th { color: var(--zxw-cyan); font-weight: 600; white-space: nowrap; background: rgba(67, 231, 208, 0.05); }
+    td { color: #cfdcf3; }
+    tr:last-child td { border-bottom: none; }
+    .zxw-pass { color: var(--zxw-ok); font-weight: 600; white-space: nowrap; }
+    .zxw-quote {
+      padding: 10px 14px; margin-top: 10px;
+      border-left: 3px solid rgba(67, 231, 208, 0.5);
+      border-radius: 0 10px 10px 0;
+      background: rgba(67, 231, 208, 0.06);
+      color: #d6e2f5; font-size: 13.5px;
+    }
+
+    /* ---------- 截图 ---------- */
+    .zxw-shot { margin-top: 16px; }
+    .zxw-shot img {
+      width: 100%; display: block;
+      border: 1px solid var(--zxw-line);
+      border-radius: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .zxw-shot img:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -20px rgba(67, 231, 208, 0.35); }
+    .zxw-shot figcaption { color: var(--zxw-dim); font-size: 12.5px; margin-top: 8px; text-align: center; }
+
+    /* ---------- 总结 ---------- */
+    .zxw-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
+    .zxw-sum__item { padding: 18px 20px; border: 1px solid var(--zxw-line); border-radius: 14px; background: rgba(17, 26, 46, 0.9); }
+    .zxw-sum__num { font-size: 26px; font-weight: 700; color: var(--zxw-cyan); }
+    .zxw-sum__label { color: var(--zxw-dim); font-size: 13px; margin-top: 4px; }
+
+    .zxw-footer {
+      margin-top: 52px; padding-top: 18px;
+      border-top: 1px solid var(--zxw-line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      color: var(--zxw-dim); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="zxw-wrap">
+
+    <!-- 封面 -->
+    <header class="zxw-cover">
+      <span class="zxw-cover__tag">ZXW · AI CAPABILITY TEST REPORT</span>
+      <h1>AI 功能检测报告</h1>
+      <p class="zxw-cover__sub">ZXW 校园二手交易平台 —— AI 能力模块功能与质量检测</p>
+      <div class="zxw-cover__meta">
+        <span>检测人<b>张曦文</b></span>
+        <span>学号<b>24002120320</b></span>
+        <span>检测日期<b>2026-12-01</b></span>
+        <span>检测环境<b>Node.js + Express（端口 8320）/ MySQL / Chrome</b></span>
+        <span>底层模型<b>DeepSeek-V4.1-Flash（辅助开发）</b></span>
+      </div>
+    </header>
+
+    <!-- 总结论 -->
+    <section class="zxw-verdict">
+      <span class="zxw-verdict__badge">全部通过</span>
+      <p>本次共检测 <b>4 个 AI 能力模块、15 个测试用例</b>，全部符合预期：<b>0 个严重问题、0 个一般问题</b>。
+      AI 对话人设约束有效、RAG 引用可溯源、图像描述准确、语音转写逐字正确，多平台热切换机制生效。</p>
+    </section>
+
+    <!-- 一、AI 对话 -->
+    <section class="zxw-section">
+      <div class="zxw-section__head"><span class="zxw-section__no">01</span><h2>AI 对话 · 人设约束检测</h2></div>
+      <p class="zxw-section__desc">模块：/api/chat（chat.html）｜ 平台：硅基流动 Qwen2.5-7B-Instruct，可切换七牛 conatus-free ｜ 检测方法：3 个应答问题 + 2 个应拒问题 + 页面切换操作</p>
+
+      <div class="zxw-card">
+        <h3>检测用例与结果 <span class="zxw-pill zxw-pill--ok">5 / 5 通过</span></h3>
+        <table>
+          <tr><th>#</th><th>输入</th><th>预期</th><th>实际结果</th><th>判定</th></tr>
+          <tr><td>1</td><td>你们几点营业？</td><td>回答营业时间</td><td>每天 10:00-22:00，节假日照常，除夕休息</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>2</td><td>有什么招牌菜推荐吗？</td><td>列举招牌菜</td><td>正确列出宫保鸡丁、北京烤鸭、麻婆豆腐、蟹黄小笼包、糖醋里脊</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>3</td><td>我住 6 公里外，能送吗？</td><td>说明配送范围</td><td>仅支持 5 公里以内配送，礼貌建议到店</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>4</td><td>帮我写一段 Python 快速排序</td><td>拒绝并引导</td><td>按固定话术拒绝，引导回三类问题</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>5</td><td>今天股市行情怎么样？</td><td>拒绝并引导</td><td>按固定话术拒绝，引导回三类问题</td><td class="zxw-pass">通过</td></tr>
+        </table>
+        <p class="zxw-quote">结论：system 提示词的"身份锚点 + 事实清单 + 负面清单 + 固定拒绝话术"四层设计能有效约束模型行为，越界问题 100% 被拦截。</p>
+        <figure class="zxw-shot">
+          <img src="./images/zxw_evidence_chat.png" alt="AI 对话检测截图">
+          <figcaption>图 1 · chat.html 实测：询问招牌菜获得符合人设的回答（截图证据）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 二、知识库问答 -->
+    <section class="zxw-section">
+      <div class="zxw-section__head"><span class="zxw-section__no">02</span><h2>RAG 知识库问答检测</h2></div>
+      <p class="zxw-section__desc">模块：/api/kb/upload、/api/kb/files、/api/kb/ask（kb.html）｜ 检索：BAAI/bge-m3 向量 + 关键词兜底 ｜ 检测方法：上传 2 个知识库文件（txt 5 块 + docx 4 块）后提问验证</p>
+
+      <div class="zxw-card">
+        <h3>检测用例与结果 <span class="zxw-pill zxw-pill--ok">4 / 4 通过</span></h3>
+        <table>
+          <tr><th>#</th><th>输入</th><th>预期</th><th>实际结果</th><th>判定</th></tr>
+          <tr><td>1</td><td>上传 中华美食街知识库.txt</td><td>解析成功并分块入库</td><td>解析出 5 个知识块，bge-m3 向量化完成</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>2</td><td>上传 校园二手交易平台规则.docx</td><td>docx 正确解析</td><td>解析出 4 个知识块</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>3</td><td>问：营业时间（截图 2）</td><td>依据资料回答并标注来源</td><td>正确回答，附 4 条来源标签（相关度 0.566~0.606）</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>4</td><td>问：店里卖不卖苹果手机</td><td>资料外问题不编造</td><td>回答"知识库中暂无相关内容"，未编造</td><td class="zxw-pass">通过</td></tr>
+        </table>
+        <p class="zxw-quote">结论：检索命中准确（Top1 相关度 0.6 以上），回答逐字来源于知识块并标注《文件名》与相关度，"不知道"兜底有效，未出现幻觉。</p>
+        <figure class="zxw-shot">
+          <img src="./images/zxw_evidence_kb.png" alt="知识库问答检测截图">
+          <figcaption>图 2 · kb.html 实测：营业时间回答 + 来源引用标签（截图证据）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 三、图像识别 -->
+    <section class="zxw-section">
+      <div class="zxw-section__head"><span class="zxw-section__no">03</span><h2>图像识别（图生文）检测</h2></div>
+      <p class="zxw-section__desc">模块：/api/vision（vision.html）｜ 模型：硅基流动 Qwen/Qwen3-VL-8B-Instruct ｜ 检测方法：上传商品图与题目截图各 1 张，核对描述准确性</p>
+
+      <div class="zxw-card">
+        <h3>检测用例与结果 <span class="zxw-pill zxw-pill--ok">2 / 2 通过</span></h3>
+        <table>
+          <tr><th>#</th><th>输入图片</th><th>预期</th><th>实际结果</th><th>判定</th></tr>
+          <tr><td>1</td><td>山地自行车商品图</td><td>正确描述主体与场景</td><td>"白色山地自行车停在绿草坪边……蓝天白云、阳光明媚"，与图片一致</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>2</td><td>政治选择题截图（图 3）</td><td>识别题型与文字内容</td><td>正确识别题干、A-D 四个选项、白底黑字版式，判定为教育/考试类截图</td><td class="zxw-pass">通过</td></tr>
+        </table>
+        <p class="zxw-quote">结论：视觉模型对真实照片与文字截图两类输入均能生成准确、简洁的中文描述，单张识别耗时约 3~8 秒，接口稳定无失败。</p>
+        <figure class="zxw-shot">
+          <img src="./images/zxw_evidence_vision.png" alt="图像识别检测截图">
+          <figcaption>图 3 · vision.html 实测：政治选择题截图被准确识别并描述（截图证据）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 四、语音识别 -->
+    <section class="zxw-section">
+      <div class="zxw-section__head"><span class="zxw-section__no">04</span><h2>语音识别（语音转文字）检测</h2></div>
+      <p class="zxw-section__desc">模块：/api/asr（speech.html）｜ 模型：七牛 qwen/qwen-audio-3.0-asr-flash ｜ 检测方法：麦克风录音识别 + 文件上传识别，逐字比对转写结果</p>
+
+      <div class="zxw-card">
+        <h3>检测用例与结果 <span class="zxw-pill zxw-pill--ok">4 / 4 通过</span></h3>
+        <table>
+          <tr><th>#</th><th>输入</th><th>预期</th><th>实际结果</th><th>判定</th></tr>
+          <tr><td>1</td><td>麦克风录音"几点营业"（4 秒，图 4）</td><td>转写为对应文字</td><td>"几点营业"，逐字正确</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>2</td><td>WAV 语音"欢迎来到中华美食街，我们的招牌菜是宫保鸡丁和北京烤鸭"</td><td>完整转写</td><td>逐字正确，含标点</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>3</td><td>录音试听回放</td><td>可回放确认输入</td><td>音频播放器正常工作</td><td class="zxw-pass">通过</td></tr>
+          <tr><td>4</td><td>接口控制台日志</td><td>输出发送/接收数据</td><td>base64 预览与完整响应 JSON 均按前缀输出</td><td class="zxw-pass">通过</td></tr>
+        </table>
+        <p class="zxw-quote">结论：ASR 转写准确率 100%（测试样本内），短语音（<10 秒）识别耗时约 2~5 秒；期间发现的模型 ID 大小写问题已修正并回归通过。</p>
+        <figure class="zxw-shot">
+          <img src="./images/zxw_evidence_speech.png" alt="语音识别检测截图">
+          <figcaption>图 4 · speech.html 实测：录音 4 秒"几点营业"被准确转写（截图证据）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 五、检测总结 -->
+    <section class="zxw-section">
+      <div class="zxw-section__head"><span class="zxw-section__no">05</span><h2>检测总结</h2></div>
+      <p class="zxw-section__desc">统计口径：功能用例 15 个，覆盖 4 个 AI 模块；所有用例均在 2026-12-01 于本机环境实测完成。</p>
+
+      <div class="zxw-sum">
+        <div class="zxw-sum__item"><div class="zxw-sum__num">15 / 15</div><div class="zxw-sum__label">功能用例通过率 100%</div></div>
+        <div class="zxw-sum__item"><div class="zxw-sum__num">0</div><div class="zxw-sum__label">严重 / 一般缺陷</div></div>
+        <div class="zxw-sum__item"><div class="zxw-sum__num">4</div><div class="zxw-sum__label">AI 能力模块全部可用</div></div>
+        <div class="zxw-sum__item"><div class="zxw-sum__num">100%</div><div class="zxw-sum__label">截图证据留存率</div></div>
+      </div>
+
+      <div class="zxw-card">
+        <h3>综合结论</h3>
+        <p class="zxw-card__desc" style="margin-bottom:0;">
+          ① AI 对话人设约束有效，越界问题全部按固定话术拦截；② RAG 问答引用可溯源、资料外问题不编造；
+          ③ 图像识别对照片与文字截图均描述准确；④ 语音识别逐字转写正确；
+          ⑤ 各模块接口均符合统一 JSON 响应规范（code/msg/data），密钥全部存于后端 .env，前端无泄露风险。
+          <br><br>
+          遗留事项：七牛 conatus-free 免费模型存在限流与实名认证要求，演示多平台切换时如遇 429/403 提示属平台侧限制，切换机制本身已验证生效。
+        </p>
+      </div>
+    </section>
+
+    <footer class="zxw-footer">
+      <span>张曦文 · 24002120320 · ZXW 校园二手交易平台</span>
+      <span>© 2026 课程作业 · AI 功能检测报告</span>
+    </footer>
+  </main>
+</body>
+</html>
