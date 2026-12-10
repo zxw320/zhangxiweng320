@@ -8,7 +8,15 @@ var zxwDemoMode = false;
 
 function zxwLoadCaptcha() {
   zxwRequest('/api/user/captcha').then(function (result) {
-    if (!result || result.code !== 0) return;
+    if (!result || result.code !== 0) {
+      console.error('验证码加载失败：', result);
+      // 演示模式回退：验证码接口不可用时隐藏验证码行，任意输入即可注册
+      zxwDemoMode = true;
+      var field = document.getElementById('zxwCaptchaField');
+      if (field) field.style.display = 'none';
+      console.log('验证码不可用，已切换演示注册：任意输入即可注册');
+      return;
+    }
     if (result.data && result.data.demo) {
       // 演示模式：隐藏验证码输入框，任意输入即可注册
       zxwDemoMode = true;

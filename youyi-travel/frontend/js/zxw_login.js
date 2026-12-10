@@ -10,6 +10,11 @@ function zxwLoadCaptcha() {
   zxwRequest('/api/user/captcha').then(function (result) {
     if (!result || result.code !== 0) {
       console.error('验证码加载失败：', result);
+      // 演示模式回退：验证码接口不可用时隐藏验证码行，任意用户名密码均可登录
+      zxwDemoMode = true;
+      var field = document.getElementById('zxwCaptchaField');
+      if (field) field.style.display = 'none';
+      console.log('验证码不可用，已切换演示登录：任意输入即可登录');
       return;
     }
     if (result.data && result.data.demo) {

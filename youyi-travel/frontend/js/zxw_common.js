@@ -15,14 +15,46 @@ function zxwResUrl(path) {
   return path;
 }
 
+// 演示模式判定：localStorage 强制开启，或 /api/health 探测失败后自动开启
+function zxwIsDemoMode() {
+  return localStorage.getItem('zxw_demo_mode') === '1' ||
+    (typeof zxwDemoApi !== 'undefined' && zxwDemoApi.isOffline());
+}
+
+// 演示数据回退：请求失败且接口路径命中演示数据映射时返回 {code:0,msg:'演示数据',data:...}
+function zxwDemoTry(url, options) {
+  if (typeof zxwDemoApi === 'undefined') return null;
+  var demo = zxwDemoApi.response(url, options);
+  if (demo) {
+    // 本次请求失败说明后端不可用，置全局标志，后续请求直接走演示数据
+    zxwDemoApi.goOffline();
+    console.log('演示模式返回数据：', url, demo);
+  }
+  return demo;
+}
+
 // 统一的请求封装：服务器返回的数据和错误信息输出到浏览器控制台
+// 纯静态部署（GitHub Pages）时请求失败自动回退内置演示数据，页面功能不中断
 function zxwRequest(url, options) {
-  if (zxwApiBase && String(url).charAt(0) === '/') url = zxwApiBase + url;
+  var rawUrl = String(url);
+  if (zxwApiBase && rawUrl.charAt(0) === '/') url = zxwApiBase + rawUrl;
+
+  // 已确认离线（或手动开启演示模式）：直接返回演示数据，不再发起网络请求
+  if (zxwIsDemoMode()) {
+    var demo0 = zxwDemoTry(rawUrl, options);
+    return Promise.resolve(demo0);
+  }
+
   return fetch(url, options)
     .then(function (response) {
       return response.json();
     })
     .then(function (result) {
+      // 响应非 {code,msg,data} 结构且命中演示映射时回退演示数据
+      if (!(result && typeof result === 'object' && typeof result.code === 'number' && typeof result.msg === 'string')) {
+        var demo1 = zxwDemoTry(rawUrl, options);
+        if (demo1) return demo1;
+      }
       // 输出服务器返回的数据到控制台
       console.log('服务器返回数据：', result);
       return result;
@@ -30,6 +62,9 @@ function zxwRequest(url, options) {
     .catch(function (error) {
       // 输出错误信息到控制台
       console.error('请求出错：', error);
+      // GitHub Pages 上 404 HTML 会使 response.json() 解析失败走到这里，回退演示数据
+      var demo2 = zxwDemoTry(rawUrl, options);
+      if (demo2) return demo2;
       return null;
     });
 }
