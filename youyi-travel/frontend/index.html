@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>逸游旅行 - 首页 | 张曦文 24002120320</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：首页（1:1 复刻携程 App 首页截图：蓝渐变头部 + 白卡宫格 + 搜索框 + 热门标签 + 功能卡 + 促销卡 + 底部 Tab 栏）
+  -->
+  <link rel="stylesheet" href="css/zxw_app.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <div class="zxw-app">
+    <!-- 蓝渐变头部：logo + 会员/积分徽章，内嵌 canvas 粒子动画 -->
+    <header class="zxw-app-header zxw-head-tall">
+      <canvas id="zxwBgCanvas"></canvas>
+      <div class="zxw-head-row">
+        <a class="zxw-app-logo" href="index.html"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+        <div class="zxw-head-badges">
+          <span class="zxw-head-badge"><span>🛡️</span><b id="zxwVipName">普通会员</b></span>
+          <span class="zxw-head-badge zxw-gold"><span>🪙</span><b>积分</b></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 白色主卡片：图标宫格 + 搜索框 + 热门标签 + 功能小卡 + 促销大卡 -->
+    <main class="zxw-app-main">
+      <!-- 第一行宫格（带彩色渐变底） -->
+      <div class="zxw-icon-grid">
+        <a class="zxw-tile" href="hotel-list.html"><span class="zxw-tile-icon zxw-grad-hotel">🏨</span>酒店</a>
+        <a class="zxw-tile" href="community.html"><span class="zxw-tile-icon zxw-grad-guide">🏞️</span>攻略·景点</a>
+        <a class="zxw-tile" href="hotel-list.html?keyword=海景"><span class="zxw-tile-icon zxw-grad-flight">✈️</span>机票</a>
+        <a class="zxw-tile" href="itinerary.html"><span class="zxw-tile-icon zxw-grad-train">🚄</span>火车票</a>
+        <a class="zxw-tile" href="rag.html"><span class="zxw-tile-icon zxw-grad-trip">🌴</span>旅游/定制</a>
+      </div>
+      <!-- 第二行宫格（彩色图标 + 白底） -->
+      <div class="zxw-icon-grid" style="margin-top:12px">
+        <a class="zxw-tile zxw-tile2" href="hotel-list.html?category=民宿"><span class="zxw-tile-icon">🏠</span>民宿·客栈</a>
+        <a class="zxw-tile zxw-tile2" href="vision.html"><span class="zxw-tile-icon">🎫</span>门票·玩乐</a>
+        <a class="zxw-tile zxw-tile2" href="hotel-list.html?keyword=接送"><span class="zxw-tile-icon">🚕</span>接送机/包车</a>
+        <a class="zxw-tile zxw-tile2" href="hotel-list.html?keyword=租车"><span class="zxw-tile-icon">🚗</span>租车</a>
+        <a class="zxw-tile zxw-tile2" href="community.html"><span class="zxw-tile-icon">👬</span>跟团·拼小团</a>
+      </div>
+
+      <!-- +14 个更多产品：点开显示全站页面入口 -->
+      <button class="zxw-more-pill" onclick="zxwToggleAllGrid()">
+        <span class="zxw-mini-icons">🚌 🚲 🚢 💰</span> +14个更多产品
+      </button>
+      <!-- 全站页面入口宫格（作业要求：首页主体含全部页面超链接导航） -->
+      <div class="zxw-all-grid" id="zxwAllGrid">
+        <a class="zxw-all-tile" href="hotel-list.html"><span>🛏️</span>酒店列表</a>
+        <a class="zxw-all-tile" href="hotel-list.html"><span>🖼️</span>酒店详情</a>
+        <a class="zxw-all-tile" href="community.html"><span>🪐</span>旅行社区</a>
+        <a class="zxw-all-tile" href="messages.html"><span>💬</span>我的消息</a>
+        <a class="zxw-all-tile" href="itinerary.html"><span>📅</span>行程规划</a>
+        <a class="zxw-all-tile" href="profile.html"><span>👤</span>个人中心</a>
+        <a class="zxw-all-tile" href="ai-chat.html"><span>🤖</span>AI 助手</a>
+        <a class="zxw-all-tile" href="rag.html"><span>📚</span>RAG 知识库</a>
+        <a class="zxw-all-tile" href="harness.html"><span>🧾</span>评论结构化</a>
+        <a class="zxw-all-tile" href="vision.html"><span>📷</span>拍照识景点</a>
+        <a class="zxw-all-tile" href="admin.html"><span>🛠️</span>后台管理</a>
+        <a class="zxw-all-tile" href="database.html"><span>🗄️</span>数据库连接</a>
+        <a class="zxw-all-tile" href="login.html"><span>🔑</span>登录</a>
+        <a class="zxw-all-tile" href="register.html"><span>📝</span>注册</a>
+      </div>
+
+      <!-- 搜索框 + 旅游地图 -->
+      <div class="zxw-app-search-row">
+        <div class="zxw-app-search">
+          <input type="text" id="zxwSearchInput" placeholder="桔子酒店(南京德基广场新街..."
+                 onkeydown="zxwSearchKey(event)" value="桔子酒店(南京德基广场新街口店)">
+          <button class="zxw-search-btn" onclick="zxwSearch()">🔍</button>
+        </div>
+        <a class="zxw-map-entry" href="vision.html"><span>📍</span>旅游地图</a>
+      </div>
+
+      <!-- 热门标签 -->
+      <div class="zxw-hot-tags">
+        <a class="zxw-hot-tag" onclick="zxwSearchCity('南京')">南京</a>
+        <a class="zxw-hot-tag" onclick="zxwSearchCity('南京')">南京酒店</a>
+        <a class="zxw-hot-tag" onclick="zxwSearchCity('大连')">大连</a>
+        <a class="zxw-hot-tag" onclick="zxwSearchKeyword('亚朵')">亚朵酒店</a>
+        <a class="zxw-hot-tag" onclick="zxwSearchKeyword('汉庭')">汉庭酒店</a>
+      </div>
+
+      <!-- 五个功能小卡 -->
+      <div class="zxw-mini-grid">
+        <a class="zxw-mini-card zxw-m1" href="hotel-list.html"><span>🏷️</span>特价/直播</a>
+        <a class="zxw-mini-card zxw-m2" href="community.html"><span>🎵</span>演出/展览</a>
+        <a class="zxw-mini-card zxw-m3" href="itinerary.html"><span>🧭</span>行程规划</a>
+        <a class="zxw-mini-card zxw-m4" href="community.html"><span>🔥</span>旅行热点</a>
+        <a class="zxw-mini-card zxw-m5" href="harness.html"><span>🏅</span>逸游榜</a>
+      </div>
+
+      <!-- 双列大促销卡 -->
+      <div class="zxw-promo-grid">
+        <a class="zxw-promo-card" href="hotel-list.html">
+          <img src="images/hotel-resort.jpg" alt="BOSS直播间">
+          <span class="zxw-promo-ribbon">逸游BOSS直播间</span>
+          <span class="zxw-promo-live">● 直播中</span>
+          <div class="zxw-promo-title"><b id="zxwPromoHotel">宁波万豪万怡新开业！</b><span>畅泡1200平米沐野之泉 <i class="zxw-arrow-fire">➤</i></span></div>
+        </a>
+        <a class="zxw-promo-card" href="hotel-list.html?city=南京">
+          <img src="images/city-palace.jpg" alt="南京旅游天花板">
+          <div class="zxw-promo-cn">南京</div>
+          <div class="zxw-promo-sub"># 旅游天花板 #</div>
+        </a>
+      </div>
+
+      <!-- 猜你喜欢：来自后端真实酒店数据 -->
+      <div class="zxw-sec-head"><b>猜你喜欢</b><a href="hotel-list.html">更多酒店 ›</a></div>
+      <div class="zxw-hotel-scroll" id="zxwHotelScroll">
+        <p class="zxw-loading-tip">正在加载推荐酒店…</p>
+      </div>
+    </main>
+
+    <!-- 悬浮问 AI 按钮 -->
+    <a class="zxw-fab-ai" href="ai-chat.html">🤖 问AI或按住说话</a>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zxw-tabbar">
+      <a class="zxw-tab zxw-on" href="index.html"><span class="zxw-iconfont zxw-icon-home"></span>首页</a>
+      <a class="zxw-tab" href="messages.html"><span class="zxw-iconfont zxw-icon-message"></span>消息<i class="zxw-tab-dot">1</i></a>
+      <a class="zxw-tab" href="community.html"><span class="zxw-iconfont zxw-icon-footprint"></span>社区</a>
+      <a class="zxw-tab" href="itinerary.html"><span class="zxw-iconfont zxw-icon-todo"></span>行程</a>
+      <a class="zxw-tab" href="profile.html"><span class="zxw-iconfont zxw-icon-user"></span>我的</a>
+    </nav>
+  </div>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_index.js"></script>
+</body>
+</html>

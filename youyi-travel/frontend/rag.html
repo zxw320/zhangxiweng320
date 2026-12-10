@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG 知识库 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：方向二：知识库文件上传解析 + 检索问答（带引用来源）
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_ai_lab.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="ai-chat.html">AI 助手</a>
+        <a href="rag.html" class="zxw-active">知识库</a>
+        <a href="harness.html">评论分析</a>
+        <a href="vision.html">识景点</a>
+        <a href="admin.html">后台管理</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-page-head">
+    <h1><span class="zxw-iconfont zxw-icon-footprint"></span> RAG 旅行知识库</h1>
+    <p>上传攻略文档 → 自动切分入库 → 检索增强问答（带引用来源）</p>
+  </div>
+
+  <div class="zxw-chat-wrap">
+    <!-- 上传区 -->
+    <div class="zxw-upload-zone" id="zxwUploadZone">
+      <span class="zxw-iconfont zxw-icon-todo"></span>
+      <p style="margin-top:6px">点击选择或拖拽 .txt / .md / .json 文件到此处（≤200KB）</p>
+      <input type="file" id="zxwFileInput" accept=".txt,.md,.json" style="display:none">
+    </div>
+
+    <!-- 已上传文件列表 -->
+    <div class="zxw-result-card" style="margin-top:16px">
+      <h3>知识库文档（<span id="zxwFileCount">0</span> 篇）</h3>
+      <div id="zxwFileList" style="margin-top:8px"></div>
+    </div>
+
+    <!-- 问答区 -->
+    <div style="margin-top:18px">
+      <div class="zxw-chat-input">
+        <input type="text" id="zxwRagQuestion" placeholder="基于知识库提问，如：西湖十景有哪些？"
+               style="flex:1;padding:12px 18px;border:1px solid #dfe5ee;border-radius:14px;font-size:14px;outline:none" onkeydown="if(event.key==='Enter')zxwRagQuery()">
+        <button class="zxw-btn zxw-btn-accent" id="zxwRagBtn" onclick="zxwRagQuery()">提 问</button>
+      </div>
+      <div id="zxwRagResult"></div>
+    </div>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_rag.js"></script>
+</body>
+</html>

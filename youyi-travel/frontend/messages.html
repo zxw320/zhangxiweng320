@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>消息 - 逸游旅行 | 张曦文 24002120320</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：消息页（1:1 复刻携程 App 消息页截图：快捷入口圆卡 + 消息列表 + 底部 Tab 栏）
+  -->
+  <link rel="stylesheet" href="css/zxw_app.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <div class="zxw-app">
+    <!-- 浅蓝顶栏：标题 + 客服/设置 -->
+    <header class="zxw-sub-head zxw-sub-blue">
+      <div class="zxw-sub-row">
+        <span class="zxw-sub-action zxw-ghost"></span>
+        <div class="zxw-sub-title" id="zxwMsgTitle">消息(1)</div>
+        <div class="zxw-sub-actions">
+          <a class="zxw-sub-action" href="ai-chat.html"><span class="zxw-iconfont zxw-icon-user"></span>客服</a>
+          <a class="zxw-sub-action" href="profile.html"><span class="zxw-iconfont zxw-icon-todo"></span>设置</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 快捷入口卡：订单出行 / 互动消息 / 账户通知 / 会员服务 -->
+    <div class="zxw-quick-card">
+      <a class="zxw-quick-item" href="itinerary.html"><span class="zxw-q-blue">📋</span>订单出行</a>
+      <a class="zxw-quick-item" href="community.html"><span class="zxw-q-orange">💬</span>互动消息</a>
+      <a class="zxw-quick-item" href="messages.html"><span class="zxw-q-bell">🔔</span>账户通知<i class="zxw-quick-dot" id="zxwBellDot">1</i></a>
+      <a class="zxw-quick-item" href="profile.html"><span class="zxw-q-gold">💎</span>会员服务</a>
+    </div>
+
+    <!-- 消息列表（真实接口 /api/message/list，需登录） -->
+    <div class="zxw-msg-list" id="zxwMsgList">
+      <p class="zxw-loading-tip">正在加载消息…</p>
+    </div>
+    <p class="zxw-msg-end">没有更多了</p>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zxw-tabbar">
+      <a class="zxw-tab" href="index.html"><span class="zxw-iconfont zxw-icon-home"></span>首页</a>
+      <a class="zxw-tab zxw-on" href="messages.html"><span class="zxw-iconfont zxw-icon-message"></span>消息<i class="zxw-tab-dot">1</i></a>
+      <a class="zxw-tab" href="community.html"><span class="zxw-iconfont zxw-icon-footprint"></span>社区</a>
+      <a class="zxw-tab" href="itinerary.html"><span class="zxw-iconfont zxw-icon-todo"></span>行程</a>
+      <a class="zxw-tab" href="profile.html"><span class="zxw-iconfont zxw-icon-user"></span>我的</a>
+    </nav>
+  </div>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_messages.js"></script>
+</body>
+</html>

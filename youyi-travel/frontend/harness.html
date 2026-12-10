@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>评论结构化分析 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：方向三：Harness Engineering，评论 → 结构化 JSON（解析/校验/重试/兜底）
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_ai_lab.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="ai-chat.html">AI 助手</a>
+        <a href="rag.html">知识库</a>
+        <a href="harness.html" class="zxw-active">评论分析</a>
+        <a href="vision.html">识景点</a>
+        <a href="admin.html">后台管理</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-page-head">
+    <h1><span class="zxw-iconfont zxw-icon-todo"></span> 评论结构化分析</h1>
+    <p>自然语言评论 → 严格 JSON：解析 · 校验 · 失败重试 · 规则兜底</p>
+  </div>
+
+  <div class="zxw-chat-wrap">
+    <div class="zxw-result-card">
+      <h3>输入旅游评论（每行一条，最多 20 条）</h3>
+      <div class="zxw-field" style="margin-top:10px">
+        <textarea id="zxwCommentsInput" rows="5" style="width:100%;padding:10px 14px;border:1px solid #dfe5ee;border-radius:10px;font-size:14px;outline:none;font-family:inherit">酒店位置绝佳，出门就是西湖，但房间隔音太差，隔壁说话听得一清二楚
+司机师傅全程很贴心，行程安排合理不赶时间，点赞！
+景点人山人海排了两小时队，餐饮又贵又难吃，太失望了</textarea>
+      </div>
+      <button class="zxw-btn zxw-btn-accent" id="zxwAnalyzeBtn" onclick="zxwAnalyzeComments()">开始分析</button>
+      <span style="font-size:12px;color:#9aa7b8;margin-left:10px">JSON Schema：sentiment / confidence / aspects / entities / summary / need_review</span>
+    </div>
+
+    <div id="zxwAnalyzeResult"></div>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_harness.js"></script>
+</body>
+</html>

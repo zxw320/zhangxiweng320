@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="hotel-list.html">酒店</a>
+        <a href="community.html">社区</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-form-card">
+    <h2><span class="zxw-iconfont zxw-icon-user"></span> 欢迎回来</h2>
+    <p class="zxw-sub">登录逸游旅行，开启你的旅程</p>
+    <form id="zxwLoginForm" onsubmit="return false;">
+      <div class="zxw-field">
+        <label>用户名</label>
+        <input type="text" id="zxwUsername" placeholder="请输入用户名，如 zhangxw">
+      </div>
+      <div class="zxw-field">
+        <label>密码</label>
+        <input type="password" id="zxwPassword" placeholder="请输入密码">
+      </div>
+      <div class="zxw-field" id="zxwCaptchaField">
+        <label>图形验证码</label>
+        <div class="zxw-field-row">
+          <input type="text" id="zxwCaptchaText" placeholder="不区分大小写" maxlength="4">
+          <img id="zxwCaptchaImg" src="" alt="验证码" title="点击刷新" onclick="zxwLoadCaptcha()">
+        </div>
+      </div>
+      <button class="zxw-btn" style="width:100%" id="zxwLoginBtn" onclick="zxwDoLogin()">登 录</button>
+      <div class="zxw-alert" id="zxwLoginAlert"></div>
+      <p class="zxw-form-tip">还没有账号？<a href="register.html">立即注册</a> | 测试账号：zhangxw / zxw123456</p>
+    </form>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_login.js"></script>
+</body>
+</html>

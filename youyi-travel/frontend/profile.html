@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的 - 逸游旅行 | 张曦文 24002120320</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：我的页（1:1 复刻携程 App 我的页截图：顶部四图标 + 用户信息 + 会员卡 + 统计 +
+          订单宫格 + 我的钱包 + 三卡 + 我的发布 + 工具入口 + 底部 Tab 栏）
+  -->
+  <link rel="stylesheet" href="css/zxw_app.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <div class="zxw-app">
+    <!-- 顶部：扫一扫/签到/客服/设置 + 用户信息 -->
+    <div class="zxw-me-top">
+      <div class="zxw-me-icons">
+        <a class="zxw-sub-action" href="vision.html"><span class="zxw-iconfont zxw-icon-footprint"></span>扫一扫</a>
+        <a class="zxw-sub-action" href="index.html"><span class="zxw-iconfont zxw-icon-home"></span>签到</a>
+        <a class="zxw-sub-action" href="ai-chat.html"><span class="zxw-iconfont zxw-icon-user"></span>客服</a>
+        <a class="zxw-sub-action" href="database.html"><span class="zxw-iconfont zxw-icon-todo"></span>设置</a>
+      </div>
+      <div class="zxw-me-user">
+        <img class="zxw-me-avatar" id="zxwAvatar" src="images/avatar-girl.jpg" alt="头像">
+        <div>
+          <div class="zxw-me-name-row">
+            <b id="zxwNickname">尊敬的会员</b>
+            <a class="zxw-me-home" href="community.html">主页 ›</a>
+          </div>
+          <div class="zxw-me-stats-mini" id="zxwLoginState">粉丝<b>0</b> 关注<b>0</b> 获赞<b>0</b> 赞<b>0</b></div>
+          <div class="zxw-me-login-tip" id="zxwLoginTip"><a href="login.html">登录 / 注册 ›</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 普通会员渐变卡 -->
+    <div class="zxw-vip-card">
+      <div class="zxw-vip-head">
+        <span class="zxw-vip-crown">👑</span><b>普通会员</b><a href="profile.html">会员中心 ›</a>
+        <span class="zxw-vip-more">🪙 逸游积分多 ›</span>
+      </div>
+      <div class="zxw-vip-row">
+        <div class="zxw-vip-item"><span>🧧</span><div>积分抵现<small>100抵1元</small></div></div>
+        <div class="zxw-vip-item"><span>💎</span><div>YOYO会员…<small>专属兑换</small></div></div>
+        <div class="zxw-vip-item"><span>✈️</span><div>机场餐饮<small>最高8折优惠</small></div></div>
+      </div>
+    </div>
+
+    <!-- 统计行 -->
+    <div class="zxw-me-stats">
+      <a class="zxw-me-stat" href="community.html"><b>2</b><span>收藏</span></a>
+      <a class="zxw-me-stat" href="hotel-list.html"><b>6</b><span>浏览历史</span></a>
+      <a class="zxw-me-stat" href="index.html"><b id="zxwPoint">0</b><span>积分</span></a>
+      <a class="zxw-me-stat" href="hotel-list.html"><b>0</b><span>优惠券</span></a>
+    </div>
+
+    <!-- 订单宫格第一行 -->
+    <div class="zxw-me-grid">
+      <a class="zxw-me-cell" href="hotel-list.html"><span>💳</span>待付款</a>
+      <a class="zxw-me-cell" href="itinerary.html"><span>🧳</span>待出行</a>
+      <a class="zxw-me-cell" href="messages.html"><span>🔄</span>退款/售后</a>
+      <a class="zxw-me-cell" href="community.html"><span>💬</span>待点评</a>
+      <a class="zxw-me-cell" href="hotel-list.html"><span>📋</span>全部订单</a>
+    </div>
+    <!-- 订单宫格第二行 -->
+    <div class="zxw-me-grid">
+      <a class="zxw-me-cell" href="profile.html"><span>👥</span>常用信息</a>
+      <a class="zxw-me-cell" href="harness.html"><span>🧾</span>报销凭证</a>
+      <a class="zxw-me-cell" href="rag.html"><span>🎁</span>礼品卡</a>
+      <a class="zxw-me-cell" href="itinerary.html"><span>📝</span>出行清单</a>
+      <a class="zxw-me-cell" href="hotel-list.html"><span>🛒</span>特价购物车</a>
+      <div class="zxw-grid-dots" style="grid-column:1/6"><i class="zxw-on"></i><i></i></div>
+    </div>
+
+    <!-- 我的钱包 -->
+    <div class="zxw-wallet-card">
+      <div class="zxw-wallet-head">
+        <b>我的钱包</b><span class="zxw-wallet-real">去实名</span>
+        <span>现金 · 返现 · 礼品卡 ›</span>
+      </div>
+      <div class="zxw-wallet-row">
+        <div class="zxw-wallet-item"><b>50万</b><div>生意贷</div><small>最高可借</small></div>
+        <div class="zxw-wallet-item"><b>10万<i class="zxw-quota">查额度</i></b><div>拿去花</div><small>最高额度</small></div>
+        <div class="zxw-wallet-item"><b>20万</b><div>信用贷</div><small>最高可借</small></div>
+        <div class="zxw-wallet-item"><b>10+家</b><div>银行优惠</div><small>持续更新</small></div>
+      </div>
+    </div>
+
+    <!-- 三卡 -->
+    <div class="zxw-triple-cards">
+      <a class="zxw-triple-card zxw-tc-mint" href="vision.html"><b>旅行足迹</b><span>用脚步丈量世界</span></a>
+      <a class="zxw-triple-card zxw-tc-blue" href="community.html"><b>老友亲情卡</b><span>帮长辈解锁福利</span></a>
+      <a class="zxw-triple-card zxw-tc-pink" href="rag.html"><b>加盟合作</b><span>诚邀共创双赢</span></a>
+    </div>
+
+    <!-- 我的发布 -->
+    <div class="zxw-publish-sec">
+      <div class="zxw-publish-sec-head"><b>我的发布</b><a href="community.html">逸游社区 ›</a></div>
+      <div class="zxw-publish-grid">
+        <a class="zxw-publish-tile zxw-pg1" href="community.html">🎁 有奖任务</a>
+        <a class="zxw-publish-tile zxw-pg2" href="register.html">🌱 新手福利</a>
+        <a class="zxw-publish-tile zxw-pg3" href="ai-chat.html">✨ 创作中心</a>
+      </div>
+    </div>
+
+    <!-- 更多服务（全站工具入口） -->
+    <div class="zxw-tools-card">
+      <h3>更多服务</h3>
+      <div class="zxw-tools-grid">
+        <a href="ai-chat.html"><span>🤖</span>AI 助手</a>
+        <a href="rag.html"><span>📚</span>RAG 知识库</a>
+        <a href="harness.html"><span>🧾</span>评论结构化</a>
+        <a href="vision.html"><span>📷</span>拍照识景点</a>
+        <a href="admin.html"><span>🛠️</span>后台管理</a>
+        <a href="database.html"><span>🗄️</span>数据库连接</a>
+        <a href="hotel-list.html"><span>🛏️</span>酒店列表</a>
+        <a href="register.html"><span>📝</span>注册账号</a>
+      </div>
+    </div>
+
+    <!-- 登录 / 退出登录 -->
+    <div class="zxw-me-logout-row">
+      <button id="zxwLogoutBtn" style="display:none" onclick="zxwDoLogout()">退出登录</button>
+    </div>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zxw-tabbar">
+      <a class="zxw-tab" href="index.html"><span class="zxw-iconfont zxw-icon-home"></span>首页</a>
+      <a class="zxw-tab" href="messages.html"><span class="zxw-iconfont zxw-icon-message"></span>消息<i class="zxw-tab-dot">1</i></a>
+      <a class="zxw-tab" href="community.html"><span class="zxw-iconfont zxw-icon-footprint"></span>社区</a>
+      <a class="zxw-tab" href="itinerary.html"><span class="zxw-iconfont zxw-icon-todo"></span>行程</a>
+      <a class="zxw-tab zxw-on" href="profile.html"><span class="zxw-iconfont zxw-icon-user"></span>我的</a>
+    </nav>
+  </div>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_profile.js"></script>
+</body>
+</html>

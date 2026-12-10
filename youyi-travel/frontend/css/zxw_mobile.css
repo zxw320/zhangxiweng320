@@ -1,0 +1,36 @@
+/*
+  姓名：张曦文 | 学号：24002120320
+  时间：2026-12-10 | 大模型：GLM-5.3-Flash
+  说明：全站手机端尺寸约束：所有页面统一按移动端宽度（480px）居中呈现，两侧留出桌面背景（仅课程作业）
+*/
+html { background: #dfe5ee; }
+body {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.18);
+}
+
+/* 大屏容器压平到手机宽度 */
+.zxw-header-inner, .zxw-hero-content, .zxw-section, .zxw-admin-layout,
+.zxw-chat-wrap, .zxw-search-bar, .zxw-tool-tip, .zxw-container, .zxw-home {
+  max-width: 100%;
+}
+
+/* 栅格转为手机端列数 */
+.zxw-grid { grid-template-columns: 1fr; }
+.zxw-cate-grid, .zxw-nav-grid { grid-template-columns: 1fr 1fr; }
+.zxw-stat-grid { grid-template-columns: repeat(3, 1fr); }
+.zxw-chart-grid, .zxw-detail-info { grid-template-columns: 1fr; }
+.zxw-form-card { max-width: 100%; margin: 24px 14px; }
+.zxw-modal { width: 92%; }
+.zxw-hero h1 { font-size: 30px; }
+.zxw-hero-content { padding: 60px 20px 50px; }
+.zxw-home-title { font-size: 28px; }
+.zxw-detail-cover { height: 220px; }
+
+/* 导航首页画布同步收窄到手机宽度 */
+#zxwBgCanvas {
+  left: 50%; transform: translateX(-50%);
+  max-width: 480px;
+}

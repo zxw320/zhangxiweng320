@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拍照识景点 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：自选题：视觉大模型图像识别（上传照片 → 识别景点 → 旅游建议）
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_ai_lab.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="ai-chat.html">AI 助手</a>
+        <a href="rag.html">知识库</a>
+        <a href="harness.html">评论分析</a>
+        <a href="vision.html" class="zxw-active">识景点</a>
+        <a href="admin.html">后台管理</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-page-head">
+    <h1><span class="zxw-iconfont zxw-icon-user"></span> 拍照识景点</h1>
+    <p>上传旅行照片，AI 识别景点并给出实用建议（jpg/png/webp，≤4MB）</p>
+  </div>
+
+  <div class="zxw-chat-wrap">
+    <div class="zxw-upload-zone" id="zxwVisionZone">
+      <span class="zxw-iconfont zxw-icon-home"></span>
+      <p style="margin-top:6px">点击选择旅行照片，或直接拖拽图片到此处</p>
+      <input type="file" id="zxwVisionInput" accept="image/jpeg,image/png,image/webp" style="display:none">
+    </div>
+    <img id="zxwVisionPreview" class="zxw-vision-preview" src="" alt="预览" style="display:none">
+
+    <button class="zxw-btn zxw-btn-accent" id="zxwVisionBtn" onclick="zxwRecognizeImage()" disabled>开始识别</button>
+    <div id="zxwVisionResult"></div>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_vision.js"></script>
+</body>
+</html>

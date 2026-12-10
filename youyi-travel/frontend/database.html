@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  姓名：张曦文 | 学号：24002120320
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  说明：数据库连接测试页，输入用户名密码测试 MySQL 连接
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试</title>
+  <link rel="stylesheet" href="css/zxw_common.css">
+  <link rel="stylesheet" href="css/zxw_index.css">
+  <link rel="stylesheet" href="css/zxw_database.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <!-- canvas 背景动画（复用首页动画脚本） -->
+  <canvas id="zxwBgCanvas"></canvas>
+
+  <div class="zxw-home">
+    <header class="zxw-home-header">
+      <h1 class="zxw-home-title">数据库连接测试</h1>
+      <p class="zxw-home-subtitle">输入 MySQL 用户名与密码，测试数据库连接</p>
+    </header>
+
+    <section class="zxw-db-card">
+      <form id="zxwDbForm">
+        <div class="zxw-form-item">
+          <label class="zxw-form-label" for="zxwUsername">用户名</label>
+          <input class="zxw-form-input" type="text" id="zxwUsername" name="zxwUsername"
+                 value="root" autocomplete="off" placeholder="请输入用户名">
+        </div>
+        <div class="zxw-form-item">
+          <label class="zxw-form-label" for="zxwPassword">密码</label>
+          <input class="zxw-form-input" type="password" id="zxwPassword" name="zxwPassword"
+                 value="Zxw12453" placeholder="请输入密码">
+        </div>
+        <button class="zxw-form-btn" type="submit" id="zxwConnectBtn">连 接</button>
+      </form>
+
+      <!-- 提示信息区域（成功 / 错误） -->
+      <div class="zxw-db-msg" id="zxwDbMsg"></div>
+    </section>
+
+    <footer class="zxw-home-footer"><a class="zxw-back-link" href="index.html">返回首页</a> · 张曦文 · 24002120320</footer>
+  </div>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_canvas_bg.js"></script>
+  <script src="js/zxw_database.js"></script>
+</body>
+</html>

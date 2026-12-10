@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="hotel-list.html">酒店</a>
+        <a href="community.html">社区</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-form-card">
+    <h2><span class="zxw-iconfont zxw-icon-footprint"></span> 注册账号</h2>
+    <p class="zxw-sub">创建账号，加入逸游旅行社区</p>
+    <form id="zxwRegisterForm" onsubmit="return false;">
+      <div class="zxw-field">
+        <label>用户名（3~20 位字母数字下划线）</label>
+        <input type="text" id="zxwUsername" placeholder="如 zhangxw">
+      </div>
+      <div class="zxw-field">
+        <label>昵称</label>
+        <input type="text" id="zxwNickname" placeholder="社区中展示的名字">
+      </div>
+      <div class="zxw-field">
+        <label>密码（至少 6 位）</label>
+        <input type="password" id="zxwPassword" placeholder="请输入密码">
+      </div>
+      <div class="zxw-field">
+        <label>确认密码</label>
+        <input type="password" id="zxwPassword2" placeholder="再次输入密码">
+      </div>
+      <div class="zxw-field" id="zxwCaptchaField">
+        <label>图形验证码</label>
+        <div class="zxw-field-row">
+          <input type="text" id="zxwCaptchaText" placeholder="不区分大小写" maxlength="4">
+          <img id="zxwCaptchaImg" src="" alt="验证码" title="点击刷新" onclick="zxwLoadCaptcha()">
+        </div>
+      </div>
+      <button class="zxw-btn" style="width:100%" id="zxwRegisterBtn" onclick="zxwDoRegister()">注 册</button>
+      <div class="zxw-alert" id="zxwRegisterAlert"></div>
+      <p class="zxw-form-tip">已有账号？<a href="login.html">直接登录</a></p>
+    </form>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_register.js"></script>
+</body>
+</html>

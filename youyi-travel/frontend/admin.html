@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：后台管理系统：酒店/帖子/用户三实体 CRUD + ECharts 仪表盘
+          未登录访问任何后台接口会被拦截（code=401）
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="hotel-list.html">酒店</a>
+        <a href="community.html">社区</a>
+        <a href="admin.html" class="zxw-active">后台管理</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-page-head">
+    <h1><span class="zxw-iconfont zxw-icon-todo"></span> 后台管理系统</h1>
+    <p>三实体 CRUD · 搜索 · 分页 · 数据仪表盘（需登录后访问）</p>
+  </div>
+
+  <div class="zxw-admin-layout">
+    <!-- 功能标签页 -->
+    <div class="zxw-admin-tabs">
+      <button class="zxw-admin-tab zxw-cur" data-tab="dash" onclick="zxwSwitchTab('dash')">数据仪表盘</button>
+      <button class="zxw-admin-tab" data-tab="hotel" onclick="zxwSwitchTab('hotel')">酒店管理</button>
+      <button class="zxw-admin-tab" data-tab="post" onclick="zxwSwitchTab('post')">帖子管理</button>
+      <button class="zxw-admin-tab" data-tab="user" onclick="zxwSwitchTab('user')">用户管理</button>
+    </div>
+
+    <!-- 仪表盘 -->
+    <div id="zxwTabDash">
+      <div class="zxw-stat-grid" id="zxwStatGrid"></div>
+      <div class="zxw-chart-grid">
+        <div class="zxw-chart-box"><h3>各城市酒店数量分布</h3><div class="zxw-chart" id="zxwChartCity"></div></div>
+        <div class="zxw-chart-box"><h3>各类型酒店平均价格</h3><div class="zxw-chart" id="zxwChartPrice"></div></div>
+      </div>
+      <div class="zxw-chart-box"><h3>帖子点赞 TOP5</h3><div class="zxw-chart" id="zxwChartLikes" style="height:220px"></div></div>
+    </div>
+
+    <!-- 酒店管理 -->
+    <div id="zxwTabHotel" style="display:none">
+      <div class="zxw-filter-bar">
+        <input type="text" id="zxwHotelKw" placeholder="搜索酒店名/城市/类型" onkeydown="if(event.key==='Enter'){zxwAdminHotelPage=1;zxwLoadAdminHotel()}">
+        <button class="zxw-btn zxw-btn-sm" onclick="zxwAdminHotelPage=1;zxwLoadAdminHotel()">查 询</button>
+        <button class="zxw-btn zxw-btn-accent zxw-btn-sm" onclick="zxwOpenHotelModal()">+ 新增酒店</button>
+      </div>
+      <table class="zxw-table">
+        <thead><tr><th>ID</th><th>封面</th><th>名称</th><th>城市</th><th>类型</th><th>价格</th><th>评分</th><th>操作</th></tr></thead>
+        <tbody id="zxwHotelTbody"></tbody>
+      </table>
+      <div class="zxw-pagination" id="zxwHotelPager"></div>
+    </div>
+
+    <!-- 帖子管理 -->
+    <div id="zxwTabPost" style="display:none">
+      <div class="zxw-filter-bar">
+        <input type="text" id="zxwPostKw" placeholder="搜索帖子标题/内容" onkeydown="if(event.key==='Enter'){zxwAdminPostPage=1;zxwLoadAdminPost()}">
+        <button class="zxw-btn zxw-btn-sm" onclick="zxwAdminPostPage=1;zxwLoadAdminPost()">查 询</button>
+        <button class="zxw-btn zxw-btn-accent zxw-btn-sm" onclick="zxwOpenPostModal()">+ 新增帖子</button>
+      </div>
+      <table class="zxw-table">
+        <thead><tr><th>ID</th><th>标题</th><th>作者</th><th>点赞</th><th>发布时间</th><th>操作</th></tr></thead>
+        <tbody id="zxwPostTbody"></tbody>
+      </table>
+      <div class="zxw-pagination" id="zxwPostPager"></div>
+    </div>
+
+    <!-- 用户管理 -->
+    <div id="zxwTabUser" style="display:none">
+      <div class="zxw-filter-bar">
+        <input type="text" id="zxwUserKw" placeholder="搜索用户名/昵称" onkeydown="if(event.key==='Enter'){zxwAdminUserPage=1;zxwLoadAdminUser()}">
+        <button class="zxw-btn zxw-btn-sm" onclick="zxwAdminUserPage=1;zxwLoadAdminUser()">查 询</button>
+        <button class="zxw-btn zxw-btn-accent zxw-btn-sm" onclick="zxwOpenUserModal()">+ 新增用户</button>
+      </div>
+      <table class="zxw-table">
+        <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody id="zxwUserTbody"></tbody>
+      </table>
+      <div class="zxw-pagination" id="zxwUserPager"></div>
+    </div>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div class="zxw-modal-mask" id="zxwModalMask">
+    <div class="zxw-modal">
+      <h3 id="zxwModalTitle">编辑</h3>
+      <div id="zxwModalBody"></div>
+      <div class="zxw-modal-foot">
+        <button class="zxw-btn zxw-btn-ghost" onclick="zxwCloseModal()">取 消</button>
+        <button class="zxw-btn" onclick="zxwSubmitModal()">保 存</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <!-- ECharts 本地库（无 CDN） -->
+  <script src="js/echarts.min.js"></script>
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_admin.js"></script>
+</body>
+</html>

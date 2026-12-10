@@ -1,0 +1,104 @@
+/*
+  姓名：张曦文 | 学号：24002120320
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  说明：数据库连接测试页样式
+*/
+
+.zxw-db-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  padding: 24px;
+}
+
+.zxw-form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.zxw-form-label {
+  width: 72px;
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+}
+
+.zxw-form-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.zxw-form-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.zxw-form-input:focus {
+  border-color: #409eff;
+}
+
+.zxw-form-btn {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  margin-top: 6px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #409eff, #6f5bff);
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.zxw-form-btn:hover {
+  opacity: 0.85;
+}
+
+.zxw-form-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 提示信息区域 */
+.zxw-db-msg {
+  display: none;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.zxw-db-msg.zxw-db-msg-success {
+  display: block;
+  background: rgba(64, 200, 120, 0.15);
+  border: 1px solid rgba(64, 200, 120, 0.45);
+  color: #7fe0a8;
+}
+
+.zxw-db-msg.zxw-db-msg-error {
+  display: block;
+  background: rgba(255, 90, 90, 0.15);
+  border: 1px solid rgba(255, 90, 90, 0.45);
+  color: #ff9a9a;
+}
+
+.zxw-back-link {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+}
+
+.zxw-back-link:hover {
+  color: #ffffff;
+}
