@@ -1,0 +1,3 @@
+// Supabase 配置（anon key 为公开只读密钥，写入已被 RLS 限制为 service_role）
+window.SUPABASE_URL = "https://xgxezjiyidcgovkeooff.supabase.co";
+window.SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhneGV6aml5aWRjZ292a2Vvb2ZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NTI1MjksImV4cCI6MjExMTMyODUyOX0.JOkIP31oE5qQJQ1mqwJJxh8y_rmr7ZgA_3g7OxDv94o";

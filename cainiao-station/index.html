@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜鸟驿站</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="logo"><span class="logo-icon">鸟</span>菜鸟驿站</div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="tab-link active" data-tab="stations">驿站网点</button>
+        <button class="tab-link" data-tab="packages">包裹查询</button>
+        <button class="tab-link" data-tab="notices">公告通知</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 驿站网点 -->
+    <section id="tab-stations" class="tab-panel">
+      <h2 class="section-title">驿站网点</h2>
+      <div id="stationList" class="station-grid"></div>
+    </section>
+
+    <!-- 包裹查询 -->
+    <section id="tab-packages" class="tab-panel hidden">
+      <h2 class="section-title">包裹查询</h2>
+      <div class="search-bar">
+        <input type="text" id="pkgSearch" placeholder="输入运单号 / 收件人姓名 / 手机尾号">
+        <button id="pkgSearchBtn">查询</button>
+      </div>
+      <div class="pkg-table-wrap">
+        <table class="pkg-table">
+          <thead>
+            <tr>
+              <th>运单号</th><th>快递公司</th><th>收件人</th><th>手机尾号</th>
+              <th>所属驿站</th><th>货架号</th><th>状态</th><th>入库时间</th>
+            </tr>
+          </thead>
+          <tbody id="pkgTableBody"></tbody>
+        </table>
+      </div>
+      <p id="pkgEmpty" class="empty-tip hidden">未找到匹配的包裹</p>
+    </section>
+
+    <!-- 公告通知 -->
+    <section id="tab-notices" class="tab-panel hidden">
+      <h2 class="section-title">公告通知</h2>
+      <div id="noticeList" class="notice-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">菜鸟驿站 · 原生 HTML + CSS + JavaScript · 数据来自 Supabase</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
