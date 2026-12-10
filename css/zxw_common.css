@@ -1,0 +1,53 @@
+/*
+  姓名：张曦文 | 学号：24002120320
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  说明：全局公共样式
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  background-color: #f5f6fa;
+  color: #333;
+}
+
+.zxw-container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.zxw-title {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.zxw-desc {
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.zxw-page-list {
+  list-style: none;
+}
+
+.zxw-page-list li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #e0e0e0;
+}
+
+.zxw-page-list a {
+  color: #409eff;
+  text-decoration: none;
+}
+
+.zxw-page-list a:hover {
+  text-decoration: underline;
+}

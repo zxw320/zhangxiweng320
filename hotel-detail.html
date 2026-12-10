@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒店详情 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：详情页通过 URL ?id= 传参
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="hotel-list.html" class="zxw-active">酒店</a>
+        <a href="community.html">社区</a>
+        <a href="ai-chat.html">AI 助手</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-detail-cover"><img id="zxwCoverImg" src="" alt="酒店封面"></div>
+
+  <section class="zxw-section">
+    <div class="zxw-detail-head">
+      <div>
+        <h1 id="zxwName">加载中…</h1>
+        <p style="color:#7b879b;font-size:14px;margin-top:4px" id="zxwAddress"></p>
+      </div>
+      <div style="text-align:right">
+        <div class="zxw-price" style="font-size:26px" id="zxwPrice"></div>
+        <span class="zxw-rating" id="zxwRating"></span>
+      </div>
+    </div>
+    <div class="zxw-tags" id="zxwTags"></div>
+
+    <div class="zxw-detail-info">
+      <div class="zxw-info-box"><b>所在城市</b><span id="zxwCity"></span></div>
+      <div class="zxw-info-box"><b>酒店类型</b><span id="zxwCategory"></span></div>
+      <div class="zxw-info-box"><b>综合评分</b><span id="zxwScore"></span></div>
+    </div>
+
+    <div class="zxw-info-box" style="margin-bottom:20px">
+      <b>酒店介绍</b>
+      <p id="zxwDesc" style="font-size:14px"></p>
+    </div>
+
+    <button class="zxw-btn zxw-btn-accent" onclick="zxwBook()">立即预订</button>
+    <a class="zxw-btn zxw-btn-ghost" href="hotel-list.html" style="margin-left:10px">返回列表</a>
+    <div class="zxw-alert" id="zxwBookAlert"></div>
+  </section>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_demo_data.js"></script>
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_hotel_detail.js"></script>
+</body>
+</html>

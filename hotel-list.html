@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>酒店列表 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="hotel-list.html" class="zxw-active">酒店</a>
+        <a href="community.html">社区</a>
+        <a href="messages.html">消息</a>
+        <a href="itinerary.html">行程</a>
+        <a href="ai-chat.html">AI 助手</a>
+        <a href="admin.html">后台管理</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-page-head">
+    <h1><span class="zxw-iconfont zxw-icon-home"></span> 酒店住宿</h1>
+    <p>搜索 / 城市 / 类型筛选，支持分页浏览</p>
+  </div>
+
+  <section class="zxw-section">
+    <div class="zxw-filter-bar">
+      <input type="text" id="zxwKeyword" placeholder="搜索酒店名称 / 描述" onkeydown="if(event.key==='Enter')zxwResetAndLoad()">
+      <select id="zxwCitySel" onchange="zxwResetAndLoad()"><option value="">全部城市</option></select>
+      <select id="zxwCatSel" onchange="zxwResetAndLoad()"><option value="">全部类型</option></select>
+      <button class="zxw-btn zxw-btn-sm" onclick="zxwResetAndLoad()">查 询</button>
+      <button class="zxw-btn zxw-btn-ghost zxw-btn-sm" onclick="zxwClearFilter()">重 置</button>
+    </div>
+    <div class="zxw-grid" id="zxwHotelGrid"></div>
+    <div class="zxw-pagination" id="zxwPagination"></div>
+  </section>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_demo_data.js"></script>
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_hotel_list.js"></script>
+</body>
+</html>

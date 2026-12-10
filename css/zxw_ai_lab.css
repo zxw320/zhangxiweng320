@@ -1,0 +1,7 @@
+/*
+  姓名：张曦文 | 学号：24002120320
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  说明：AI 实验页通用样式（聊天/知识库/评论分析/识景点共用的小工具样式）
+*/
+.zxw-tool-tip { max-width: 760px; margin: 0 auto; padding: 0 20px 6px; font-size: 12px; color: #9aa7b8; }
+.zxw-loading-bar { height: 3px; background: linear-gradient(90deg, #2f7ff2, #6aa5ff); width: 0; transition: width .3s; border-radius: 3px; }

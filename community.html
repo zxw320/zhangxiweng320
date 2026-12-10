@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社区 - 逸游旅行 | 张曦文 24002120320</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：社区页（1:1 复刻携程 App 社区页截图：同路人社区 hero + 搜索行 + 帮帮卡 + 帖子卡 + 悬浮发布按钮 + 底部 Tab 栏）
+  -->
+  <link rel="stylesheet" href="css/zxw_app.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <div class="zxw-app">
+    <!-- 同路人社区 hero -->
+    <div class="zxw-cm-hero">
+      <img src="images/grassland.jpg" alt="同路人社区">
+      <div class="zxw-cm-hero-text">
+        <span class="zxw-t1">「同路人社区」Let's go</span>
+        <span class="zxw-t2">真点评 · 真感受</span>
+      </div>
+    </div>
+
+    <!-- 搜索行：城市 + 频道 Tab + 搜索 -->
+    <div class="zxw-cm-search-row">
+      <span class="zxw-cm-city">大连 ▾</span>
+      <div class="zxw-cm-tabs">
+        <a class="zxw-cm-tab zxw-on" href="community.html">广场</a>
+        <a class="zxw-cm-tab" href="itinerary.html">找搭子</a>
+        <a class="zxw-cm-tab" href="profile.html">关注</a>
+      </div>
+      <input type="text" class="zxw-cm-search-input" id="zxwKeyword" placeholder="搜索攻略、酒店、目的地…" onkeydown="zxwSearchKey(event)">
+      <a class="zxw-cm-search-icon" onclick="zxwToggleSearch()">🔍</a>
+    </div>
+
+    <!-- 帮帮卡 -->
+    <div class="zxw-bang-card">
+      <div class="zxw-bang-top">
+        <span class="zxw-bang-logo">帮帮</span>
+        <div class="zxw-bang-btns">
+          <a class="zxw-bang-btn" href="profile.html">我的</a>
+          <a class="zxw-bang-btn zxw-primary" href="ai-chat.html">求助</a>
+        </div>
+      </div>
+      <div class="zxw-bang-stats">
+        <div class="zxw-bang-stat"><b>39.1w</b><span>求助</span></div>
+        <div class="zxw-bang-stat"><b>62.1w</b><span>人解答</span></div>
+        <div class="zxw-bang-stat"><b>832.5w</b><span>问题被回应</span></div>
+      </div>
+      <div class="zxw-bang-q">
+        <div class="zxw-bang-q-avatars">
+          <img src="images/avatar-girl.jpg" alt="求助者">
+          <img src="images/mascot-shark.jpg" alt="解答者">
+        </div>
+        <p class="zxw-bang-q-text">「杭州」曲院风荷的廖孚长廊在哪里？求最新打卡路线和拍照机位</p>
+      </div>
+    </div>
+
+    <!-- 帖子列表（真实接口 /api/post/list） -->
+    <div id="zxwPostList">
+      <p class="zxw-loading-tip">正在加载帖子…</p>
+    </div>
+    <p class="zxw-msg-end" id="zxwPostEnd">没有更多了</p>
+
+    <!-- 吉祥物 + 悬浮发布按钮 -->
+    <a class="zxw-mascot" href="ai-chat.html">
+      <span class="zxw-mascot-face">🐱</span><b>领我回家！</b>
+    </a>
+    <button class="zxw-fab-plus" onclick="zxwTogglePublish()">+</button>
+
+    <!-- 发布帖子卡片 -->
+    <div class="zxw-publish-card" id="zxwPublishCard">
+      <h3>发布新帖</h3>
+      <input type="text" id="zxwPostTitle" placeholder="标题，如：住进南京博物院旁的亚朵酒店">
+      <textarea id="zxwPostContent" placeholder="分享你的真实入住/旅行感受…"></textarea>
+      <select id="zxwPostImage">
+        <option value="/images/beach-coast.jpg">封面：碧海蓝天</option>
+        <option value="/images/water-town.jpg">封面：江南水乡</option>
+        <option value="/images/grassland.jpg">封面：辽阔草原</option>
+        <option value="/images/food.jpg">封面：美食人间</option>
+        <option value="/images/city-palace.jpg">封面：古都宫阙</option>
+        <option value="/images/banner-ink.jpg">封面：山水画卷</option>
+      </select>
+      <div class="zxw-pub-btns">
+        <button class="zxw-pub-cancel" onclick="zxwTogglePublish()">取消</button>
+        <button class="zxw-pub-ok" onclick="zxwSubmitPost()">发布</button>
+      </div>
+      <div class="zxw-app-alert" id="zxwPostAlert"></div>
+    </div>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zxw-tabbar">
+      <a class="zxw-tab" href="index.html"><span class="zxw-iconfont zxw-icon-home"></span>首页</a>
+      <a class="zxw-tab" href="messages.html"><span class="zxw-iconfont zxw-icon-message"></span>消息<i class="zxw-tab-dot">1</i></a>
+      <a class="zxw-tab zxw-on" href="community.html"><span class="zxw-iconfont zxw-icon-footprint"></span>社区</a>
+      <a class="zxw-tab" href="itinerary.html"><span class="zxw-iconfont zxw-icon-todo"></span>行程</a>
+      <a class="zxw-tab" href="profile.html"><span class="zxw-iconfont zxw-icon-user"></span>我的</a>
+    </nav>
+  </div>
+
+  <script src="js/zxw_demo_data.js"></script>
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_community.js"></script>
+</body>
+</html>

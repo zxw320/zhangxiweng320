@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 旅行助手 - 逸游旅行</title>
+  <!--
+    姓名：张曦文 | 学号：24002120320
+    时间：2026-12-09 | 大模型：GLM-5.3-Flash
+    说明：基础方向：AI 聊天（多轮上下文 + 历史压缩落库）
+  -->
+  <link rel="stylesheet" href="css/zxw_main.css">
+  <link rel="stylesheet" href="css/zxw_iconfont.css">
+  <link rel="stylesheet" href="css/zxw_ai_lab.css">
+  <link rel="stylesheet" href="css/zxw_mobile.css">
+</head>
+<body>
+  <header class="zxw-header">
+    <div class="zxw-header-inner">
+      <a href="index.html" class="zxw-logo"><span class="zxw-iconfont zxw-icon-footprint"></span>逸游旅行</a>
+      <nav class="zxw-nav">
+        <a href="index.html">首页</a>
+        <a href="ai-chat.html" class="zxw-active">AI 助手</a>
+        <a href="rag.html">知识库</a>
+        <a href="harness.html">评论分析</a>
+        <a href="vision.html">识景点</a>
+        <a href="admin.html">后台管理</a>
+      </nav>
+      <div class="zxw-header-user" id="zxwHeaderUser"></div>
+    </div>
+  </header>
+
+  <div class="zxw-page-head">
+    <h1><span class="zxw-iconfont zxw-icon-message"></span> AI 旅行助手 · 小逸</h1>
+    <p>多轮对话 · 上下文自动压缩 · 会话历史落库保存</p>
+  </div>
+
+  <div class="zxw-chat-wrap">
+    <!-- 历史会话列表 -->
+    <div class="zxw-session-list" id="zxwSessionList"></div>
+
+    <div class="zxw-chat-box" id="zxwChatBox">
+      <div class="zxw-msg zxw-msg-ai">
+        <div class="zxw-msg-avatar"><span class="zxw-iconfont zxw-icon-footprint"></span></div>
+        <div class="zxw-msg-bubble">你好，我是 AI 旅行助手小逸 🧳<br>可以帮你规划行程、推荐酒店、解答交通与美食问题。<br>试试问我："杭州两日游怎么安排？"</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+      <button class="zxw-btn zxw-btn-ghost zxw-btn-sm" onclick="zxwNewSession()">+ 新对话</button>
+      <button class="zxw-btn zxw-btn-ghost zxw-btn-sm" onclick="zxwCompressHistory()">压缩历史</button>
+      <span id="zxwCtxInfo" style="font-size:12px;color:#7b879b;line-height:32px"></span>
+    </div>
+
+    <div class="zxw-chat-input">
+      <textarea id="zxwChatInput" placeholder="输入旅行问题，Enter 发送，Shift+Enter 换行"></textarea>
+      <button class="zxw-btn zxw-btn-accent" id="zxwSendBtn" onclick="zxwSend()">发 送</button>
+    </div>
+    <p style="font-size:12px;color:#9aa7b8;margin-top:8px">未配置 LLM_API_KEY 时为离线演示模式；密钥仅保存在后端，前端不接触任何密钥。</p>
+  </div>
+
+  <footer class="zxw-footer">
+    <p>姓名：张曦文 <span class="zxw-iconfont zxw-icon-footprint"></span> 学号：24002120320</p>
+  </footer>
+
+  <script src="js/zxw_demo_data.js"></script>
+  <script src="js/zxw_common.js"></script>
+  <script src="js/zxw_ai_chat.js"></script>
+</body>
+</html>

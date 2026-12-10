@@ -1,0 +1,44 @@
+/*
+  姓名：张曦文 | 学号：24002120320
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  说明：本地 iconfont 图标样式，字体文件全部位于 frontend/fonts/，无 CDN 引用
+*/
+@font-face {
+  font-family: "zxwIconfont";
+  src: url('../fonts/iconfont.woff2') format('woff2'),
+       url('../fonts/iconfont.woff') format('woff'),
+       url('../fonts/iconfont.ttf') format('truetype');
+}
+
+.zxw-iconfont {
+  font-family: "zxwIconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 首页图标 */
+.zxw-icon-home:before {
+  content: "\e605";
+}
+
+/* 消息图标 */
+.zxw-icon-message:before {
+  content: "\e606";
+}
+
+/* 我的图标 */
+.zxw-icon-user:before {
+  content: "\e607";
+}
+
+/* 足迹图标 */
+.zxw-icon-footprint:before {
+  content: "\e608";
+}
+
+/* 待办图标 */
+.zxw-icon-todo:before {
+  content: "\e60a";
+}
