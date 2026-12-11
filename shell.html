@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课堂页面 · 张曦文的网页实践</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --line: rgba(255, 255, 255, .1);
+      --ink: #e9f0f7;
+      --muted: #8b9bb0;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --sans: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Songti SC", "Microsoft YaHei", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(680px 320px at 90% -10%, rgba(94, 234, 212, .14), transparent 65%),
+        radial-gradient(620px 320px at 0% 0%, rgba(167, 139, 250, .13), transparent 62%),
+        var(--bg);
+      font-family: var(--sans);
+    }
+
+    .shell-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 22px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 18, .82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--teal), var(--violet));
+      box-shadow: 0 0 14px rgba(94, 234, 212, .55);
+    }
+
+    .shell-meta {
+      display: flex;
+      min-width: 0;
+      flex: 1 1 260px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shell-title {
+      overflow: hidden;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chip {
+      flex: none;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      color: var(--teal);
+      border-color: rgba(94, 234, 212, .5);
+      background: rgba(94, 234, 212, .08);
+    }
+
+    .btn-primary { color: var(--ink); }
+
+    .frame-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      padding: 12px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    }
+
+    .loading {
+      position: absolute;
+      inset: 12px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      background: rgba(7, 11, 18, .72);
+      color: var(--muted);
+      font-size: 13px;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .loading::before {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(94, 234, 212, .25);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      content: "";
+      animation: spin .8s linear infinite;
+    }
+
+    .loading.is-done { opacity: 0; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-state {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty-state a { color: var(--teal); }
+
+    @media (max-width: 720px) {
+      .shell-bar { padding: 12px 14px; }
+      .shell-meta { order: 3; flex-basis: 100%; }
+      .shell-title { font-size: 15px; }
+      .actions { margin-left: auto; }
+      .frame-wrap { padding: 8px; }
+      iframe, .loading { border-radius: 12px; }
+      .loading { inset: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell-bar">
+    <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>ZXW / WEB STUDY</a>
+    <div class="shell-meta">
+      <span class="shell-title" id="pageTitle">课堂页面</span>
+      <span class="chip" id="pageCategory">DEMO</span>
+    </div>
+    <div class="actions">
+      <a class="btn" id="directLink" href="index.html" target="_blank" rel="noopener">原页面 ↗</a>
+      <a class="btn btn-primary" href="index.html">返回目录</a>
+    </div>
+  </header>
+
+  <main class="frame-wrap">
+    <div class="loading" id="loading">页面加载中…</div>
+    <iframe id="pageFrame" title="课堂页面内容" allow="fullscreen; autoplay; clipboard-write"></iframe>
+  </main>
+
+  <div class="empty-state" id="emptyState">
+    <p>没有找到要打开的课堂页面。</p>
+    <a href="index.html">返回课堂目录</a>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+
+      function decodeParam(value) {
+        if (!value) return '';
+        try {
+          var base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+          while (base64.length % 4) base64 += '=';
+          var binary = atob(base64);
+          var bytes = new Uint8Array(binary.length);
+          for (var i = 0; i < binary.length; i += 1) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return new TextDecoder().decode(bytes);
+        } catch (error) {
+          return value;
+        }
+      }
+
+      var path = decodeParam(params.get('p'));
+      var title = decodeParam(params.get('t')) || '课堂页面';
+      var category = decodeParam(params.get('c')) || 'DEMO';
+
+      var invalid = !path
+        || path.indexOf('://') !== -1
+        || path.indexOf('..') !== -1
+        || path.charAt(0) === '/'
+        || !/\.html?$/i.test(path);
+
+      if (invalid) {
+        document.getElementById('loading').style.display = 'none';
+        document.querySelector('.frame-wrap').style.display = 'none';
+        document.getElementById('emptyState').style.display = 'flex';
+        return;
+      }
+
+      document.title = title + ' · 张曦文的网页实践';
+      document.getElementById('pageTitle').textContent = title;
+      document.getElementById('pageCategory').textContent = category;
+      document.getElementById('directLink').href = path;
+
+      var frame = document.getElementById('pageFrame');
+      var loading = document.getElementById('loading');
+
+      frame.addEventListener('load', function () {
+        loading.classList.add('is-done');
+        setTimeout(function () { loading.style.display = 'none'; }, 320);
+
+        // 页面内部跳转后，同步外壳标题与原页面链接
+        try {
+          var innerTitle = frame.contentDocument.title.split('｜')[0].trim();
+          var innerPath = frame.contentWindow.location.pathname;
+          if (innerTitle) {
+            document.getElementById('pageTitle').textContent = innerTitle;
+            document.title = innerTitle + ' · 张曦文的网页实践';
+          }
+          if (innerPath) {
+            document.getElementById('directLink').href = innerPath;
+          }
+        } catch (error) {
+          // 跨域页面无法读取时保持参数标题
+        }
+      });
+
+      frame.src = path;
+    })();
+  </script>
+</body>
+</html>
