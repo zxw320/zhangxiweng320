@@ -1,0 +1,239 @@
+/* 姓名：张曦文 | 学号：24002120320 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash */
+
+.zxw_gallery_back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 22px;
+  color: var(--zxw-text-dim);
+  font-size: 13px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.zxw_gallery_back:hover {
+  color: var(--zxw-cyan);
+  transform: translateX(-3px);
+}
+
+.zxw_gallery_page_title {
+  margin-top: 18px;
+  font-size: clamp(30px, 4.6vw, 46px);
+}
+
+/* 接口地址条 */
+.zxw_gallery_api {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid rgba(79, 209, 255, 0.28);
+  border-radius: 14px;
+  background: rgba(79, 209, 255, 0.06);
+  animation: zxw-rise 0.9s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zxw_gallery_api_label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--zxw-cyan);
+  text-transform: uppercase;
+}
+
+.zxw_gallery_api_link {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  color: #d7e6ff;
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 1px dashed rgba(79, 209, 255, 0.5);
+  transition: color 0.25s ease;
+}
+
+.zxw_gallery_api_link:hover {
+  color: var(--zxw-cyan);
+}
+
+/* 标题行 */
+.zxw_gallery_section_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--zxw-line);
+}
+
+.zxw_gallery_section_title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.zxw_gallery_count {
+  font-size: 13px;
+  color: var(--zxw-text-dim);
+}
+
+/* 网格 */
+.zxw_gallery_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.zxw_gallery_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--zxw-line);
+  border-radius: 18px;
+  background: var(--zxw-card);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: zxw-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zxw_gallery_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(79, 209, 255, 0.42);
+  box-shadow: 0 22px 44px -26px rgba(79, 209, 255, 0.6);
+}
+
+/* 上图：固定 4:3 比例，图片失败时露出占位色块 */
+.zxw_gallery_thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b2440, #2b1f45);
+}
+
+.zxw_gallery_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zxw_gallery_card:hover .zxw_gallery_img {
+  transform: scale(1.04);
+}
+
+/* 占位色块：图片加载失败时显示，杜绝破图图标 */
+.zxw_gallery_fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.zxw_gallery_fallback::before {
+  content: "";
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  transform: rotate(-8deg);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 60%);
+}
+
+.zxw_gallery_tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(6, 10, 20, 0.62);
+  backdrop-filter: blur(6px);
+  color: #e7f3ff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* 下文 */
+.zxw_gallery_body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 20px;
+}
+
+.zxw_gallery_title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.zxw_gallery_desc {
+  color: var(--zxw-text-dim);
+  font-size: 13px;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 加载 / 空 / 错误状态 */
+.zxw_gallery_state {
+  margin-top: 20px;
+  padding: 34px 22px;
+  border: 1px dashed var(--zxw-line);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--zxw-text-dim);
+  font-size: 14px;
+  background: rgba(11, 17, 32, 0.35);
+}
+
+.zxw_gallery_state[hidden] {
+  display: none;
+}
+
+.zxw_gallery_state[data-state="error"] {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* 手机适配 */
+@media (max-width: 560px) {
+  .zxw_gallery_grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .zxw_gallery_body {
+    padding: 16px 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zxw_gallery_api,
+  .zxw_gallery_card {
+    animation: none;
+  }
+
+  .zxw_gallery_card,
+  .zxw_gallery_img,
+  .zxw_gallery_back,
+  .zxw_gallery_api_link {
+    transition: none;
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- 姓名：张曦文 | 学号：24002120320 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f34e471d-dc5d-40da-b846-701a9cac0622
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星河视界 · 张曦文的网页作品站</title>
+  <meta name="description" content="高级网页设计课程作业：张曦文的个人网页作品展示站" />
+  <link rel="stylesheet" href="css/zxw_index.css" />
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="zxwBgCanvas" class="zxw-bg-canvas" aria-hidden="true"></canvas>
+  <div class="zxw-aurora zxw-aurora--one" aria-hidden="true"></div>
+  <div class="zxw-aurora zxw-aurora--two" aria-hidden="true"></div>
+
+  <div class="zxw-page">
+    <!-- 顶部信息区 -->
+    <header class="zxw-hero">
+      <p class="zxw-eyebrow">Advanced Web Design · 课程作业</p>
+      <h1 class="zxw-title">
+        星河视界<span class="zxw-title-sep">/</span><span class="zxw-title-sub">个人网页作品站</span>
+      </h1>
+      <p class="zxw-desc">以原生 HTML、CSS、JavaScript 构建页面与动效，Node.js + Express 提供接口，MySQL 存储业务数据。</p>
+
+      <ul class="zxw-meta">
+        <li class="zxw-meta-item">
+          <span class="zxw-meta-label">姓名</span>
+          <span class="zxw-meta-value">张曦文</span>
+        </li>
+        <li class="zxw-meta-item">
+          <span class="zxw-meta-label">学号</span>
+          <span class="zxw-meta-value">24002120320</span>
+        </li>
+        <li class="zxw-meta-item">
+          <span class="zxw-meta-label">项目名称</span>
+          <span class="zxw-meta-value">星河视界 · 个人网页作品站</span>
+        </li>
+        <li class="zxw-meta-item">
+          <span class="zxw-meta-label">项目类别</span>
+          <span class="zxw-meta-value">自选、模仿</span>
+        </li>
+      </ul>
+    </header>
+
+    <!-- 页面导航 -->
+    <main class="zxw-main">
+      <section class="zxw-nav-section" aria-labelledby="zxwNavTitle">
+        <div class="zxw-section-head">
+          <h2 class="zxw-section-title" id="zxwNavTitle">页面导航</h2>
+          <span class="zxw-section-count">已上线 4 个页面</span>
+        </div>
+
+        <div class="zxw-nav-grid">
+          <a class="zxw-nav-card zxw-nav-card--active" href="index.html">
+            <span class="zxw-nav-index">01</span>
+            <h3 class="zxw-nav-name">首页</h3>
+            <p class="zxw-nav-desc">项目介绍与全部页面入口，含 Canvas 背景动画</p>
+            <span class="zxw-nav-path">index.html</span>
+            <span class="zxw-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zxw-nav-card zxw-nav-card--active" href="database.html">
+            <span class="zxw-nav-index">02</span>
+            <h3 class="zxw-nav-name">数据库连接</h3>
+            <p class="zxw-nav-desc">输入用户名与密码，测试 MySQL 连接并查看服务器信息</p>
+            <span class="zxw-nav-path">database.html</span>
+            <span class="zxw-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zxw-nav-card zxw-nav-card--active" href="news.html">
+            <span class="zxw-nav-index">03</span>
+            <h3 class="zxw-nav-name">科技新闻</h3>
+            <p class="zxw-nav-desc">从 MySQL 的 zxw_news 表读取新闻，经 /api/news 接口展示</p>
+            <span class="zxw-nav-path">news.html</span>
+            <span class="zxw-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="zxw-nav-card zxw-nav-card--active" href="gallery.html">
+            <span class="zxw-nav-index">04</span>
+            <h3 class="zxw-nav-name">图文列表</h3>
+            <p class="zxw-nav-desc">读取 zxw_gallery 表，以“上图下文”网格展示图文内容</p>
+            <span class="zxw-nav-path">gallery.html</span>
+            <span class="zxw-nav-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <div class="zxw-nav-card zxw-nav-card--pending">
+            <span class="zxw-nav-index">05</span>
+            <h3 class="zxw-nav-name">更多页面</h3>
+            <p class="zxw-nav-desc">后续完成的 HTML 页面会在此处追加超链接入口</p>
+            <span class="zxw-nav-path">coming soon</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="zxw-footer">
+      <span>张曦文 · 24002120320</span>
+      <span class="zxw-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <script src="js/zxw_index.js"></script>
+</body>
+</html>
+

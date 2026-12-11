@@ -1,0 +1,216 @@
+/* ============================================================
+   豆瓣书影音后台管理页
+   姓名：张曦文 | 学号：24002120320 | 时间：2026-12-08 | 大模型：Kimi-K3
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f0f2f5;
+  color: #222;
+}
+
+.zxw_admin { display: flex; min-height: 100vh; }
+
+/* ---------- 侧边栏 ---------- */
+.zxw_sidebar {
+  width: 220px;
+  flex: none;
+  background: #1f2733;
+  color: #cfd8e3;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: width .25s ease;
+}
+.zxw_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.zxw_logo {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: #00b51d;
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+  line-height: 34px;
+}
+.zxw_brandText { font-size: 16px; font-weight: 700; color: #fff; }
+.zxw_menu { flex: 1; padding: 14px 0; }
+.zxw_menuItem {
+  display: block;
+  padding: 13px 22px;
+  font-size: 15px;
+  color: #aab4c2;
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.zxw_menuItem:hover { background: rgba(255,255,255,.05); color: #fff; }
+.zxw_menuItem.zxw_menuOn {
+  background: rgba(0,181,29,.15);
+  color: #00b51d;
+  border-left-color: #00b51d;
+}
+.zxw_sidebarFoot {
+  padding: 16px 22px;
+  font-size: 13px;
+  color: #6b7684;
+  border-top: 1px solid rgba(255,255,255,.08);
+  white-space: nowrap;
+}
+
+/* ---------- 折叠按钮 ---------- */
+.zxw_collapseBtn {
+  position: absolute;
+  top: 24px;
+  right: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #00b51d;
+  color: #fff;
+  font-size: 11px;
+  line-height: 22px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform .25s ease;
+}
+.zxw_collapseBtn:hover { background: #00a31a; }
+
+/* 折叠状态：窄栏仅图标 */
+.zxw_sidebar.zxw_sideClosed { width: 64px; }
+.zxw_sidebar.zxw_sideClosed .zxw_brandText,
+.zxw_sidebar.zxw_sideClosed .zxw_menuText,
+.zxw_sidebar.zxw_sideClosed .zxw_sidebarFoot { display: none; }
+.zxw_sidebar.zxw_sideClosed .zxw_brand { justify-content: center; padding: 22px 0; }
+.zxw_sidebar.zxw_sideClosed .zxw_menuItem { text-align: center; padding: 14px 0; font-size: 18px; }
+.zxw_sidebar.zxw_sideClosed .zxw_collapseBtn { transform: rotate(180deg); }
+
+/* ---------- 主区域 ---------- */
+.zxw_main { flex: 1; padding: 22px 26px; overflow-x: auto; }
+.zxw_topbar, .zxw_topbarAdmin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.zxw_pageTitle { font-size: 22px; font-weight: 800; }
+.zxw_adminTag {
+  background: #e6f9e9;
+  color: #00b51d;
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- 视图切换 ---------- */
+.zxw_view { display: none; }
+.zxw_view.zxw_viewOn { display: block; animation: zxw_fade .2s ease; }
+@keyframes zxw_fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 统计卡片 ---------- */
+.zxw_statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.zxw_statCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.zxw_statCard h3 { font-size: 14px; color: #999; font-weight: 400; }
+.zxw_statValue { margin-top: 10px; font-size: 28px; font-weight: 800; color: #222; }
+.zxw_statTrend { margin-top: 8px; font-size: 13px; color: #00b51d; }
+.zxw_statTrend.zxw_down { color: #e5484d; }
+
+/* ---------- 面板盒 ---------- */
+.zxw_panelBox {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.zxw_boxTitle { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.zxw_activityList p { padding: 9px 0; border-bottom: 1px solid #f2f2f2; font-size: 14px; color: #555; }
+.zxw_activityList p:last-child { border-bottom: none; }
+.zxw_activityList b { color: #00b51d; }
+
+/* ---------- 工具栏 ---------- */
+.zxw_toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.zxw_searchInput {
+  width: 260px;
+  padding: 9px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.zxw_searchInput:focus { border-color: #00b51d; }
+.zxw_tip { font-size: 14px; color: #999; }
+.zxw_btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.zxw_btnPrimary { background: #00b51d; color: #fff; }
+.zxw_btnPrimary:hover { background: #00a31a; }
+
+/* ---------- 表格 ---------- */
+.zxw_table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.zxw_table th, .zxw_table td {
+  padding: 13px 14px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid #f2f2f2;
+}
+.zxw_table th { background: #fafafa; color: #999; font-weight: 600; font-size: 13px; }
+.zxw_table tr:hover td { background: #f9fbf9; }
+.zxw_loading { text-align: center; color: #bbb; padding: 30px !important; }
+
+/* 状态徽章 */
+.zxw_badge {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.zxw_badgeGreen { background: #e6f9e9; color: #00b51d; }
+.zxw_badgeOrange { background: #fff3e0; color: #f57c00; }
+
+/* 操作按钮 */
+.zxw_opBtn {
+  border: none;
+  background: none;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.zxw_opGreen { color: #00b51d; }
+.zxw_opRed { color: #e5484d; }
+.zxw_opGray { color: #999; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 800px) {
+  .zxw_statGrid { grid-template-columns: repeat(2, 1fr); }
+}

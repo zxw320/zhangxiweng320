@@ -1,0 +1,407 @@
+<!--
+  作者：张曦文
+  建立时间：2026-12-04
+  使用大模型：Kimi-K3
+  功能名称：学生成绩分析面板（DOM查找×数组方法×函数综合实战）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学生成绩分析面板 · 张曦文</title>
+<style>
+  /* 全局重置与深色页面背景 */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #141a2e;            /* 深蓝底，衬托白色卡片 */
+    font-family: "Microsoft YaHei", sans-serif;
+    color: #1f2430;
+    padding: 24px 16px 60px;
+  }
+  /* 页面居中容器 */
+  .zxw_wrap { max-width: 1100px; margin: 0 auto; }
+
+  /* 顶部标题卡 */
+  .zxw_header {
+    background: #f2f3f7;
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .zxw_headerLeft { display: flex; align-items: center; gap: 16px; }
+  .zxw_logo {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: linear-gradient(135deg, #4f7cff, #22c1a3);
+    color: #fff; font-size: 26px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .zxw_header h1 { font-size: 28px; }
+  .zxw_badge {
+    background: #4f7cff; color: #fff; font-size: 14px; font-weight: bold;
+    padding: 6px 14px; border-radius: 20px;
+  }
+  .zxw_headerSub { color: #6b7280; font-size: 14px; margin-top: 6px; text-align: right; }
+
+  /* 通用白卡 */
+  .zxw_card {
+    background: #fff; border-radius: 18px; padding: 24px 26px; margin-bottom: 22px;
+  }
+  .zxw_sectionTitle {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px;
+  }
+  .zxw_sectionTitle::before {
+    content: ""; width: 5px; height: 20px; background: #4f7cff; border-radius: 3px;
+  }
+  .zxw_sectionTitle h2 { font-size: 20px; }
+  .zxw_sectionTitle span { color: #9aa1af; font-size: 13px; font-weight: normal; }
+
+  /* 概览统计 4 格 */
+  .zxw_stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .zxw_stat {
+    background: #f7f8fc; border-radius: 14px; padding: 22px 18px; text-align: left;
+  }
+  .zxw_stat .zxw_num { font-size: 40px; font-weight: bold; line-height: 1.1; }
+  .zxw_stat .zxw_lab { color: #6b7280; font-size: 14px; margin-top: 10px; }
+  .zxw_cBlue { color: #4f7cff; } .zxw_cGreen { color: #22c1a3; }
+  .zxw_cOrange { color: #f5a623; } .zxw_cRed { color: #ef5b6a; }
+
+  /* 各科平均分行 */
+  .zxw_subjects { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .zxw_subj { background: #f7f8fc; border-radius: 12px; padding: 14px; text-align: center; }
+  .zxw_subj .zxw_sName { color: #6b7280; font-size: 14px; }
+  .zxw_subj .zxw_sVal { font-size: 24px; font-weight: bold; color: #1f2430; margin-top: 6px; }
+
+  /* 操作行 */
+  .zxw_toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .zxw_toolbar button {
+    border: 1px solid #d8dcea; background: #fff; color: #4f7cff;
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 14px;
+  }
+  .zxw_toolbar button.zxw_active { background: #4f7cff; color: #fff; border-color: #4f7cff; }
+
+  /* 榜单三栏 */
+  .zxw_ranks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .zxw_rankBox { background: #f7f8fc; border-radius: 14px; padding: 16px; }
+  .zxw_rankBox h3 { font-size: 15px; margin-bottom: 12px; }
+  .zxw_rankWarn { background: #fff1f2; color: #ef5b6a; font-size: 13px; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; }
+  .zxw_rankItem { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; border-bottom: 1px dashed #e6e8f0; }
+  .zxw_rankItem:last-child { border-bottom: none; }
+  .zxw_rankItem b { color: #4f7cff; }
+
+  /* 学生卡片网格 */
+  .zxw_stuGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .zxw_stu {
+    border: 1px solid #eceef5; border-radius: 16px; padding: 18px; background: #fff;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .zxw_stu:hover { box-shadow: 0 8px 22px rgba(20,26,46,.12); transform: translateY(-2px); }
+  .zxw_stuHead { display: flex; align-items: center; justify-content: space-between; }
+  .zxw_stuId { display: flex; align-items: center; gap: 12px; }
+  .zxw_avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, #ff7eb3, #ff5b88);
+    color: #fff; font-size: 20px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .zxw_stuName { font-size: 18px; font-weight: bold; }
+  .zxw_stuMeta { color: #9aa1af; font-size: 13px; margin-top: 3px; }
+  .zxw_rankTag {
+    background: #f5a623; color: #fff; font-size: 13px; font-weight: bold;
+    padding: 5px 12px; border-radius: 16px;
+  }
+  .zxw_scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0; }
+  .zxw_scoreCell { background: #f7f8fc; border-radius: 10px; text-align: center; padding: 8px 4px; }
+  .zxw_scoreCell .zxw_cName { color: #9aa1af; font-size: 12px; }
+  .zxw_scoreCell .zxw_cVal { font-size: 18px; font-weight: bold; margin-top: 2px; }
+  .zxw_scoreCell.zxw_fail .zxw_cVal { color: #ef5b6a; }
+  .zxw_stuFoot {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px dashed #e6e8f0; padding-top: 12px; font-size: 14px;
+  }
+  .zxw_stuFoot .zxw_total { color: #4f7cff; font-weight: bold; }
+  .zxw_stuFoot .zxw_avg { color: #6b7280; }
+  .zxw_stu.zxw_warn { border-color: #ef5b6a; background: #fff7f8; }
+
+  /* 作者信息条 */
+  .zxw_authorBar {
+    max-width: 1100px; margin: 26px auto 0; text-align: center;
+    color: #8b93a7; font-size: 12px;
+  }
+
+  /* 响应式：窄屏下各网格改为两列 */
+  @media (max-width: 820px) {
+    .zxw_stats, .zxw_subjects, .zxw_ranks, .zxw_stuGrid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="zxw_wrap">
+
+  <!-- 顶部标题 -->
+  <div class="zxw_header">
+    <div class="zxw_headerLeft">
+      <div class="zxw_logo">分</div>
+      <h1>学生成绩分析面板</h1>
+    </div>
+    <div>
+      <span class="zxw_badge">等级二 · 目标效果</span>
+      <div class="zxw_headerSub">DOM 查找 × 数组方法 × 函数 综合实战</div>
+    </div>
+  </div>
+
+  <!-- 班级概览 -->
+  <div class="zxw_card">
+    <div class="zxw_sectionTitle">
+      <h2>班级概览</h2><span>getElementById / reduce / map / forEach</span>
+    </div>
+    <div class="zxw_stats">
+      <div class="zxw_stat"><div class="zxw_num zxw_cBlue" id="zxw_count">0</div><div class="zxw_lab">班级人数（人）</div></div>
+      <div class="zxw_stat"><div class="zxw_num zxw_cGreen" id="zxw_sum">0</div><div class="zxw_lab">班级总分</div></div>
+      <div class="zxw_stat"><div class="zxw_num zxw_cOrange" id="zxw_avg">0</div><div class="zxw_lab">班级平均分</div></div>
+      <div class="zxw_stat"><div class="zxw_num zxw_cRed" id="zxw_pass">0%</div><div class="zxw_lab">及格率（无不及格科目）</div></div>
+    </div>
+  </div>
+
+  <!-- 各科平均分 -->
+  <div class="zxw_card">
+    <div class="zxw_sectionTitle">
+      <h2>各科平均分</h2><span>reduce / forEach / querySelector / style</span>
+    </div>
+    <div class="zxw_subjects" id="zxw_subjects"></div>
+  </div>
+
+  <!-- 数据操作 -->
+  <div class="zxw_card">
+    <div class="zxw_sectionTitle">
+      <h2>数据操作</h2><span>filter / sort / querySelectorAll / classList / 事件委托</span>
+    </div>
+    <div class="zxw_toolbar" id="zxw_toolbar">
+      <button data-sort="total" class="zxw_active">按总分↓</button>
+      <button data-sort="id">按学号↑</button>
+      <button data-filter="all" class="zxw_active">全部</button>
+      <button data-filter="good">优秀</button>
+      <button data-filter="warn">含不及格</button>
+    </div>
+    <div class="zxw_stuGrid" id="zxw_stuGrid"></div>
+  </div>
+
+  <!-- 榜单与预警 -->
+  <div class="zxw_card">
+    <div class="zxw_sectionTitle">
+      <h2>榜单与预警</h2><span>filter / sort / slice / map / find / reduce / 节点关系</span>
+    </div>
+    <div class="zxw_rankWarn" id="zxw_warnTip">⚠ 班级中存在不及格科目，请关注预警名单中的学生。</div>
+    <div class="zxw_ranks">
+      <div class="zxw_rankBox">
+        <h3>优秀学生 Top3（平均≥85）</h3>
+        <div id="zxw_top3"></div>
+      </div>
+      <div class="zxw_rankBox">
+        <h3>各科状元</h3>
+        <div id="zxw_best"></div>
+      </div>
+      <div class="zxw_rankBox">
+        <h3>不及格预警</h3>
+        <div id="zxw_warn"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 作者信息条（界面可见） -->
+<div class="zxw_authorBar">
+  姓名：张曦文 | 学号：24002120320 | 时间：2026-12-04 | 大模型：Kimi-K3 | 功能名称：学生成绩分析面板
+</div>
+
+<script>
+  // ===== 学生成绩原始数据（18人，5科） =====
+  var zxw_subjectNames = ['语文', '数学', '英语', '网页设计', '数据库'];
+  var zxw_students = [
+    { name: '张明轩', id: '2024001', gender: '男', scores: [88, 95, 82, 96, 90] },
+    { name: '李思琪', id: '2024002', gender: '女', scores: [92, 78, 90, 88, 85] },
+    { name: '王浩然', id: '2024003', gender: '男', scores: [75, 88, 79, 92, 86] },
+    { name: '陈雨桐', id: '2024004', gender: '女', scores: [95, 98, 96, 94, 92] },
+    { name: '刘子涵', id: '2024005', gender: '男', scores: [58, 65, 72, 80, 68] },
+    { name: '赵欣怡', id: '2024006', gender: '女', scores: [86, 90, 88, 95, 91] },
+    { name: '孙博文', id: '2024007', gender: '男', scores: [70, 55, 68, 75, 60] },
+    { name: '周诗涵', id: '2024008', gender: '女', scores: [100, 95, 98, 97, 99] },
+    { name: '吴俊杰', id: '2024009', gender: '男', scores: [82, 86, 75, 88, 80] },
+    { name: '郑雅文', id: '2024010', gender: '女', scores: [78, 92, 85, 90, 88] },
+    { name: '黄宇轩', id: '2024011', gender: '男', scores: [65, 70, 58, 72, 68] },
+    { name: '林晓彤', id: '2024012', gender: '女', scores: [90, 85, 92, 88, 94] },
+    { name: '高志远', id: '2024013', gender: '男', scores: [88, 92, 80, 85, 82] },
+    { name: '何雨萱', id: '2024014', gender: '女', scores: [76, 80, 85, 78, 72] },
+    { name: '罗子睿', id: '2024015', gender: '男', scores: [95, 88, 90, 92, 86] },
+    { name: '宋佳怡', id: '2024016', gender: '女', scores: [68, 72, 75, 70, 65] },
+    { name: '唐梓涵', id: '2024017', gender: '男', scores: [85, 90, 88, 95, 92] },
+    { name: '许若曦', id: '2024018', gender: '女', scores: [92, 96, 94, 98, 95] }
+  ];
+
+  var zxw_sortMode = 'total';   // 当前排序方式
+  var zxw_filterMode = 'all';  // 当前过滤方式
+
+  // 计算单个学生的总分
+  function zxw_totalOf(s) {
+    return s.scores.reduce(function (a, b) { return a + b; }, 0);
+  }
+  // 计算单个学生的平均分（保留1位小数）
+  function zxw_avgOf(s) {
+    return Math.round(zxw_totalOf(s) / s.scores.length * 10) / 10;
+  }
+  // 返回该学生不及格的科目数组（<60）
+  function zxw_failSubjects(s) {
+    var arr = [];
+    s.scores.forEach(function (sc, i) { if (sc < 60) arr.push(zxw_subjectNames[i]); });
+    return arr;
+  }
+
+  // 渲染班级概览（人数/总分/平均分/及格率）
+  function zxw_renderOverview() {
+    var count = zxw_students.length;
+    var totalSum = zxw_students.reduce(function (sum, s) { return sum + zxw_totalOf(s); }, 0);
+    var avg = Math.round(totalSum / count / 5);
+    // 及格率：全科都>=60 的人数占比
+    var passCount = zxw_students.filter(function (s) { return zxw_failSubjects(s).length === 0; }).length;
+    var passRate = Math.round(passCount / count * 100);
+    document.getElementById('zxw_count').textContent = count;
+    document.getElementById('zxw_sum').textContent = totalSum;
+    document.getElementById('zxw_avg').textContent = avg;
+    document.getElementById('zxw_pass').textContent = passRate + '%';
+  }
+
+  // 渲染各科平均分
+  function zxw_renderSubjects() {
+    var box = document.getElementById('zxw_subjects');
+    box.innerHTML = '';
+    zxw_subjectNames.forEach(function (name, i) {
+      var sum = zxw_students.reduce(function (acc, s) { return acc + s.scores[i]; }, 0);
+      var val = (Math.round(sum / zxw_students.length * 10) / 10);
+      var div = document.createElement('div');
+      div.className = 'zxw_subj';
+      div.innerHTML = '<div class="zxw_sName">' + name + '</div><div class="zxw_sVal">' + val + '</div>';
+      box.appendChild(div);
+    });
+  }
+
+  // 取得「排序 + 过滤」后的学生列表
+  function zxw_getList() {
+    var list = zxw_students.slice();
+    // 排序
+    if (zxw_sortMode === 'total') {
+      list.sort(function (a, b) { return zxw_totalOf(b) - zxw_totalOf(a); });
+    } else {
+      list.sort(function (a, b) { return a.id.localeCompare(b.id); });
+    }
+    // 过滤
+    if (zxw_filterMode === 'good') {
+      list = list.filter(function (s) { return zxw_avgOf(s) >= 85; });
+    } else if (zxw_filterMode === 'warn') {
+      list = list.filter(function (s) { return zxw_failSubjects(s).length > 0; });
+    }
+    return list;
+  }
+
+  // 渲染学生卡片网格
+  function zxw_renderGrid() {
+    var grid = document.getElementById('zxw_stuGrid');
+    grid.innerHTML = '';
+    var list = zxw_getList();
+    // 计算排名（按总分排序的名次）
+    var ranked = zxw_students.slice().sort(function (a, b) { return zxw_totalOf(b) - zxw_totalOf(a); });
+    var rankMap = {};
+    ranked.forEach(function (s, i) { rankMap[s.id] = i + 1; });
+
+    list.forEach(function (s) {
+      var fails = zxw_failSubjects(s);
+      var card = document.createElement('div');
+      card.className = 'zxw_stu' + (fails.length ? ' zxw_warn' : '');
+      var scoreCells = s.scores.map(function (sc, i) {
+        return '<div class="zxw_scoreCell' + (sc < 60 ? ' zxw_fail' : '') + '">' +
+               '<div class="zxw_cName">' + zxw_subjectNames[i].charAt(0) + '</div>' +
+               '<div class="zxw_cVal">' + sc + '</div></div>';
+      }).join('');
+      var status = fails.length ? ('不及格科目：' + fails.join('、')) : '全科及格 ✓';
+      card.innerHTML =
+        '<div class="zxw_stuHead">' +
+          '<div class="zxw_stuId">' +
+            '<div class="zxw_avatar">' + s.name.charAt(0) + '</div>' +
+            '<div><div class="zxw_stuName">' + s.name + '</div>' +
+            '<div class="zxw_stuMeta">' + s.id + ' · ' + s.gender + '</div></div>' +
+          '</div>' +
+          '<span class="zxw_rankTag">第' + rankMap[s.id] + '名</span>' +
+        '</div>' +
+        '<div class="zxw_scores">' + scoreCells + '</div>' +
+        '<div class="zxw_stuFoot">' +
+          '<span class="zxw_total">总分 ' + zxw_totalOf(s) + '</span>' +
+          '<span class="zxw_avg">均分 ' + zxw_avgOf(s) + '　' + status + '</span>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  // 渲染榜单与预警（Top3 / 各科状元 / 不及格预警）
+  function zxw_renderRanks() {
+    // 优秀 Top3（平均>=85，按平均降序取前3）
+    var top3 = zxw_students.filter(function (s) { return zxw_avgOf(s) >= 85; })
+                           .sort(function (a, b) { return zxw_avgOf(b) - zxw_avgOf(a); })
+                           .slice(0, 3);
+    document.getElementById('zxw_top3').innerHTML = top3.map(function (s, i) {
+      return '<div class="zxw_rankItem"><span>' + (i + 1) + ' ' + s.name + '（' + s.id + '）</span><b>' + zxw_avgOf(s) + '</b></div>';
+    }).join('');
+
+    // 各科状元（每科最高分的学生）
+    var bestHtml = zxw_subjectNames.map(function (name, i) {
+      var top = zxw_students.slice().sort(function (a, b) { return b.scores[i] - a.scores[i]; })[0];
+      return '<div class="zxw_rankItem"><span>' + name + ' ' + top.name + '</span><b>' + top.scores[i] + '</b></div>';
+    }).join('');
+    document.getElementById('zxw_best').innerHTML = bestHtml;
+
+    // 不及格预警
+    var warned = zxw_students.filter(function (s) { return zxw_failSubjects(s).length > 0; });
+    document.getElementById('zxw_warn').innerHTML = warned.map(function (s, i) {
+      return '<div class="zxw_rankItem"><span>' + (i + 1) + ' ' + s.name + '（' + zxw_failSubjects(s).join('/') + '）</span><b>' + zxw_totalOf(s) + '分</b></div>';
+    }).join('');
+
+    // 顶部预警提示
+    document.getElementById('zxw_warnTip').style.display = warned.length ? 'block' : 'none';
+  }
+
+  // 绑定工具栏按钮（事件委托）：排序 + 过滤
+  function zxw_bindToolbar() {
+    var bar = document.getElementById('zxw_toolbar');
+    bar.addEventListener('click', function (e) {
+      var btn = e.target;
+      if (btn.tagName !== 'BUTTON') return;
+      if (btn.dataset.sort) {
+        zxw_sortMode = btn.dataset.sort;
+        // 排序按钮高亮互斥
+        bar.querySelectorAll('[data-sort]').forEach(function (b) { b.classList.remove('zxw_active'); });
+        btn.classList.add('zxw_active');
+      } else if (btn.dataset.filter) {
+        zxw_filterMode = btn.dataset.filter;
+        bar.querySelectorAll('[data-filter]').forEach(function (b) { b.classList.remove('zxw_active'); });
+        btn.classList.add('zxw_active');
+      }
+      zxw_renderGrid();
+    });
+  }
+
+  // 页面初始化：依次渲染各模块
+  function zxw_init() {
+    zxw_renderOverview();
+    zxw_renderSubjects();
+    zxw_renderGrid();
+    zxw_renderRanks();
+    zxw_bindToolbar();
+  }
+  zxw_init();
+</script>
+</body>
+</html>

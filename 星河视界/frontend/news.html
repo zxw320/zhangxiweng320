@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- 姓名：张曦文 | 学号：24002120320 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f34e471d-dc5d-40da-b846-701a9cac0622
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技新闻 · 星河视界</title>
+  <meta name="description" content="从 MySQL 数据库读取的科技新闻列表，数据由 /api/news 接口提供" />
+  <link rel="stylesheet" href="css/zxw_index.css" />
+  <link rel="stylesheet" href="css/zxw_news.css" />
+</head>
+<body>
+  <canvas id="zxwBgCanvas" class="zxw-bg-canvas" aria-hidden="true"></canvas>
+  <div class="zxw-aurora zxw-aurora--one" aria-hidden="true"></div>
+  <div class="zxw-aurora zxw-aurora--two" aria-hidden="true"></div>
+
+  <div class="zxw-page">
+    <header class="zxw-hero">
+      <a class="zxw_news_back" href="index.html">← 返回首页</a>
+      <p class="zxw-eyebrow">Tech News · MySQL 数据驱动</p>
+      <h1 class="zxw-title zxw_news_page_title">科技新闻</h1>
+      <p class="zxw-desc">新闻数据存放在 MySQL 的 zxw_news 表中，由后端接口实时读取，按发布时间倒序展示。</p>
+    </header>
+
+    <main class="zxw-main">
+      <!-- 顶部接口地址 -->
+      <section class="zxw_news_api" aria-label="当前调用的后端接口">
+        <span class="zxw_news_api_label">当前调用接口</span>
+        <a class="zxw_news_api_link" href="https://zxw320.github.io/zhangxiweng320/星河视界/frontend/news.html" target="_blank" rel="noopener">
+          GET http://localhost:8422/api/news
+        </a>
+      </section>
+
+      <div class="zxw_news_section_head">
+        <h2 class="zxw_news_section_title">新闻列表</h2>
+        <span class="zxw_news_count" id="zxwNewsCount">加载中…</span>
+      </div>
+
+      <div class="zxw_news_list" id="zxwNewsList" aria-live="polite"></div>
+      <p class="zxw_news_state" id="zxwNewsState" data-state="loading">正在加载新闻数据…</p>
+    </main>
+
+    <footer class="zxw-footer">
+      <span>张曦文 · 24002120320</span>
+      <span class="zxw-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <!-- 复用首页的背景动画与后端健康检查 -->
+  <script src="js/zxw_index.js"></script>
+  <script src="js/zxw_news.js"></script>
+</body>
+</html>
+

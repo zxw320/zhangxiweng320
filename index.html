@@ -1,27 +1,984 @@
-<!--
-  姓名：张曦文 | 学号：24002120320
-  时间：2026-12-10 | 大模型：GLM-5.3-Flash
-  说明：站点首页重定向——进入即跳转到「逸游旅行」项目演示版
--->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>逸游旅行 - 张曦文 24002120320</title>
-  <meta http-equiv="refresh" content="0; url=youyi-travel/frontend/index.html">
+  <meta name="description" content="张曦文的《高级网页设计》课堂实践目录">
+  <title>高级网页设计 · 张曦文的课堂实践</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #eef2f7; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-    .zxw-box { background: #fff; border-radius: 12px; padding: 32px 40px; box-shadow: 0 4px 16px rgba(0,0,0,.08); text-align: center; }
-    .zxw-box a { color: #1f6ef2; font-weight: bold; text-decoration: none; }
+    :root {
+      --bg: #070b12;
+      --bg-soft: #0b1120;
+      --panel: rgba(255, 255, 255, .045);
+      --panel-strong: rgba(255, 255, 255, .07);
+      --line: rgba(255, 255, 255, .09);
+      --ink: #e9f0f7;
+      --muted: #8b9bb0;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+      --sans: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Songti SC", "Microsoft YaHei", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 82% -8%, rgba(94, 234, 212, .16), transparent 62%),
+        radial-gradient(760px 460px at 8% 8%, rgba(167, 139, 250, .16), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px) 0 0 / 44px 44px,
+        var(--bg);
+      font-family: var(--serif);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .page-shell {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 18, .72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--sans);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--teal), var(--violet));
+      box-shadow: 0 0 16px rgba(94, 234, 212, .55);
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      letter-spacing: .06em;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav a:hover { color: var(--teal); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+      gap: 56px;
+      align-items: center;
+      padding: 92px 0 66px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--teal);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      background: var(--teal);
+      content: "";
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(46px, 7.6vw, 92px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      font-weight: 700;
+    }
+
+    .grad {
+      background: linear-gradient(100deg, var(--teal) 0%, var(--blue) 45%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 16px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+
+    .meta span {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+      color: #c8d4e2;
+    }
+
+    .meta strong { color: var(--ink); }
+
+    .stats {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .38);
+      backdrop-filter: blur(10px);
+    }
+
+    .stats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--teal);
+    }
+
+    .live::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(94, 234, 212, .14);
+      content: "";
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      font-family: var(--sans);
+    }
+
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .stat strong {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .stat strong em { color: var(--teal); font-style: normal; font-size: 13px; }
+
+    .catalog { padding: 20px 0 40px; }
+
+    .filter-bar {
+      position: sticky;
+      top: 61px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      margin-bottom: 26px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 18, .78);
+      backdrop-filter: blur(12px);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+
+    .filter:hover { color: var(--ink); border-color: rgba(94, 234, 212, .45); }
+
+    .filter[aria-pressed="true"] {
+      border-color: var(--teal);
+      background: rgba(94, 234, 212, .12);
+      color: var(--teal);
+    }
+
+    .search {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 280px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(94, 234, 212, .12); }
+
+    .search svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      width: 15px;
+      height: 15px;
+      transform: translateY(-50%);
+      stroke: var(--muted);
+    }
+
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      min-height: 248px;
+      flex-direction: column;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .018));
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .card::before {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      width: 54px;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .card::after {
+      position: absolute;
+      right: -48px;
+      bottom: -60px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+      opacity: .07;
+      transition: opacity .25s ease;
+    }
+
+    .card[hidden] { display: none; }
+
+    .card[data-accent="teal"] { --accent: var(--teal); }
+    .card[data-accent="violet"] { --accent: var(--violet); }
+    .card[data-accent="blue"] { --accent: var(--blue); }
+    .card[data-accent="amber"] { --accent: var(--amber); }
+    .card[data-accent="pink"] { --accent: var(--pink); }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, .35);
+    }
+
+    .card:hover::after { opacity: .16; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      font-family: var(--sans);
+    }
+
+    .card-no {
+      color: var(--accent);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .chip {
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .card h3 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .card p {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .card-links {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+      padding-bottom: 3px;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .card-link span { color: var(--accent); font-size: 16px; }
+
+    .card-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    .empty {
+      display: none;
+      padding: 60px 20px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-family: var(--sans);
+      text-align: center;
+    }
+
+    .file-index {
+      margin-top: 66px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    .file-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 20px;
+      font-family: var(--sans);
+    }
+
+    .file-head h3 { margin: 0; font-family: var(--serif); font-size: 28px; letter-spacing: -.02em; }
+    .file-head span { color: var(--muted); font-size: 13px; }
+
+    .dir-block {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .028);
+    }
+
+    .dir-block + .dir-block { margin-top: 12px; }
+
+    .dir-title {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing: .08em;
+    }
+
+    .dir-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+
+    .dir-list li {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .dir-list a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .dir-list a:hover { color: var(--teal); }
+    .dir-list span { color: var(--muted); font-size: 12px; }
+
+    .prompt {
+      margin: 60px 0 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prompt summary {
+      padding: 18px 0;
+      color: #c8d4e2;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .prompt p {
+      max-width: 940px;
+      margin: 0 0 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .025);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+    }
+
+    footer a { color: var(--teal); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .page-shell { width: min(100% - 28px, 620px); }
+      .nav { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 62px 0 44px; }
+      h1 { font-size: clamp(44px, 13vw, 68px); }
+      .filter-bar { position: static; }
+      .search { flex: 1 1 100%; }
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 220px; }
+      .dir-list { grid-template-columns: 1fr; }
+      .file-head { flex-direction: column; gap: 4px; }
+    }
   </style>
 </head>
 <body>
-  <div class="zxw-box">
-    <h1>🌍 逸游旅行</h1>
-    <p>正在进入项目演示版…</p>
-    <p><a href="youyi-travel/frontend/index.html">如果没有自动跳转，点击这里进入</a></p>
-    <p style="color:#999;font-size:13px;">移动端交互实验旧版入口：<a href="mobile-lab.html" style="color:#999;">指尖实验室</a></p>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>ZXW / WEB STUDY</a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#catalog">课堂目录</a>
+        <a href="#files">文件索引</a>
+        <a href="#prompt">制作说明</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Advanced Web Design · Practice Archive</p>
+          <h1 id="page-title"><span class="grad">张曦文</span>的<br>高级网页设计</h1>
+          <p class="hero-copy">把课堂里的布局、图标与交互练习，整理成一份持续生长的网页档案。每一次打开，都是下一次创作的起点。</p>
+          <div class="meta">
+            <span>姓名 <strong>张曦文</strong></span>
+            <span>学号 <strong>24002120320</strong></span>
+            <span>2026 秋季学期</span>
+          </div>
+        </div>
+        <aside class="stats" aria-label="目录统计">
+          <div class="stats-head"><span>ARCHIVE OVERVIEW</span><span class="live">持续更新</span></div>
+          <div class="stat"><span>课堂实践入口</span><strong>25 <em>个</em></strong></div>
+          <div class="stat"><span>内容模块</span><strong>7 <em>类</em></strong></div>
+          <div class="stat"><span>最近更新</span><strong>12.09</strong></div>
+        </aside>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="filter-bar">
+          <h2 id="catalog-title" class="visually-hidden">课堂目录</h2>
+          <div class="filters" role="group" aria-label="按模块筛选">
+          <button class="filter" type="button" data-filter="全部" aria-pressed="true">全部</button>
+          <button class="filter" type="button" data-filter="基础练习" aria-pressed="false">基础练习</button>
+          <button class="filter" type="button" data-filter="字体图标" aria-pressed="false">字体图标</button>
+          <button class="filter" type="button" data-filter="移动端" aria-pressed="false">移动端</button>
+          <button class="filter" type="button" data-filter="测试交互" aria-pressed="false">测试交互</button>
+          <button class="filter" type="button" data-filter="综合项目" aria-pressed="false">综合项目</button>
+          <button class="filter" type="button" data-filter="大模型" aria-pressed="false">大模型</button>
+          <button class="filter" type="button" data-filter="四级项目" aria-pressed="false">四级项目</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">搜索课堂页面</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="searchInput" type="search" placeholder="搜索页面标题或关键词…" autocomplete="off">
+          </label>
+        </div>
+        <div class="result-line"><span id="resultCount">共 25 个页面</span><span>点击卡片底部链接进入页面</span></div>
+
+        <div class="grid" id="cardGrid">
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="flex布局复习 导航布局、三等分布局、响应式卡片网格与侧边栏布局练习。 平时">
+            <div class="card-top"><span class="card-no">01</span><span class="chip">平时</span></div>
+            <h3>flex布局复习</h3>
+            <p>导航布局、三等分布局、响应式卡片网格与侧边栏布局练习。</p>
+            <div class="card-links"><a class="card-link" href="平时/9.2.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="js对象的应用 10.9.html 平时">
+            <div class="card-top"><span class="card-no">02</span><span class="chip">平时</span></div>
+            <h3>JS对象的应用</h3>
+            <p>10.9.html</p>
+            <div class="card-links"><a class="card-link" href="平时/10.9.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="js函数 10.10.html 平时">
+            <div class="card-top"><span class="card-no">03</span><span class="chip">平时</span></div>
+            <h3>JS函数</h3>
+            <p>10.10.html</p>
+            <div class="card-links"><a class="card-link" href="平时/10.10.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="事件的冒泡与捕获 10.14.html 平时">
+            <div class="card-top"><span class="card-no">04</span><span class="chip">平时</span></div>
+            <h3>事件的冒泡与捕获</h3>
+            <p>10.14.html</p>
+            <div class="card-links"><a class="card-link" href="平时/10.14.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="js内部对象 10.14.2.html 平时">
+            <div class="card-top"><span class="card-no">05</span><span class="chip">平时</span></div>
+            <h3>JS内部对象</h3>
+            <p>10.14.2.html</p>
+            <div class="card-links"><a class="card-link" href="平时/10.14.2.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="violet" data-group="字体图标" data-search="svg图标 使用本地 iconfont 文件完成 svg symbol 图标与底部标签栏交互。 font">
+            <div class="card-top"><span class="card-no">06</span><span class="chip">FONT</span></div>
+            <h3>SVG图标</h3>
+            <p>使用本地 iconfont 文件完成 SVG Symbol 图标与底部标签栏交互。</p>
+            <div class="card-links"><a class="card-link" href="font/9.9.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="violet" data-group="字体图标" data-search="数据类型与运算符 9.23.html font">
+            <div class="card-top"><span class="card-no">07</span><span class="chip">FONT</span></div>
+            <h3>数据类型与运算符</h3>
+            <p>9.23.html</p>
+            <div class="card-links"><a class="card-link" href="font/9.23.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="violet" data-group="字体图标" data-search="iconfont demo iconfont 自动生成的本地演示页，可查看 unicode、font class 与 symbol 用法。 font">
+            <div class="card-top"><span class="card-no">08</span><span class="chip">FONT</span></div>
+            <h3>iconfont Demo</h3>
+            <p>iconfont 自动生成的本地演示页，可查看 Unicode、Font class 与 Symbol 用法。</p>
+            <div class="card-links"><a class="card-link" href="font/demo_index.html">查看图标库 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="blue" data-group="移动端" data-search="指尖实验室 · 移动端触摸交互 四个递进的触摸实验：事件探针、美食手势卡片、西湖图片查看器与摇一摇菜谱，桌面/手机均可体验。 mobile">
+            <div class="card-top"><span class="card-no">09</span><span class="chip">MOBILE</span></div>
+            <h3>指尖实验室 · 移动端触摸交互</h3>
+            <p>四个递进的触摸实验：事件探针、美食手势卡片、西湖图片查看器与摇一摇菜谱，桌面/手机均可体验。</p>
+            <div class="card-links"><a class="card-link" href="平时/移动端事件/index.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="blue" data-group="移动端" data-search="中华美食卡片 · 左右滑动手势 左右滑动探索四道风味，40px 阈值、300ms 冷却与边界提示。 mobile">
+            <div class="card-top"><span class="card-no">10</span><span class="chip">MOBILE</span></div>
+            <h3>中华美食卡片 · 左右滑动手势</h3>
+            <p>左右滑动探索四道风味，40px 阈值、300ms 冷却与边界提示。</p>
+            <div class="card-links"><a class="card-link" href="平时/移动端事件/mobile-gesture.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="blue" data-group="移动端" data-search="摇一摇 · 摇出今日菜谱 调用加速度传感器识别摇动，无传感器时也可点击按钮抽取。 mobile">
+            <div class="card-top"><span class="card-no">11</span><span class="chip">MOBILE</span></div>
+            <h3>摇一摇 · 摇出今日菜谱</h3>
+            <p>调用加速度传感器识别摇动，无传感器时也可点击按钮抽取。</p>
+            <div class="card-links"><a class="card-link" href="平时/移动端事件/mobile-sensor.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="blue" data-group="移动端" data-search="西湖图片查看器 · 双指缩放 以双指中点为基准 1x—4x 缩放，支持双击切换与单指拖动。 mobile">
+            <div class="card-top"><span class="card-no">12</span><span class="chip">MOBILE</span></div>
+            <h3>西湖图片查看器 · 双指缩放</h3>
+            <p>以双指中点为基准 1x—4x 缩放，支持双击切换与单指拖动。</p>
+            <div class="card-links"><a class="card-link" href="平时/移动端事件/mobile-zoom.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="amber" data-group="测试交互" data-search="音乐手机 课堂测试8/index.html test 8">
+            <div class="card-top"><span class="card-no">13</span><span class="chip">TEST 8</span></div>
+            <h3>音乐手机</h3>
+            <p>课堂测试8/index.html</p>
+            <div class="card-links"><a class="card-link" href="平时/课堂测试8/index.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="amber" data-group="测试交互" data-search="大国重器光影展 · swiper 轮播课堂任务 使用本地 swiper 资源完成的轮播页面，不依赖外网 cdn。 test 9">
+            <div class="card-top"><span class="card-no">14</span><span class="chip">TEST 9</span></div>
+            <h3>大国重器光影展 · Swiper 轮播课堂任务</h3>
+            <p>使用本地 Swiper 资源完成的轮播页面，不依赖外网 CDN。</p>
+            <div class="card-links"><a class="card-link" href="平时/课堂测试9/index.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="amber" data-group="测试交互" data-search="新闻中心 新闻 tab 选项卡练习，脚本位于同级 js/tab.js。 tab">
+            <div class="card-top"><span class="card-no">15</span><span class="chip">TAB</span></div>
+            <h3>新闻中心</h3>
+            <p>新闻 Tab 选项卡练习，脚本位于同级 js/tab.js。</p>
+            <div class="card-links"><a class="card-link" href="平时/tab.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="amber" data-group="测试交互" data-search="抓小球小游戏 2 分钟反应力挑战：点蓝色小球 +2 分，点空白 -1 分。 game">
+            <div class="card-top"><span class="card-no">16</span><span class="chip">GAME</span></div>
+            <h3>抓小球小游戏</h3>
+            <p>2 分钟反应力挑战：点蓝色小球 +2 分，点空白 -1 分。</p>
+            <div class="card-links"><a class="card-link" href="平时/zxw_catchball.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="抓小球游戏 · 函数的三个方法 10.16.html 平时">
+            <div class="card-top"><span class="card-no">17</span><span class="chip">平时</span></div>
+            <h3>抓小球游戏 · 函数的三个方法</h3>
+            <p>10.16.html</p>
+            <div class="card-links"><a class="card-link" href="平时/10.16.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="学生成绩分析面板 dom 查找 × 数组方法 × 函数综合实战：班级概览、榜单、预警。 平时">
+            <div class="card-top"><span class="card-no">18</span><span class="chip">平时</span></div>
+            <h3>学生成绩分析面板</h3>
+            <p>DOM 查找 × 数组方法 × 函数综合实战：班级概览、榜单、预警。</p>
+            <div class="card-links"><a class="card-link" href="平时/zxw_scoreboard.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="基础练习" data-search="古诗卡片 · fetch 数据渲染 从 json 到 fetch：优先请求本地接口，服务未启动时自动使用内置示例数据渲染。 平时">
+            <div class="card-top"><span class="card-no">19</span><span class="chip">平时</span></div>
+            <h3>古诗卡片 · fetch 数据渲染</h3>
+            <p>从 JSON 到 fetch：优先请求本地接口，服务未启动时自动使用内置示例数据渲染。</p>
+            <div class="card-links"><a class="card-link" href="平时/zxw_poems.html">打开课堂页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="pink" data-group="综合项目" data-search="星河视界 · 个人网页作品站 自选全栈作业：原生前端 + node/express 接口 + mysql，含首页/图库/资讯/数据库四页。 全栈项目">
+            <div class="card-top"><span class="card-no">20</span><span class="chip">全栈项目</span></div>
+            <h3>星河视界 · 个人网页作品站</h3>
+            <p>自选全栈作业：原生前端 + Node/Express 接口 + MySQL，含首页/图库/资讯/数据库四页。</p>
+            <div class="card-links"><a class="card-link" href="星河视界/frontend/index.html">打开项目首页 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="大模型" data-search="中华美食街在线客服 · rag 知识库问答 课程作业：基于知识库的智能客服（只答营业时间/招牌菜/配送范围）；本页为纯前端规则演示，未连接真实模型与知识库。 大模型应用">
+            <div class="card-top"><span class="card-no">21</span><span class="chip">大模型应用</span></div>
+            <h3>中华美食街在线客服 · RAG 知识库问答</h3>
+            <p>课程作业：基于知识库的智能客服（只答营业时间/招牌菜/配送范围）；本页为纯前端规则演示，未连接真实模型与知识库。</p>
+            <div class="card-links"><a class="card-link" href="平时/llm.html">打开客服演示页面 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="teal" data-group="大模型" data-search="ai 网页检测报告 对中华美食街在线客服 4 张页面截图做质量检测（功能/布局/问题/建议）。 大模型应用">
+            <div class="card-top"><span class="card-no">22</span><span class="chip">大模型应用</span></div>
+            <h3>AI 网页检测报告</h3>
+            <p>对中华美食街在线客服 4 张页面截图做质量检测（功能/布局/问题/建议）。</p>
+            <div class="card-links"><a class="card-link" href="ai-web-report/index.html">查看检测报告 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="violet" data-group="四级项目" data-search="手机端豆瓣 · 书影音还原 首页推荐流 / 书影音 6 频道 / 我的个人中心，底部 tab 整站跳转，html 与 css 分离。 四级项目1">
+            <div class="card-top"><span class="card-no">23</span><span class="chip">四级项目1</span></div>
+            <h3>手机端豆瓣 · 书影音还原</h3>
+            <p>首页推荐流 / 书影音 6 频道 / 我的个人中心，底部 Tab 整站跳转，HTML 与 CSS 分离。</p>
+            <div class="card-links"><a class="card-link" href="四级项目1/douban/index.html">打开豆瓣单页 <span aria-hidden="true">→</span></a><a class="card-link" href="四级项目1/douban/admin.html">后台管理页 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="violet" data-group="四级项目" data-search="豆瓣单页 · iconfont 底部导航 把豆瓣整页复制到四级项目2，底部 tabbar 图标换成 iconfont 字体图标（首页/书影音/小组/市集/我）。 四级项目2">
+            <div class="card-top"><span class="card-no">24</span><span class="chip">四级项目2</span></div>
+            <h3>豆瓣单页 · iconfont 底部导航</h3>
+            <p>把豆瓣整页复制到四级项目2，底部 Tabbar 图标换成 iconfont 字体图标（首页/书影音/小组/市集/我）。</p>
+            <div class="card-links"><a class="card-link" href="四级项目2/douban/index.html">打开豆瓣单页 <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card" data-accent="violet" data-group="四级项目" data-search="豆瓣书影音 · ai 智能客服 llm 应用设计实验：express 中间层 + rag 知识库问答 + 多轮对话；未启动服务时自动使用本地规则回复。 四级项目3">
+            <div class="card-top"><span class="card-no">25</span><span class="chip">四级项目3</span></div>
+            <h3>豆瓣书影音 · AI 智能客服</h3>
+            <p>LLM 应用设计实验：Express 中间层 + RAG 知识库问答 + 多轮对话；未启动服务时自动使用本地规则回复。</p>
+            <div class="card-links"><a class="card-link" href="四级项目3/frontend/index.html">打开 AI 客服页（无后端时自动本地演示） <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+        <div class="empty" id="emptyState">没有找到匹配的页面，试试其他关键词或切换模块。</div>
+
+        <div class="file-index" id="files" aria-labelledby="all-files-title">
+          <div class="file-head">
+            <h3 id="all-files-title">全站文件索引</h3>
+            <span>35 个文件 · 按目录分组</span>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">平时/</h3>
+            <ul class="dir-list">
+              <li><a href="平时/9.2.html">9.2.html</a><span>flex布局复习</span></li>
+              <li><a href="平时/10.9.html">10.9.html</a><span>JS对象的应用</span></li>
+              <li><a href="平时/10.10.html">10.10.html</a><span>JS函数</span></li>
+              <li><a href="平时/10.14.html">10.14.html</a><span>事件的冒泡与捕获</span></li>
+              <li><a href="平时/10.14.2.html">10.14.2.html</a><span>JS内部对象</span></li>
+              <li><a href="平时/10.16.html">10.16.html</a><span>抓小球游戏·函数的三个方法</span></li>
+              <li><a href="平时/zxw_catchball.html">zxw_catchball.html</a><span>抓小球小游戏</span></li>
+              <li><a href="平时/zxw_scoreboard.html">zxw_scoreboard.html</a><span>学生成绩分析面板</span></li>
+              <li><a href="平时/zxw_poems.html">zxw_poems.html</a><span>古诗卡片·fetch数据渲染</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">星河视界/（全栈作业）</h3>
+            <ul class="dir-list">
+              <li><a href="星河视界/frontend/index.html">frontend/index.html</a><span>项目首页·Canvas背景动画</span></li>
+              <li><a href="星河视界/frontend/gallery.html">frontend/gallery.html</a><span>图库页</span></li>
+              <li><a href="星河视界/frontend/news.html">frontend/news.html</a><span>资讯页</span></li>
+              <li><a href="星河视界/frontend/database.html">frontend/database.html</a><span>数据库页</span></li>
+              <li><a href="星河视界/readme.md">readme.md</a><span>项目说明与启动方式</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">font/</h3>
+            <ul class="dir-list">
+              <li><a href='font/9.9.html'>9.9.html</a><span>SVG图标</span></li>
+              <li><a href='font/9.23.html'>9.23.html</a><span>数据类型与运算符</span></li>
+              <li><a href='font/demo_index.html'>demo_index.html</a><span>iconfont Demo</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">移动端事件/</h3>
+            <ul class="dir-list">
+              <li><a href="平时/移动端事件/index.html">index.html</a><span>指尖实验室 · 四关移动端交互</span></li>
+              <li><a href="平时/移动端事件/mobile-gesture.html">mobile-gesture.html</a><span>中华美食卡片 · 左右滑动手势</span></li>
+              <li><a href="平时/移动端事件/mobile-sensor.html">mobile-sensor.html</a><span>摇一摇 · 摇出今日菜谱</span></li>
+              <li><a href="平时/移动端事件/mobile-zoom.html">mobile-zoom.html</a><span>西湖图片查看器 · 双指缩放</span></li>
+              <li><a href="平时/移动端事件/mobile-events.html">mobile-events.html</a><span>事件侦探 · 触摸探针</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">课堂测试8/</h3>
+            <ul class="dir-list">
+              <li><a href="平时/课堂测试8/index.html">index.html</a><span>音乐手机</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">课堂测试9/</h3>
+            <ul class="dir-list">
+              <li><a href="平时/课堂测试9/index.html">index.html</a><span>大国重器光影展 · Swiper 轮播课堂任务</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">ai-web-report/</h3>
+            <ul class="dir-list">
+              <li><a href='ai-web-report/index.html'>index.html</a><span>AI 网页检测报告 · 中华美食街客服页</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">四级项目1/douban/</h3>
+            <ul class="dir-list">
+              <li><a href="四级项目1/douban/index.html">index.html</a><span>豆瓣书影音真正单页（首页/书影音/我的 三 section 合并）</span></li>
+              <li><a href="四级项目1/douban/admin.html">admin.html</a><span>豆瓣书影音后台管理（数据看板/内容/评论/用户）</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">四级项目2/</h3>
+            <ul class="dir-list">
+              <li><a href="四级项目2/index.html">index.html</a><span>入口跳转页（自动跳转到豆瓣单页）</span></li>
+              <li><a href="四级项目2/douban/index.html">douban/index.html</a><span>豆瓣单页 · 底部图标换成 iconfont 字体图标</span></li>
+              <li><a href="四级项目2/douban/admin.html">douban/admin.html</a><span>豆瓣后台管理（随项目复制）</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">四级项目3/</h3>
+            <ul class="dir-list">
+              <li><a href="四级项目3/frontend/index.html">frontend/index.html</a><span>AI 智能客服聊天页（无后端时使用本地规则演示）</span></li>
+              <li><a href="四级项目3/README.md">README.md</a><span>项目说明与启动步骤</span></li>
+            </ul>
+          </div>
+
+          <div class="dir-block">
+            <h3 class="dir-title">根目录</h3>
+            <ul class="dir-list">
+              <li><a href="平时/tab.html">tab.html</a><span>新闻中心</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <details class="prompt" id="prompt">
+        <summary>本页制作提示词</summary>
+        <p>创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为张曦文的《高级网页设计》课堂实践，美化页面，课堂目录中包含flex复习、字体图标、其余模块后续在增加。页面中包括本提示词。</p>
+      </details>
+    </main>
+
+    <footer>
+      <span>© 2026 张曦文（学号 24002120320）· 高级网页设计课堂实践</span>
+      <span>以代码记录学习过程 · <a href="#catalog">回到目录 ↑</a></span>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var searchInput = document.getElementById('searchInput');
+      var resultCount = document.getElementById('resultCount');
+      var emptyState = document.getElementById('emptyState');
+      var currentGroup = '全部';
+
+      // 中文参数用 Base64URL 编码，避免部分静态服务器拒绝含中文的 URL
+      function encodeParam(value) {
+        var bytes = new TextEncoder().encode(value);
+        var binary = '';
+        bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      // 所有课堂卡片统一通过深色模板外壳打开，保留原页面内容
+      Array.prototype.forEach.call(document.querySelectorAll('.card-link'), function (link) {
+        var raw = link.getAttribute('href');
+        if (!raw || raw.charAt(0) === '#' || raw.indexOf('://') !== -1) return;
+        var card = link.closest('.card');
+        var title = card ? card.querySelector('h3').textContent.trim() : '课堂页面';
+        var chip = card ? card.querySelector('.chip').textContent.trim() : 'DEMO';
+        link.setAttribute('href', 'shell.html?p=' + encodeParam(raw)
+          + '&t=' + encodeParam(title)
+          + '&c=' + encodeParam(chip));
+      });
+
+      // 文件索引中的 HTML 页面也统一通过模板外壳打开，README 等非页面文件保持直达
+      Array.prototype.forEach.call(document.querySelectorAll('.dir-list a'), function (link) {
+        var raw = link.getAttribute('href');
+        if (!raw || !/\.html?$/i.test(raw)) return;
+        var item = link.closest('li');
+        var block = link.closest('.dir-block');
+        var descNode = item ? item.querySelector('span') : null;
+        var dirNode = block ? block.querySelector('.dir-title') : null;
+        var title = descNode ? descNode.textContent.trim() : link.textContent.trim();
+        var category = dirNode ? dirNode.textContent.trim().replace(/\/$/, '') : 'FILES';
+        link.setAttribute('href', 'shell.html?p=' + encodeParam(raw)
+          + '&t=' + encodeParam(title)
+          + '&c=' + encodeParam(category));
+      });
+
+      function applyFilter() {
+        var keyword = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var groupMatch = currentGroup === '全部' || card.getAttribute('data-group') === currentGroup;
+          var keywordMatch = !keyword || card.getAttribute('data-search').indexOf(keyword) !== -1;
+          var show = groupMatch && keywordMatch;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        resultCount.textContent = '共 ' + visible + ' 个页面';
+        emptyState.style.display = visible ? 'none' : 'block';
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          currentGroup = button.getAttribute('data-filter');
+          buttons.forEach(function (item) {
+            item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+      applyFilter();
+    })();
+  </script>
 </body>
 </html>

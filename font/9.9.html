@@ -1,0 +1,64 @@
+<!--
+  姓名：张曦文 | 学号：24002120320 |
+  时间：2026-11-04 | 大模型：Kimi-K3
+  功能名称：SVG 图标
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG图标</title>
+    <script src="iconfont.js"></script>
+    <link rel="stylesheet" href="9.9.css">
+</head>
+<body>
+    <h3>SVG图标</h3>
+    <div class="tab-nav">
+        <div class="tab-item active" onclick="changeTab(this)">
+        <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-huahua"></use>
+        </svg>
+            <span>收藏</span>
+            <div class="budge-dot" id="budge-home"></div>
+        </div>
+        <div class="tab-item" onclick="changeTab(this)">
+        <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-a-ziyuan253"></use>
+        </svg>
+            <span>转发</span>
+            <div class="budge-num" id="budge-plan">6</div>
+        </div>
+        <div class="tab-item" onclick="changeTab(this)">
+        <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-diqiuyi"></use>
+        </svg>
+            <span>分享</span>
+            <div class="budge-dot" id="budge-home"></div>
+        </div>
+        <div class="tab-item" onclick="changeTab(this)">
+        <svg class="icon" aria-hidden="true">
+            <use xlink:href="#icon-erji"></use>
+        </svg>
+            <span>购物车</span>
+            <div class="budge-num max" id="budge-my">100+</div>
+        </div>
+    </div>
+    <script>
+        
+     //写一个函数，当我点击当前的item的时候，颜色发生变化
+    function changeTab(current){
+        let tabs = document.querySelectorAll(".tab-item");
+        for(let i = 0;i < tabs.length;i++){
+            tabs[i].classList.remove("active");
+        }
+        current.classList.add("active");
+    }
+    </script>
+
+<!-- zxw_authorBar：作者信息条（界面可见），由项目规则注入 -->
+<div class="zxw_authorBar" style="margin:24px auto 18px;padding:10px 16px;max-width:900px;text-align:center;font:13px/1.6 'Microsoft YaHei',sans-serif;color:#5a6a75;background:#f1f4f6;border:1px dashed #c9d2d8;border-radius:6px;">
+  姓名：张曦文 <span style="margin:0 6px;color:#c0c8cd;">|</span> 学号：24002120320 <span style="margin:0 6px;color:#c0c8cd;">|</span> 时间：2026-11-04 <span style="margin:0 6px;color:#c0c8cd;">|</span> 大模型：Kimi-K3
+</div>
+</body>
+</html>

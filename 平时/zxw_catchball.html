@@ -1,0 +1,276 @@
+<!--
+  作者：张曦文
+  建立时间：2026-12-04
+  使用大模型：Kimi-K3
+  功能名称：抓小球小游戏（2分钟反应力挑战）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抓小球小游戏 · 张曦文</title>
+  <style>
+    /* 全局重置与浅黄色背景 */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: #FFF3C4;               /* 浅黄色背景 */
+      font-family: "Microsoft YaHei", sans-serif;
+      color: #5a4a00;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 顶部计分栏：左分数 右倒计时 */
+    .zxw_topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(180, 150, 0, 0.15);
+      z-index: 10;
+    }
+    .zxw_topbar .zxw_scoreBox,
+    .zxw_topbar .zxw_timeBox {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .zxw_topbar .zxw_scoreNum { color: #1E90FF; }
+    .zxw_topbar .zxw_timeNum { color: #E67E22; }
+
+    /* 游戏主区域 */
+    .zxw_gameArea {
+      position: fixed;
+      top: 56px; left: 0; right: 0; bottom: 0;
+      cursor: crosshair;
+    }
+
+    /* 蓝色小球 */
+    .zxw_ball {
+      position: fixed;                 /* 用 fixed 便于按视口随机定位 */
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #6FC3FF, #1E90FF 70%);
+      box-shadow: 0 3px 8px rgba(30, 144, 255, 0.5);
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.05s ease;
+    }
+    .zxw_ball:hover { transform: scale(1.12); }
+
+    /* 遮罩层（开始 / 结算共用） */
+    .zxw_overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 243, 196, 0.92);
+      z-index: 20;
+      text-align: center;
+    }
+    .zxw_overlay h1 { font-size: 34px; margin-bottom: 12px; color: #b8860b; }
+    .zxw_overlay p  { font-size: 16px; margin-bottom: 24px; color: #7a6510; }
+    .zxw_overlay .zxw_finalScore { font-size: 26px; color: #1E90FF; font-weight: bold; margin-bottom: 24px; }
+
+    .zxw_btn {
+      padding: 14px 42px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      background: #1E90FF;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(30, 144, 255, 0.4);
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .zxw_btn:hover { background: #1878d6; transform: translateY(-2px); }
+
+    /* 隐藏工具类 */
+    .zxw_hide { display: none !important; }
+
+    /* 作者信息条 */
+    .zxw_authorBar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      text-align: center;
+      color: #7a6510;
+      background: rgba(255, 255, 255, 0.7);
+      z-index: 15;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部计分栏 -->
+  <div class="zxw_topbar">
+    <div class="zxw_scoreBox">分数：<span class="zxw_scoreNum" id="zxw_scoreNum">0</span></div>
+    <div class="zxw_timeBox">剩余时间：<span class="zxw_timeNum" id="zxw_timeNum">02:00</span></div>
+  </div>
+
+  <!-- 游戏主区域（点空白在此判定扣分） -->
+  <div class="zxw_gameArea" id="zxw_gameArea"></div>
+
+  <!-- 开始遮罩层 -->
+  <div class="zxw_overlay" id="zxw_startOverlay">
+    <h1>抓小球小游戏</h1>
+    <p>2 分钟内点击蓝色小球 +2 分，点空白区域 -1 分，看你能得多少分！</p>
+    <button class="zxw_btn" id="zxw_startBtn">开始游戏</button>
+  </div>
+
+  <!-- 结算遮罩层 -->
+  <div class="zxw_overlay zxw_hide" id="zxw_endOverlay">
+    <h1>时间到！</h1>
+    <div class="zxw_finalScore" id="zxw_finalScore">最终得分：0</div>
+    <button class="zxw_btn" id="zxw_restartBtn">再来一次</button>
+  </div>
+
+  <!-- 作者信息条（界面可见） -->
+  <div class="zxw_authorBar">
+    姓名：张曦文 | 学号：24002120320 | 时间：2026-12-04 | 大模型：Kimi-K3 | 功能名称：抓小球小游戏
+  </div>
+
+  <script>
+    // ===== 游戏状态与常量 =====
+    var zxw_score = 0;                 // 当前分数
+    var zxw_timeLeft = 120;            // 剩余秒数（2分钟）
+    var zxw_timer = null;              // 倒计时定时器
+    var zxw_playing = false;           // 是否游戏进行中
+    var zxw_ballSize = 50;             // 小球直径 px
+    var zxw_ballCount = 3;             // 同屏小球数量
+    var zxw_activeBalls = [];          // 当前活动球元素列表（保证恒为3个）
+
+    var zxw_scoreNum = document.getElementById('zxw_scoreNum');
+    var zxw_timeNum = document.getElementById('zxw_timeNum');
+    var zxw_gameArea = document.getElementById('zxw_gameArea');
+    var zxw_startOverlay = document.getElementById('zxw_startOverlay');
+    var zxw_endOverlay = document.getElementById('zxw_endOverlay');
+    var zxw_finalScore = document.getElementById('zxw_finalScore');
+
+    // 格式化秒数为 mm:ss
+    function zxw_formatTime(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    // 刷新顶部分数显示
+    function zxw_renderScore() {
+      zxw_scoreNum.textContent = zxw_score;
+    }
+
+    // 刷新顶部倒计时显示
+    function zxw_renderTime() {
+      zxw_timeNum.textContent = zxw_formatTime(zxw_timeLeft);
+    }
+
+    // 在不越界、不与现有球重叠的前提下，计算一个随机球心坐标
+    function zxw_randomPos() {
+      var margin = zxw_ballSize / 2;
+      var maxX = window.innerWidth - margin;
+      var maxY = window.innerHeight - 56 - margin;   // 避开顶部56px计分栏高度区
+      var x, y, ok, tries = 0;
+      do {
+        x = margin + Math.random() * (maxX - margin);
+        y = 56 + margin + Math.random() * (maxY - 56 - margin);
+        ok = true;
+        // 与现有球中心距需大于一球直径，避免重叠
+        for (var i = 0; i < zxw_activeBalls.length; i++) {
+          var bx = zxw_activeBalls[i]._x, by = zxw_activeBalls[i]._y;
+          if (Math.hypot(x - bx, y - by) < zxw_ballSize * 1.2) { ok = false; break; }
+        }
+        tries++;
+      } while (!ok && tries < 30);
+      return { x: x, y: y };
+    }
+
+    // 创建一个小球并放到随机位置，绑定命中处理
+    function zxw_spawnBall() {
+      var pos = zxw_randomPos();
+      var ball = document.createElement('div');
+      ball.className = 'zxw_ball';
+      ball._x = pos.x;
+      ball._y = pos.y;
+      ball.style.left = (pos.x - zxw_ballSize / 2) + 'px';
+      ball.style.top = (pos.y - zxw_ballSize / 2) + 'px';
+      // 命中：+2 分，阻止冒泡（不触发点空白扣分），移除并补新球
+      ball.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!zxw_playing) return;
+        zxw_score += 2;
+        zxw_renderScore();
+        zxw_removeBall(ball);
+        zxw_spawnBall();               // 补位，保持恒为3球
+      });
+      zxw_gameArea.appendChild(ball);
+      zxw_activeBalls.push(ball);
+    }
+
+    // 从列表与 DOM 中移除某个小球
+    function zxw_removeBall(ball) {
+      var idx = zxw_activeBalls.indexOf(ball);
+      if (idx > -1) zxw_activeBalls.splice(idx, 1);
+      if (ball.parentNode) ball.parentNode.removeChild(ball);
+    }
+
+    // 清空所有小球（结束或重开时调用）
+    function zxw_clearBalls() {
+      for (var i = zxw_activeBalls.length - 1; i >= 0; i--) {
+        zxw_removeBall(zxw_activeBalls[i]);
+      }
+    }
+
+    // 游戏开始：重置状态、生成3球、启动倒计时
+    function zxw_startGame() {
+      zxw_score = 0;
+      zxw_timeLeft = 120;
+      zxw_playing = true;
+      zxw_renderScore();
+      zxw_renderTime();
+      zxw_clearBalls();
+      for (var i = 0; i < zxw_ballCount; i++) zxw_spawnBall();
+
+      zxw_startOverlay.classList.add('zxw_hide');
+      zxw_endOverlay.classList.add('zxw_hide');
+
+      // 倒计时：每秒递减，归0则结束
+      zxw_timer = setInterval(function () {
+        zxw_timeLeft--;
+        zxw_renderTime();
+        if (zxw_timeLeft <= 0) zxw_endGame();
+      }, 1000);
+    }
+
+    // 游戏结束：停表、清球、弹结算层
+    function zxw_endGame() {
+      zxw_playing = false;
+      clearInterval(zxw_timer);
+      zxw_timer = null;
+      zxw_clearBalls();
+      zxw_finalScore.textContent = '最终得分：' + zxw_score;
+      zxw_endOverlay.classList.remove('zxw_hide');
+    }
+
+    // 点空白区域：-1 分（可为负）
+    zxw_gameArea.addEventListener('click', function () {
+      if (!zxw_playing) return;
+      zxw_score -= 1;
+      zxw_renderScore();
+    });
+
+    // 绑定开始与再来一次按钮
+    document.getElementById('zxw_startBtn').addEventListener('click', zxw_startGame);
+    document.getElementById('zxw_restartBtn').addEventListener('click', zxw_startGame);
+  </script>
+</body>
+</html>

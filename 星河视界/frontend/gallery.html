@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- 姓名：张曦文 | 学号：24002120320 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f34e471d-dc5d-40da-b846-701a9cac0622
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图文列表 · 星河视界</title>
+  <meta name="description" content="从 MySQL 的 zxw_gallery 表读取的图文列表，数据由 /api/gallery 接口提供" />
+  <link rel="stylesheet" href="css/zxw_index.css" />
+  <link rel="stylesheet" href="css/zxw_gallery.css" />
+</head>
+<body>
+  <canvas id="zxwBgCanvas" class="zxw-bg-canvas" aria-hidden="true"></canvas>
+  <div class="zxw-aurora zxw-aurora--one" aria-hidden="true"></div>
+  <div class="zxw-aurora zxw-aurora--two" aria-hidden="true"></div>
+
+  <div class="zxw-page">
+    <header class="zxw-hero">
+      <a class="zxw_gallery_back" href="index.html">← 返回首页</a>
+      <p class="zxw-eyebrow">Gallery · MySQL 数据驱动</p>
+      <h1 class="zxw-title zxw_gallery_page_title">图文列表</h1>
+      <p class="zxw-desc">图文数据存放在 MySQL 的 zxw_gallery 表中，由后端接口 /api/gallery 读取，以“上图下文”网格卡片展示。</p>
+    </header>
+
+    <main class="zxw-main">
+      <!-- 顶部接口地址 -->
+      <section class="zxw_gallery_api" aria-label="当前调用的后端接口">
+        <span class="zxw_gallery_api_label">当前调用接口</span>
+        <a class="zxw_gallery_api_link" href="https://zxw320.github.io/zhangxiweng320/星河视界/frontend/gallery.html" target="_blank" rel="noopener">
+          GET http://localhost:8422/api/gallery
+        </a>
+      </section>
+
+      <div class="zxw_gallery_section_head">
+        <h2 class="zxw_gallery_section_title">全部图文</h2>
+        <span class="zxw_gallery_count" id="zxwGalleryCount">加载中…</span>
+      </div>
+
+      <div class="zxw_gallery_grid" id="zxwGalleryGrid" aria-live="polite"></div>
+      <p class="zxw_gallery_state" id="zxwGalleryState" data-state="loading">正在加载图文数据…</p>
+    </main>
+
+    <footer class="zxw-footer">
+      <span>张曦文 · 24002120320</span>
+      <span class="zxw-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <!-- 复用首页的背景动画与后端健康检查 -->
+  <script src="js/zxw_index.js"></script>
+  <script src="js/zxw_gallery.js"></script>
+</body>
+</html>
+

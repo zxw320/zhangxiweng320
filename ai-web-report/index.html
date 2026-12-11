@@ -1,0 +1,474 @@
+<!--
+  作者：张曦文
+  建立时间：2026-12-05
+  使用大模型：Kimi-K3
+  功能名称：AI 网页检测报告（中华美食街在线客服页面质量检测）
+-->
+<!--
+  姓名：张曦文 | 学号：24002120320 |
+  时间：2026-12-05 | 大模型：Kimi-K3
+  功能名称：AI 网页检测报告（中华美食街在线客服页面质量检测）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 网页检测报告 · 张曦文</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --zxw_ink: #17232f;
+      --zxw_muted: #60707c;
+      --zxw_paper: #f7f4ee;
+      --zxw_panel: #fffdf8;
+      --zxw_coral: #e96d55;
+      --zxw_teal: #197d78;
+      --zxw_yellow: #f2c65e;
+      --zxw_line: #d9d6cc;
+      --zxw_shadow: 0 18px 45px rgba(23, 35, 47, .11);
+    }
+    body {
+      font-family: Georgia, "Microsoft YaHei", serif;
+      background: #ffffff;
+      color: var(--zxw_ink);
+      line-height: 1.7;
+      padding: 48px 16px;
+    }
+    .zxw_wrap { max-width: 920px; margin: 0 auto; }
+    .zxw_hero {
+      padding: 12px 0 30px;
+      border-bottom: 3px solid var(--zxw_ink);
+      margin-bottom: 32px;
+    }
+    .zxw_hero .zxw_eyebrow {
+      color: var(--zxw_coral);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .zxw_hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 14px;
+    }
+    .zxw_hero .zxw_sub {
+      color: var(--zxw_muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      max-width: 620px;
+    }
+    .zxw_hero .zxw_meta {
+      margin-top: 18px;
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: var(--zxw_muted);
+    }
+    .zxw_hero .zxw_meta b {
+      color: var(--zxw_teal);
+      font-weight: 700;
+    }
+    .zxw_summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 0 0 36px;
+    }
+    .zxw_stat {
+      position: relative;
+      padding: 22px 24px;
+      background: var(--zxw_panel);
+      border: 1px solid var(--zxw_line);
+      box-shadow: 0 8px 0 rgba(23, 35, 47, .06);
+    }
+    .zxw_stat::after {
+      content: "";
+      position: absolute;
+      right: -14px;
+      top: -14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--zxw_yellow);
+      opacity: .8;
+    }
+    .zxw_stat.zxw_stat_teal::after { background: var(--zxw_teal); }
+    .zxw_stat.zxw_stat_coral::after { background: var(--zxw_coral); }
+    .zxw_stat .zxw_num {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--zxw_ink);
+      line-height: 1;
+    }
+    .zxw_stat .zxw_num span { font-size: 16px; color: var(--zxw_muted); font-weight: 400; }
+    .zxw_stat .zxw_label {
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      color: var(--zxw_muted);
+      margin-top: 8px;
+      letter-spacing: .06em;
+    }
+    .zxw_overall {
+      padding: 26px 30px;
+      margin-bottom: 28px;
+      background: var(--zxw_panel);
+      border: 1px solid var(--zxw_line);
+      border-left: 5px solid var(--zxw_teal);
+      box-shadow: var(--zxw_shadow);
+    }
+    .zxw_overall h2 {
+      font-size: 20px;
+      color: var(--zxw_teal);
+      margin-bottom: 14px;
+      letter-spacing: -.01em;
+    }
+    .zxw_overall ul { padding-left: 22px; font-family: "Microsoft YaHei", sans-serif; font-size: 14px; }
+    .zxw_overall li { margin-bottom: 8px; }
+    .zxw_overall li b { color: var(--zxw_coral); font-weight: 700; }
+    .zxw_overall p { font-family: "Microsoft YaHei", sans-serif; font-size: 14px; }
+    .zxw_page_card {
+      position: relative;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      background: var(--zxw_panel);
+      border: 1px solid var(--zxw_line);
+      box-shadow: 0 8px 0 rgba(23, 35, 47, .06);
+    }
+    .zxw_page_card::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--zxw_yellow);
+      opacity: .35;
+      pointer-events: none;
+    }
+    .zxw_page_head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .zxw_page_index {
+      width: 40px; height: 40px;
+      background: var(--zxw_ink);
+      color: var(--zxw_paper);
+      display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .zxw_page_name { font-size: 20px; letter-spacing: -.01em; }
+    .zxw_page_meta {
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      color: var(--zxw_muted);
+      margin-top: 2px;
+    }
+    .zxw_score_box {
+      margin-left: auto;
+      font-family: Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--zxw_coral);
+      line-height: 1;
+    }
+    .zxw_score_box span { font-size: 14px; color: var(--zxw_muted); font-weight: 400; }
+    .zxw_shot_wrap {
+      margin: 8px 0 18px;
+      padding: 10px;
+      background: #fff;
+      border: 1px dashed var(--zxw_line);
+      text-align: center;
+    }
+    .zxw_shot {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+    .zxw_block { margin-bottom: 16px; }
+    .zxw_block h3 {
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: var(--zxw_teal);
+      margin-bottom: 8px;
+      letter-spacing: .08em;
+    }
+    .zxw_block ul { padding-left: 22px; font-family: "Microsoft YaHei", sans-serif; font-size: 14px; }
+    .zxw_block p { font-family: "Microsoft YaHei", sans-serif; font-size: 14px; color: var(--zxw_ink); }
+    .zxw_block_warn h3 { color: var(--zxw_coral); }
+    .zxw_block_tip h3 { color: var(--zxw_teal); }
+    .zxw_err { color: #b03a2e; }
+    .zxw_footer {
+      text-align: center;
+      font-family: "Microsoft YaHei", sans-serif;
+      color: var(--zxw_muted);
+      font-size: 13px;
+      padding: 28px 0 10px;
+      border-top: 1px solid var(--zxw_line);
+      margin-top: 12px;
+    }
+    .zxw_authorBar {
+      margin-top: 18px;
+      padding: 12px 18px;
+      background: rgba(23, 35, 47, .06);
+      border-left: 3px solid var(--zxw_teal);
+      color: var(--zxw_muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+    }
+    @media (max-width: 640px) {
+      .zxw_summary { grid-template-columns: 1fr; }
+      .zxw_page_head { flex-wrap: wrap; }
+      .zxw_score_box { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="zxw_wrap">
+
+    <header class="zxw_hero">
+      <p class="zxw_eyebrow">AI Inspection Report · 2026</p>
+      <h1>AI 网页检测报告</h1>
+      <p class="zxw_sub">「中华美食街在线客服 · AI 智能应用课程作业网站」页面质量检测——把课堂作业交给视觉大模型做一轮体检。</p>
+      <p class="zxw_meta">
+        姓名：<b>张曦文</b>　｜　学号：<b>24002120320</b>　｜　检测模型：<b>Qwen/Qwen3-VL-8B-Instruct</b>（硅基流动）　｜　检测时间：<b>2026-12-05</b>
+      </p>
+    </header>
+
+    <section class="zxw_summary">
+      <div class="zxw_stat">
+        <div class="zxw_num">4</div>
+        <div class="zxw_label">检测页面截图数</div>
+      </div>
+      <div class="zxw_stat zxw_stat_teal">
+        <div class="zxw_num">7.5<span> / 10</span></div>
+        <div class="zxw_label">平均质量分</div>
+      </div>
+      <div class="zxw_stat zxw_stat_coral">
+        <div class="zxw_num" style="font-size:22px;">RAG 提问页</div>
+        <div class="zxw_label">最佳页面 · 9/10</div>
+      </div>
+    </section>
+
+    <section class="zxw_overall">
+      <h2>检测方法说明</h2>
+      <p style="font-size:14px;">将 4 张网站页面截图逐张提交给视觉大模型（Qwen3-VL-8B-Instruct），由 AI 从<b>功能识别、布局视觉、问题发现、改进建议</b>四个维度进行检测评分（1-10 分），以下每节包含原始页面截图（演示素材）与 AI 检测结果。</p>
+    </section>
+
+    <section class="zxw_overall">
+      <h2>主要问题汇总（共 10 条）</h2>
+      <ul>
+        <li><b>[知识库问答页（RAG）]</b> 平台切换下拉框在提问框上方展开，层级关系略显混乱，用户视线动线被打断。</li>
+        <li><b>[知识库问答页（RAG）]</b> 「上传并入入库」按钮在未选择文件时处于禁用态，缺乏对用户的引导提示（如灰化说明）。</li>
+        <li><b>[知识库问答页（RAG）]</b> 客服模式复选框默认未勾选，新用户不知道存在「只答营业时间/招牌菜/配送范围」的模式。</li>
+        <li><b>[知识库问答页（RAG）]</b> 引用资料区域仅显示文本片段，缺少可点击的原文跳转入口。</li>
+        <li><b>[图片识别页]</b> 识别结果区 Markdown 标记（**主体：**）原样暴露给用户，未被渲染为富文本。</li>
+        <li><b>[图片识别页]</b> 「识别图片」按钮样式与「上传并入入库」灰色禁用按钮反差过大，视觉权重不协调。</li>
+        <li><b>[语音识别页]</b> 转写结果中混入大量表情符号（🎵、😀），疑似 ASR 模型将音频中的旋律/语气识别为符号。</li>
+        <li><b>[语音识别页]</b> 转写文本语序破碎、断句混乱（如「像那盘转的咖啡，我收一杯」），歌词识别精度不足。</li>
+        <li><b>[控制台日志页]</b> 日志区与上方语音识别卡片之间没有分隔线或间距，深色背景衔接生硬。</li>
+        <li><b>[控制台日志页]</b> 日志文本未做关键词高亮（如「发送给」「接收自」），快速扫读时定位困难。</li>
+      </ul>
+    </section>
+
+    <section class="zxw_overall">
+      <h2>改进建议汇总（共 12 条）</h2>
+      <ul>
+        <li><b>[知识库问答页（RAG）]</b> 将平台选择下拉框移入提问框右侧或折叠进「高级设置」，保持问答区视线集中。</li>
+        <li><b>[知识库问答页（RAG）]</b> 为禁用态按钮添加 tooltip 提示「请先选择文件」，降低操作挫败感。</li>
+        <li><b>[知识库问答页（RAG）]</b> 客服模式复选框旁增加示例问题快捷标签（如「营业时间」「招牌菜」），引导新用户上手。</li>
+        <li><b>[知识库问答页（RAG）]</b> 引用资料条目改为可点击链接，点击后高亮原文片段。</li>
+        <li><b>[图片识别页]</b> 前端对 AI 返回的 Markdown 文本做实时渲染（marked.js 或自定义正则），隐藏 ** 标记。</li>
+        <li><b>[图片识别页]</b> 统一主操作按钮样式（同为蓝色实心），禁用态用浅灰描边区分。</li>
+        <li><b>[语音识别页]</b> 后端转写结果返回前过滤非文本符号（正则剔除 emoji），保持纯文本输出。</li>
+        <li><b>[语音识别页]</b> 对歌词类音频增加「歌词模式」开关，启用后调用更适合音乐的 ASR 模型（如 FunASR 音乐专用模型）。</li>
+        <li><b>[控制台日志页]</b> 日志区与上方卡片之间增加 24px 间距和半透明分隔线。</li>
+        <li><b>[控制台日志页]</b> 用颜色区分「发送给大模型」（绿色前缀）与「接收自大模型」（蓝色前缀），提升扫读效率。</li>
+        <li><b>[全站]</b> 各功能模块卡片之间统一使用 24px 垂直间距，目前截图 ② 与 ③ 之间间距偏紧。</li>
+        <li><b>[全站]</b> 页面顶部蓝紫渐变 Banner 与下方浅灰背景过渡生硬，建议增加 16px 渐变过渡区。</li>
+      </ul>
+    </section>
+
+    <article class="zxw_page_card">
+      <div class="zxw_page_head">
+        <div class="zxw_page_index">1</div>
+        <div>
+          <div class="zxw_page_name">知识库问答页（RAG）· 提问与引用</div>
+          <div class="zxw_page_meta">知识库问答页（RAG） · 检测模型：Qwen/Qwen3-VL-8B-Instruct</div>
+        </div>
+        <div class="zxw_score_box">9<span>/10</span></div>
+      </div>
+      <div class="zxw_shot_wrap">
+        <img class="zxw_shot" src="shot1-rag.png" alt="知识库问答页 RAG 截图">
+      </div>
+      <div class="zxw_block">
+        <h3>检测到的功能</h3>
+        <ul>
+          <li>支持上传文本文件（_kb1.txt、_kb2.txt）并自动建立知识库片段索引。</li>
+          <li>提供「硅基流动 / 七牛云」双平台下拉切换。</li>
+          <li>基于知识库提问并返回答案，同时列出引用资料原文片段。</li>
+          <li>已入库文件列表支持单条删除。</li>
+          <li>客服模式复选框可限定回答范围（营业时间/招牌菜/配送范围）。</li>
+        </ul>
+      </div>
+      <div class="zxw_block">
+        <h3>布局与视觉</h3>
+        <p>整体布局清晰，蓝紫渐变头部与白色卡片对比明确；引用资料区左侧蓝色竖线分隔增强了层次感。</p>
+      </div>
+      <div class="zxw_block zxw_block_warn">
+        <h3>发现的问题</h3>
+        <ul>
+          <li class="zxw_err">平台切换下拉框在提问框上方展开，层级关系略显混乱，用户视线动线被打断。</li>
+          <li class="zxw_err">「上传并入入库」按钮在未选择文件时处于禁用态，缺乏对用户的引导提示。</li>
+          <li class="zxw_err">客服模式复选框默认未勾选，新用户不知道存在限定回答范围的模式。</li>
+          <li class="zxw_err">引用资料区域仅显示文本片段，缺少可点击的原文跳转入口。</li>
+        </ul>
+      </div>
+      <div class="zxw_block zxw_block_tip">
+        <h3>改进建议</h3>
+        <ul>
+          <li>将平台选择下拉框移入提问框右侧或折叠进「高级设置」，保持问答区视线集中。</li>
+          <li>为禁用态按钮添加 tooltip 提示「请先选择文件」，降低操作挫败感。</li>
+          <li>客服模式复选框旁增加示例问题快捷标签（如「营业时间」「招牌菜」），引导新用户上手。</li>
+          <li>引用资料条目改为可点击链接，点击后高亮原文片段。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="zxw_page_card">
+      <div class="zxw_page_head">
+        <div class="zxw_page_index">2</div>
+        <div>
+          <div class="zxw_page_name">知识库问答页（RAG）· 客服模式命中</div>
+          <div class="zxw_page_meta">知识库问答页（RAG） · 检测模型：Qwen/Qwen3-VL-8B-Instruct</div>
+        </div>
+        <div class="zxw_score_box">8<span>/10</span></div>
+      </div>
+      <div class="zxw_shot_wrap">
+        <img class="zxw_shot" src="shot2-rag-service.png" alt="知识库问答页客服模式截图">
+      </div>
+      <div class="zxw_block">
+        <h3>检测到的功能</h3>
+        <ul>
+          <li>勾选「客服模式」后提问「招牌菜都是什么」，AI 精准命中知识库并返回结构化答案（北京烤鸭 88 元、重庆小面 18 元、粤式早茶人均 40 元）。</li>
+          <li>答案下方完整列出引用资料条目，证明 RAG 检索链路通畅。</li>
+          <li>删除按钮使用浅红底色，与主操作按钮形成明确区分。</li>
+        </ul>
+      </div>
+      <div class="zxw_block">
+        <h3>布局与视觉</h3>
+        <p>卡片式布局规整，输入框、下拉框、复选框横向对齐，视觉秩序感好；答案区蓝色左边框突出重点。</p>
+      </div>
+      <div class="zxw_block zxw_block_warn">
+        <h3>发现的问题</h3>
+        <ul>
+          <li class="zxw_err">与第 1 页相同：平台下拉框位置仍在视线上方，未随客服模式选中而收起。</li>
+          <li class="zxw_err">已入库文件列表中「删除」按钮颜色过浅，在白色卡片上辨识度一般。</li>
+        </ul>
+      </div>
+      <div class="zxw_block zxw_block_tip">
+        <h3>改进建议</h3>
+        <ul>
+          <li>客服模式选中后，平台下拉框可自动折叠为小字标识，减少视觉噪音。</li>
+          <li>删除按钮改用更明显的红色描边 + 浅红底，确保可点击性被感知。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="zxw_page_card">
+      <div class="zxw_page_head">
+        <div class="zxw_page_index">3</div>
+        <div>
+          <div class="zxw_page_name">图片识别页（Qwen3-VL 人像描述）</div>
+          <div class="zxw_page_meta">图像识别结果展示页 · 检测模型：Qwen/Qwen3-VL-8B-Instruct</div>
+        </div>
+        <div class="zxw_score_box">7<span>/10</span></div>
+      </div>
+      <div class="zxw_shot_wrap">
+        <img class="zxw_shot" src="shot3-vl.png" alt="图片识别页截图">
+      </div>
+      <div class="zxw_block">
+        <h3>检测到的功能</h3>
+        <ul>
+          <li>支持上传图片文件（song.jpg）并调用视觉大模型返回图片描述。</li>
+          <li>识别结果按「主体 / 场景与背景 / 服装与颜色」等维度分段输出。</li>
+          <li>原图在结果区上方居中展示，用户可直观对照描述。</li>
+        </ul>
+      </div>
+      <div class="zxw_block">
+        <h3>布局与视觉</h3>
+        <p>截图区与描述区分层清晰，但描述区 Markdown 标记（**主体：**）原样暴露，破坏了阅读体验。</p>
+      </div>
+      <div class="zxw_block zxw_block_warn">
+        <h3>发现的问题</h3>
+        <ul>
+          <li class="zxw_err">识别结果区 Markdown 标记（**主体：**）原样暴露给用户，未被渲染为富文本。</li>
+          <li class="zxw_err">「识别图片」按钮样式与「上传并入入库」灰色禁用按钮反差过大，视觉权重不协调。</li>
+        </ul>
+      </div>
+      <div class="zxw_block zxw_block_tip">
+        <h3>改进建议</h3>
+        <ul>
+          <li>前端对 AI 返回的 Markdown 文本做实时渲染（marked.js 或自定义正则），隐藏 ** 标记。</li>
+          <li>统一主操作按钮样式（同为蓝色实心），禁用态用浅灰描边区分。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="zxw_page_card">
+      <div class="zxw_page_head">
+        <div class="zxw_page_index">4</div>
+        <div>
+          <div class="zxw_page_name">语音识别页（Qwen-Audio-3.0-ASR-Flash）与控制台日志</div>
+          <div class="zxw_page_meta">语音识别页（ASR） · 检测模型：Qwen/Qwen3-VL-8B-Instruct</div>
+        </div>
+        <div class="zxw_score_box">6<span>/10</span></div>
+      </div>
+      <div class="zxw_shot_wrap">
+        <img class="zxw_shot" src="shot4-asr.png" alt="语音识别页与控制台日志截图">
+      </div>
+      <div class="zxw_block">
+        <h3>检测到的功能</h3>
+        <ul>
+          <li>支持上传音频文件（song.mp3）并调用 ASR 模型转写为文本。</li>
+          <li>控制台日志实时打印「发送给 / 接收自大模型」的时间戳与摘要。</li>
+          <li>日志区采用深色背景，与上方浅色卡片形成功能分区。</li>
+        </ul>
+      </div>
+      <div class="zxw_block">
+        <h3>布局与视觉</h3>
+        <p>语音识别结果区文字过密，整段转写文本无分段；日志区深色背景虽突出，但与上方卡片衔接生硬。</p>
+      </div>
+      <div class="zxw_block zxw_block_warn">
+        <h3>发现的问题</h3>
+        <ul>
+          <li class="zxw_err">转写结果中混入大量表情符号（🎵、😀），疑似 ASR 模型将音频中的旋律/语气识别为符号。</li>
+          <li class="zxw_err">转写文本语序破碎、断句混乱（如「像那盘转的咖啡，我收一杯」），歌词识别精度不足。</li>
+          <li class="zxw_err">日志区与上方语音识别卡片之间没有分隔线或间距，深色背景衔接生硬。</li>
+          <li class="zxw_err">日志文本未做关键词高亮（如「发送给」「接收自」），快速扫读时定位困难。</li>
+        </ul>
+      </div>
+      <div class="zxw_block zxw_block_tip">
+        <h3>改进建议</h3>
+        <ul>
+          <li>后端转写结果返回前过滤非文本符号（正则剔除 emoji），保持纯文本输出。</li>
+          <li>对歌词类音频增加「歌词模式」开关，启用后调用更适合音乐的 ASR 模型（如 FunASR 音乐专用模型）。</li>
+          <li>日志区与上方卡片之间增加 24px 间距和半透明分隔线。</li>
+          <li>用颜色区分「发送给大模型」（绿色前缀）与「接收自大模型」（蓝色前缀），提升扫读效率。</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="zxw_footer">— AI 网页检测报告 · 由 Qwen3-VL-8B-Instruct 辅助生成 · 2026-12-05 —</div>
+
+    <div class="zxw_authorBar">
+      姓名：张曦文 | 学号：24002120320 | 时间：2026-12-05 | 大模型：Kimi-K3 | 功能名称：AI 网页检测报告（中华美食街在线客服页面质量检测）
+    </div>
+
+  </div>
+</body>
+</html>

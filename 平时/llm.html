@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="中华美食街在线客服 · RAG 知识库问答前端演示，张曦文的《高级网页设计》大模型应用">
+  <title>中华美食街在线客服 · RAG 知识库问答 · 张曦文的课堂实践</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 88% 8%, rgba(242, 198, 94, .34), transparent 18rem),
+        radial-gradient(circle at 4% 72%, rgba(233, 109, 85, .16), transparent 22rem),
+        linear-gradient(135deg, rgba(233, 109, 85, .05) 25%, transparent 25%) 0 0 / 28px 28px,
+        #fff8ee;
+    }
+
+    .eyebrow { color: #c4552f; }
+
+    .page-desc { color: #7a6250; }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(270px, .72fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .chat-card {
+      display: flex;
+      flex-direction: column;
+      height: min(640px, 74vh);
+      min-height: 480px;
+      overflow: hidden;
+      border: 1px solid #ecd6bb;
+      background: #fffdf9;
+      box-shadow: 0 22px 46px rgba(122, 76, 44, .14);
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #d9532f, #e96d55 45%, #f2a65e);
+      color: #fff;
+      font-family: var(--sans);
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .22);
+      font-size: 23px;
+    }
+
+    .avatar svg { display: block; width: 26px; height: 26px; }
+
+    .chat-head strong { display: block; font-size: 16px; letter-spacing: .02em; }
+
+    .chat-head .status {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 2px;
+      font-size: 11px;
+      opacity: .9;
+    }
+
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9ef0a3;
+      box-shadow: 0 0 0 3px rgba(158, 240, 163, .25);
+    }
+
+    .chat-head .mode {
+      margin-left: auto;
+      padding: 3px 9px;
+      border: 1px solid rgba(255, 255, 255, .45);
+      font-size: 10px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .messages {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px 18px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(242, 198, 94, .14), transparent 9rem),
+        linear-gradient(180deg, #fffaf3, #fdf4e8);
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      max-width: 86%;
+    }
+
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .mini-avatar {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      flex: none;
+      border-radius: 50%;
+      background: #f6e0c4;
+      color: #b4552e;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mini-avatar svg { display: block; width: 16px; height: 16px; }
+
+    .msg.user .mini-avatar { background: #f2c65e; }
+
+    .bubble-wrap { min-width: 0; }
+
+    .bubble {
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.bot .bubble {
+      border: 1px solid #f0dec7;
+      border-bottom-left-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(122, 76, 44, .05);
+    }
+
+    .msg.user .bubble {
+      border-bottom-right-radius: 4px;
+      background: #e96d55;
+      color: #fff;
+    }
+
+    .msg-meta {
+      margin-top: 4px;
+      color: #ad9580;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .msg.user .msg-meta { text-align: right; }
+
+    .typing .bubble {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      height: 20px;
+    }
+
+    .typing .bubble i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c9a888;
+      animation: dot 1s ease-in-out infinite;
+    }
+
+    .typing .bubble i:nth-child(2) { animation-delay: .16s; }
+    .typing .bubble i:nth-child(3) { animation-delay: .32s; }
+
+    .typing-label {
+      margin-left: 4px;
+      color: #ad9580;
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    @keyframes dot {
+      0%, 100% { opacity: .35; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid #f3e3cf;
+      background: #fffaf1;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border: 1px solid #e9c6a4;
+      border-radius: 999px;
+      background: #fff;
+      color: #b4552e;
+      font-family: var(--sans);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .chip:hover { border-color: #d9532f; background: #fdf0e3; color: #a8401f; }
+    .chip:focus-visible { outline: 3px solid rgba(217, 83, 47, .28); outline-offset: 2px; }
+
+    .chat-input {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 13px 16px;
+      border-top: 1px solid #f3e3cf;
+      background: #fffdf9;
+    }
+
+    .chat-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      border: 1px solid #ead3b8;
+      background: #fffcf6;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input input:focus {
+      border-color: #d9532f;
+      box-shadow: 0 0 0 3px rgba(217, 83, 47, .12);
+    }
+
+    .chat-input .send {
+      padding: 11px 20px;
+      border: 1px solid #d9532f;
+      background: #d9532f;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .chat-input .send:hover { background: #b9411f; }
+    .chat-input .send:disabled { opacity: .5; cursor: not-allowed; }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-panel .panel { padding: 22px; }
+
+    .side-panel .panel h2 { font-size: 20px; }
+
+    .kb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--sans);
+    }
+
+    .kb-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 12px;
+      border: 1px solid #efe0cc;
+      border-left: 3px solid #f2a65e;
+      background: #fffdf8;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .kb-item b { display: block; color: #b4552e; font-size: 12px; }
+
+    .kb-item span { color: var(--muted); }
+
+    .kb-icon { color: #b4552e; font-size: 17px; line-height: 1.2; }
+    .kb-icon svg { display: block; width: 20px; height: 20px; }
+
+    .demo-note {
+      border-left-color: #d9532f;
+      background: rgba(233, 109, 85, .09);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .stack-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stack-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e9d8c2;
+    }
+
+    .stack-list em { color: #b4552e; font-style: normal; font-weight: 700; }
+
+    @media (max-width: 880px) {
+      .chat-layout { grid-template-columns: 1fr; }
+      .chat-card { height: 70vh; }
+      .side-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .chat-card { height: 76vh; min-height: 440px; }
+      .chat-head .mode { display: none; }
+      .msg { max-width: 94%; }
+      .bubble { font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand-mark" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>ZXW / WEB STUDY</a>
+      <a href="../index.html">← 返回课堂目录</a>
+    </header>
+
+    <main>
+      <section class="lesson-hero">
+        <p class="eyebrow">Advanced Web Design · 大模型应用</p>
+        <h1>中华美食街在线客服 · RAG 知识库问答</h1>
+        <p class="author-line">姓名：张曦文 &nbsp;|&nbsp; 学号：24002120320</p>
+        <p class="page-desc">围绕美食街的营业时间、招牌菜与配送范围，做一个只回答知识库内容的小客服。当前页面是纯前端关键词匹配演示，回答由本地规则生成，不会调用任何模型。</p>
+      </section>
+
+      <section class="chat-layout" aria-label="在线客服演示">
+        <div class="chat-card">
+          <div class="chat-head">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11h18a9 9 0 0 1-18 0z"/>
+                <path d="M3 11h18"/>
+                <path d="M9 7.5c0-1.2 1-1.2 1-2.4M13.5 7.5c0-1.2 1-1.2 1-2.4"/>
+                <path d="M8 20h8"/>
+              </svg>
+            </div>
+            <div>
+              <strong>中华美食街 · 小食</strong>
+              <span class="status"><span class="online-dot" aria-hidden="true"></span>在线 · 只回答知识库内容</span>
+            </div>
+            <span class="mode">前端规则匹配</span>
+          </div>
+
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-label="聊天记录"></div>
+
+          <div class="quick-row" aria-label="快捷问题">
+            <button class="chip" type="button" data-q="营业时间">营业时间</button>
+            <button class="chip" type="button" data-q="招牌菜推荐">招牌菜推荐</button>
+            <button class="chip" type="button" data-q="配送范围">配送范围</button>
+            <button class="chip" type="button" data-q="今天有什么好吃的">今天有什么好吃的</button>
+          </div>
+
+          <form class="chat-input" id="chatForm" autocomplete="off">
+            <input type="text" id="chatInput" placeholder="问问我营业时间、招牌菜或配送范围…" aria-label="输入你的问题">
+            <button class="send" type="submit" id="sendBtn">发送</button>
+          </form>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel">
+            <h2>知识库覆盖</h2>
+            <p class="panel-sub">只有命中以下三类内容才会给出确定答案。</p>
+            <ul class="kb-list">
+              <li class="kb-item">
+                <span class="kb-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/>
+                  </svg>
+                </span>
+                <div><b>营业时间</b><span>每天 10:00–22:30，21:50 停止点单</span></div>
+              </li>
+              <li class="kb-item">
+                <span class="kb-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 11h18a9 9 0 0 1-18 0z"/>
+                    <path d="M3 11h18"/>
+                    <path d="M9 7.5c0-1.2 1-1.2 1-2.4M13.5 7.5c0-1.2 1-1.2 1-2.4"/>
+                  </svg>
+                </span>
+                <div><b>招牌菜</b><span>老街砂锅鸡、现炸酥肉、桂花糖藕</span></div>
+              </li>
+              <li class="kb-item">
+                <span class="kb-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/>
+                    <path d="M8.5 17h7M15 17l-2-8h3M6 14l3-4h4"/>
+                  </svg>
+                </span>
+                <div><b>配送范围</b><span>3 公里内满 30 元免配送费</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <p class="note demo-note">
+              <strong>前端演示：</strong>未连接真实模型与知识库。页面用关键词规则匹配生成回复，带“正在输入…”延迟，仅用于展示交互流程。<br><br>
+              真实版本使用 <strong>硅基流动 + 七牛双平台</strong>、<strong>Qwen3-VL</strong>、<strong>SenseVoiceSmall</strong>。
+            </p>
+          </div>
+
+          <div class="panel">
+            <h2>演示实现</h2>
+            <ul class="stack-list">
+              <li><span>交互方式</span><em>addEventListener</em></li>
+              <li><span>匹配策略</span><em>关键词规则</em></li>
+              <li><span>延迟反馈</span><em>setTimeout</em></li>
+              <li><span>外部依赖</span><em>无</em></li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>© 张曦文（学号 24002120320）· 高级网页设计课堂实践 · 以代码记录学习过程</footer>
+  </div>
+
+  <script>
+    (function () {
+      var messages = document.getElementById('messages');
+      var form = document.getElementById('chatForm');
+      var input = document.getElementById('chatInput');
+      var sendBtn = document.getElementById('sendBtn');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+      var rules = [
+        {
+          keys: ['营业时间', '营业', '几点', '关门', '开门', '打烊', '营业到'],
+          answer: '中华美食街每天 10:00 开门，22:30 打烊，21:50 停止点单。节假日照常营业，除夕当天会提前到 18:00 收市。'
+        },
+        {
+          keys: ['招牌菜', '招牌', '推荐', '好吃', '特色', '必点', '菜'],
+          answer: '招牌必点：老街砂锅鸡、现炸酥肉、桂花糖藕。两个人建议点一份砂锅鸡、一份时蔬和两份小吃，人均大约 55 元。'
+        },
+        {
+          keys: ['配送', '外卖', '范围', '送到', '送餐', '多远'],
+          answer: '3 公里内满 30 元免配送费，超出部分每公里加 2 元；目前覆盖美食街周边 5 个小区。雨雪天配送时间会延长 20 分钟左右。'
+        }
+      ];
+
+      var fallback = '这个问题我还需要学习。你可以问我营业时间、招牌菜或配送范围，我会把知识库里的内容转告给你。';
+      var botIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M3 11h18a9 9 0 0 1-18 0z"/>' +
+        '<path d="M9 7.5c0-1.2 1-1.2 1-2.4M13.5 7.5c0-1.2 1-1.2 1-2.4"/>' +
+        '</svg>';
+      var busy = false;
+      var seeded = false;
+
+      function nowTime() {
+        var d = new Date();
+        var h = d.getHours();
+        var m = d.getMinutes();
+        return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+      }
+
+      function scrollToBottom() {
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function appendMessage(role, text) {
+        var wrap = document.createElement('div');
+        wrap.className = 'msg ' + role;
+
+        var avatar = document.createElement('span');
+        avatar.className = 'mini-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        if (role === 'bot') {
+          avatar.innerHTML = botIcon;
+        } else {
+          avatar.textContent = '我';
+        }
+
+        var bubbleWrap = document.createElement('div');
+        bubbleWrap.className = 'bubble-wrap';
+
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = text;
+
+        var meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        meta.textContent = (role === 'bot' ? '小食' : '我') + ' · ' + nowTime();
+
+        bubbleWrap.appendChild(bubble);
+        bubbleWrap.appendChild(meta);
+        wrap.appendChild(avatar);
+        wrap.appendChild(bubbleWrap);
+        messages.appendChild(wrap);
+        scrollToBottom();
+        return wrap;
+      }
+
+      function showTyping() {
+        var wrap = document.createElement('div');
+        wrap.className = 'msg bot typing';
+
+        var avatar = document.createElement('span');
+        avatar.className = 'mini-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.innerHTML = botIcon;
+
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.setAttribute('aria-label', '正在输入');
+        bubble.innerHTML = '<i></i><i></i><i></i><span class="typing-label">正在输入…</span>';
+
+        wrap.appendChild(avatar);
+        wrap.appendChild(bubble);
+        messages.appendChild(wrap);
+        scrollToBottom();
+        return wrap;
+      }
+
+      function matchAnswer(text) {
+        var normalized = text.replace(/\s+/g, '');
+        for (var i = 0; i < rules.length; i++) {
+          var rule = rules[i];
+          for (var j = 0; j < rule.keys.length; j++) {
+            if (normalized.indexOf(rule.keys[j]) > -1) {
+              return rule.answer;
+            }
+          }
+        }
+        return fallback;
+      }
+
+      function replyTo(text) {
+        busy = true;
+        sendBtn.disabled = true;
+        var typing = showTyping();
+        var delay = 700 + Math.random() * 600;
+
+        window.setTimeout(function () {
+          typing.parentNode.removeChild(typing);
+          appendMessage('bot', matchAnswer(text));
+          busy = false;
+          sendBtn.disabled = false;
+          input.focus();
+        }, delay);
+      }
+
+      function send(text) {
+        var value = text.trim();
+        if (!value || busy) { return; }
+        appendMessage('user', value);
+        input.value = '';
+        replyTo(value);
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        send(input.value);
+      });
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          send(chip.getAttribute('data-q'));
+        });
+      });
+
+      window.setTimeout(function () {
+        if (seeded) { return; }
+        seeded = true;
+        appendMessage('bot', '你好，我是中华美食街的小食。\n可以问我营业时间、招牌菜推荐或配送范围，我只回答知识库里有的内容。');
+      }, 450);
+    })();
+  </script>
+</body>
+</html>

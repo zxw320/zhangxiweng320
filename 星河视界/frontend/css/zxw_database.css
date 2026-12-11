@@ -1,0 +1,262 @@
+/* 姓名：张曦文 | 学号：24002120320 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash */
+
+.zxw_db_back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 22px;
+  color: var(--zxw-text-dim);
+  font-size: 13px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.zxw_db_back:hover {
+  color: var(--zxw-cyan);
+  transform: translateX(-3px);
+}
+
+.zxw_db_title {
+  margin-top: 18px;
+  font-size: clamp(30px, 4.6vw, 46px);
+}
+
+/* 面板 */
+.zxw_db_panel {
+  max-width: 620px;
+  padding: 28px 26px 26px;
+  border: 1px solid var(--zxw-line);
+  border-radius: var(--zxw-radius);
+  background: var(--zxw-card);
+  backdrop-filter: blur(14px);
+  animation: zxw-rise 0.9s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zxw_db_panel_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--zxw-line);
+}
+
+.zxw_db_panel_title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.zxw_db_panel_tag {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 12px;
+  color: var(--zxw-text-dim);
+}
+
+/* 表单 */
+.zxw_db_form {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.zxw_db_switch {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px dashed var(--zxw-line);
+  border-radius: 12px;
+  background: rgba(79, 209, 255, 0.05);
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.zxw_db_switch:hover {
+  border-color: rgba(79, 209, 255, 0.4);
+}
+
+.zxw_db_checkbox {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.zxw_db_switch_text {
+  font-size: 14px;
+  color: var(--zxw-text);
+  line-height: 1.5;
+}
+
+.zxw_db_switch_hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--zxw-text-dim);
+}
+
+.zxw_db_field {
+  display: grid;
+  gap: 8px;
+}
+
+.zxw_db_label {
+  font-size: 13px;
+  color: var(--zxw-text-dim);
+  letter-spacing: 0.06em;
+}
+
+.zxw_db_input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--zxw-line);
+  border-radius: 12px;
+  background: rgba(6, 10, 20, 0.72);
+  color: var(--zxw-text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zxw_db_input::placeholder {
+  color: rgba(147, 161, 189, 0.6);
+}
+
+.zxw_db_input:focus {
+  border-color: rgba(79, 209, 255, 0.62);
+  box-shadow: 0 0 0 3px rgba(79, 209, 255, 0.14);
+}
+
+.zxw_db_input:disabled {
+  color: var(--zxw-text-dim);
+  background: rgba(6, 10, 20, 0.4);
+  cursor: not-allowed;
+}
+
+.zxw_db_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.zxw_db_btn {
+  padding: 11px 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #38bdf8, #8b5cf6);
+  color: #06101f;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.zxw_db_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -16px rgba(79, 209, 255, 0.75);
+}
+
+.zxw_db_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.zxw_db_btn--ghost {
+  background: rgba(148, 178, 255, 0.08);
+  border-color: var(--zxw-line);
+  color: var(--zxw-text-dim);
+}
+
+.zxw_db_btn--ghost:hover {
+  color: var(--zxw-text);
+  box-shadow: none;
+}
+
+/* 状态提示 */
+.zxw_db_status {
+  margin-top: 22px;
+  padding: 13px 16px;
+  border: 1px solid var(--zxw-line);
+  border-radius: 12px;
+  background: rgba(9, 14, 26, 0.6);
+  color: var(--zxw-text-dim);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.zxw_db_status[data-state="loading"] {
+  border-color: rgba(79, 209, 255, 0.42);
+  color: #9fdcff;
+}
+
+.zxw_db_status[data-state="success"] {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+}
+
+.zxw_db_status[data-state="error"] {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* 连接结果 */
+.zxw_db_result {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--zxw-line);
+}
+
+.zxw_db_result_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.zxw_db_result_item dt {
+  color: var(--zxw-text-dim);
+  letter-spacing: 0.04em;
+}
+
+.zxw_db_result_item dd {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Consolas", "Courier New", monospace;
+  word-break: break-all;
+}
+
+@media (max-width: 640px) {
+  .zxw_db_panel {
+    padding: 22px 18px;
+  }
+
+  .zxw_db_btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zxw_db_panel {
+    animation: none;
+  }
+
+  .zxw_db_btn,
+  .zxw_db_back {
+    transition: none;
+  }
+}

@@ -1,0 +1,783 @@
+<!--
+  作者：张曦文
+  建立时间：2026-12-08
+  使用大模型：Kimi-K3
+  功能名称：豆瓣书影音 · 真正单页（首页/书影音/我的 三 section 合并，内嵌后台管理）
+-->
+<!--
+  姓名：张曦文 | 学号：24002120320 |
+  时间：2026-12-08 | 大模型：Kimi-K3
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>豆瓣书影音 · 单页（张曦文 24002120320）</title>
+<link rel="stylesheet" href="css/mine.css">
+<link rel="stylesheet" href="css/douban.css">
+<link rel="stylesheet" href="css/admin.css">
+<style>
+  /* 合并单页专用：三个 section 互斥显示 */
+  .zxw_page { display: none; }
+  .zxw_page.zxw_pageOn { display: block; }
+  /* 「我」页面进入后台时推荐流隐藏 */
+  #zxw_recommendView { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- 手机外框（390px 居中，三页共用一个壳）                            -->
+<!-- ============================================================ -->
+<div class="zxw_phone" id="zxw_recommendView">
+
+  <!-- ============================================================ -->
+  <!-- Section 1：首页（原 home.html 推荐流）                        -->
+  <!-- ============================================================ -->
+  <section class="zxw_page zxw_pageOn" id="zxw_page_home">
+
+    <header class="zxw_topbar">
+      <span class="zxw_hamburger"><i></i><i></i><i></i></span>
+      <div class="zxw_searchBox">
+        <span class="zxw_searchIcon">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#999" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="zxw_searchText">张震岳po文被指低…</span>
+      </div>
+      <span class="zxw_headIcon">
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#00b51d" stroke-width="2"/><rect x="2.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/><rect x="17.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/></svg>
+      </span>
+      <span class="zxw_headIcon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#00b51d" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#00b51d" stroke-width="2"/></svg>
+      </span>
+    </header>
+
+    <nav class="zxw_tabrow">
+      <span class="zxw_tabItem2">动态</span>
+      <span class="zxw_tabItem2 zxw_tabOn2">推荐</span>
+    </nav>
+
+    <main class="zxw_mybody">
+      <!-- 帖子1 -->
+      <article class="zxw_card" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <img class="zxw_topAvatar" style="width:42px;height:42px" src="img/zxw-avatar-douyou.jpg" alt="豆友">
+          <span class="zxw_nick" style="font-size:15px">豆友298243790</span>
+          <span style="margin-left:auto;color:#999">···</span>
+        </div>
+        <p style="font-size:18px;line-height:1.7;margin-bottom:14px">家人们别被骗了 这两个软件是专门拿来骗人的 我都差点被骗了</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px">
+          <div style="aspect-ratio:1;border-radius:8px;overflow:hidden"><img src="img/zxw-avatar-naked.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+          <div style="aspect-ratio:1;border-radius:8px;overflow:hidden"><img src="img/zxw-avatar-cat.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+          <div style="aspect-ratio:1;border-radius:8px;overflow:hidden"><img src="img/zxw-avatar-douyou.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+        </div>
+        <div style="display:flex;gap:40px;color:#999;font-size:15px">
+          <span>👍 87</span><span>💬 174</span><span>🔁 9</span>
+        </div>
+      </article>
+
+      <!-- 帖子2 -->
+      <article class="zxw_card" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <img class="zxw_topAvatar" style="width:42px;height:42px" src="img/zxw-avatar-naked.jpg" alt="小组">
+          <span class="zxw_nick" style="font-size:15px">裸辞群众小型交流组织小组</span>
+          <button style="border:1px solid #00b51d;color:#00b51d;background:#fff;border-radius:14px;padding:4px 12px;font-size:13px">＋ 加入</button>
+          <span style="color:#999">···</span>
+        </div>
+        <p style="font-size:18px;line-height:1.7;margin-bottom:14px">大家注意识别<br>提醒⏰：大家注意避雷</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px">
+          <div style="aspect-ratio:1;border-radius:8px;overflow:hidden"><img src="img/zxw-avatar-cat.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+          <div style="aspect-ratio:1;border-radius:8px;overflow:hidden"><img src="img/zxw-avatar-douyou.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+          <div style="aspect-ratio:1;border-radius:8px;overflow:hidden"><img src="img/zxw-avatar-naked.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+        </div>
+        <div style="display:flex;gap:40px;color:#999;font-size:15px">
+          <span>👍 32</span><span>💬 56</span><span>🔁 4</span>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Section 2：书影音（原 douban.html 六大频道面板）               -->
+  <!-- ============================================================ -->
+  <section class="zxw_page" id="zxw_page_douban">
+
+    <header class="zxw_topbar">
+      <span class="zxw_hamburger"><i></i><i></i><i></i></span>
+      <div class="zxw_search">
+        <span class="zxw_searchIcon">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#999" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="zxw_searchText">张震岳po文被指低…</span>
+      </div>
+      <span class="zxw_topIcon zxw_headphone">
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#00b51d" stroke-width="2"/><rect x="2.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/><rect x="17.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/></svg>
+      </span>
+      <span class="zxw_topIcon zxw_mail">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#00b51d" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#00b51d" stroke-width="2"/></svg>
+      </span>
+    </header>
+
+    <nav class="zxw_channels">
+      <span class="zxw_channel zxw_active" data-panel="movie">电影</span>
+      <span class="zxw_channel" data-panel="tv">电视</span>
+      <span class="zxw_channel" data-panel="book">读书</span>
+      <span class="zxw_channel" data-panel="podcast">播客</span>
+      <span class="zxw_channel" data-panel="music">音乐</span>
+      <span class="zxw_channel" data-panel="city">同城</span>
+    </nav>
+
+    <!-- 频道面板1：电影 -->
+    <section class="zxw_panel zxw_active" id="zxw_panel_movie">
+      <div class="zxw_quickGrid">
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M14.5 13.5v9l8-4.5z" fill="#e5484d"/><line x1="26.5" y1="26.5" x2="33" y2="33" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p>找电影</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><path d="M6 32h28" stroke="#333" stroke-width="2.5"/><rect x="9" y="20" width="6" height="12" rx="1" fill="#333"/><rect x="17" y="14" width="6" height="18" rx="1" fill="#333"/><rect x="25" y="9" width="6" height="23" rx="1" fill="#333"/><path d="M20 4l2 3.5h-4z" fill="#ffb400"/></svg>
+          </div>
+          <p>豆瓣榜单</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#333" stroke-width="2.5"/><path d="M20 11v9l6.5 4" fill="#3aa856" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <p>即将上映</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><line x1="6" y1="16" x2="34" y2="16" stroke="#333" stroke-width="2.5"/><line x1="11" y1="21" x2="20" y2="21" stroke="#333" stroke-width="2"/><line x1="11" y1="26" x2="17" y2="26" stroke="#333" stroke-width="2"/></svg>
+          </div>
+          <p>豆瓣片单</p>
+        </div>
+      </div>
+
+      <div class="zxw_sectionHead">
+        <span class="zxw_sectionTab zxw_active">影院热映</span>
+        <span class="zxw_sectionTab">豆瓣热门</span>
+        <span class="zxw_all">全部 78 ›</span>
+      </div>
+
+      <div class="zxw_cardRow">
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-movie-miserables.jpg" alt="悲惨世界"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">悲惨世界</p>
+          <p class="zxw_stars">★★★★☆ <em>8.3</em></p>
+        </div>
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-movie-clay.jpg" alt="泥面人"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">泥面人</p>
+          <p class="zxw_stars">★★★★☆ <em>7.6</em></p>
+        </div>
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-movie-witness.jpg" alt="目击者约瑟芬"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">目击者约瑟芬</p>
+          <p class="zxw_stars">★★★★☆ <em>8.3</em></p>
+        </div>
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-movie-editor.jpg" alt="编个说法"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">编个说法</p>
+          <p class="zxw_stars">★★★☆☆ <em>7.2</em></p>
+        </div>
+      </div>
+
+      <div class="zxw_dualCards">
+        <div class="zxw_dualCard">
+          <h3>国内即将上映 ›</h3>
+          <p>近期有3部<br>热门电影</p>
+          <div class="zxw_thumb"><img src="img/zxw-movie-clay.jpg" alt="预告"></div>
+        </div>
+        <div class="zxw_dualCard">
+          <h3>全球值得期待 ›</h3>
+          <p>近期有6部<br>热门电影</p>
+          <div class="zxw_thumb"><img src="img/zxw-movie-witness.jpg" alt="预告"></div>
+        </div>
+      </div>
+
+      <div class="zxw_banner zxw_bannerBlue">
+        <span>豆瓣榜单</span>
+        <h2>🔥 实时热门电影</h2>
+      </div>
+    </section>
+
+    <!-- 频道面板2：电视 -->
+    <section class="zxw_panel" id="zxw_panel_tv">
+      <div class="zxw_quickGrid">
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M14.5 13.5v9l8-4.5z" fill="#e5484d"/><line x1="26.5" y1="26.5" x2="33" y2="33" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p>找电视</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><path d="M6 32h28" stroke="#333" stroke-width="2.5"/><rect x="9" y="20" width="6" height="12" rx="1" fill="#333"/><rect x="17" y="14" width="6" height="18" rx="1" fill="#333"/><rect x="25" y="9" width="6" height="23" rx="1" fill="#333"/><path d="M20 4l2 3.5h-4z" fill="#ffb400"/></svg>
+          </div>
+          <p>豆瓣榜单</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#333" stroke-width="2.5"/><path d="M20 11v9l6.5 4" fill="#3aa856" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <p>即将播出</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="7" y="8" width="26" height="26" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><path d="M13 16l5 5 9-9" fill="none" stroke="#3aa856" stroke-width="2.5"/></svg>
+          </div>
+          <p>播出时间表</p>
+        </div>
+      </div>
+
+      <div class="zxw_sectionHead">
+        <span class="zxw_sectionTab zxw_active">热播新剧</span>
+        <span class="zxw_sectionTab">热播综艺</span>
+        <span class="zxw_all">全部 208 ›</span>
+      </div>
+
+      <div class="zxw_chips">
+        <span class="zxw_chip zxw_chipOn">综合</span>
+        <span class="zxw_chip">国产剧</span>
+        <span class="zxw_chip">欧美剧</span>
+        <span class="zxw_chip">日剧</span>
+        <span class="zxw_chip">韩剧</span>
+        <span class="zxw_chip">动画</span>
+      </div>
+
+      <div class="zxw_cardRow">
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-tv-life.jpg" alt="此刻的生活"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">▷ 此刻的生活</p>
+          <p class="zxw_noScore">暂无评分</p>
+        </div>
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-tv-twojin.jpg" alt="两京十五日"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">▷ 两京十五日</p>
+          <p class="zxw_stars">★★★★☆ <em>6.6</em></p>
+        </div>
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-tv-sin.jpg" alt="我的有罪之人"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">我的有罪之人</p>
+          <p class="zxw_stars">★★★★☆ <em>8.4</em></p>
+        </div>
+        <div class="zxw_movieCard">
+          <div class="zxw_cover"><img src="img/zxw-tv-game.jpg" alt="好好玩"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_cardName">好好玩</p>
+          <p class="zxw_noScore">暂无评分</p>
+        </div>
+      </div>
+
+      <div class="zxw_dualCard zxw_wideCard">
+        <h3>即将播出 ›</h3>
+        <p>近期有5部<br>热门新剧</p>
+        <div class="zxw_thumb"><img src="img/zxw-tv-sin.jpg" alt="即将播出"></div>
+      </div>
+
+      <div class="zxw_banner zxw_bannerCyan">
+        <span>豆瓣榜单</span>
+        <h2>实时热门剧集</h2>
+      </div>
+    </section>
+
+    <!-- 频道面板3：读书 -->
+    <section class="zxw_panel" id="zxw_panel_book">
+      <div class="zxw_quickGrid">
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11" fill="none" stroke="#333" stroke-width="2.5"/><path d="M14.5 13.5v9l8-4.5z" fill="#3aa856"/><line x1="26.5" y1="26.5" x2="33" y2="33" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <p>找图书</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><path d="M6 32h28" stroke="#333" stroke-width="2.5"/><rect x="9" y="20" width="6" height="12" rx="1" fill="#333"/><rect x="17" y="14" width="6" height="18" rx="1" fill="#333"/><rect x="25" y="9" width="6" height="23" rx="1" fill="#333"/><path d="M20 4l2 3.5h-4z" fill="#ffb400"/></svg>
+          </div>
+          <p>豆瓣榜单</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="9" y="7" width="22" height="28" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><rect x="13" y="12" width="14" height="10" rx="1" fill="#ffb400"/></svg>
+          </div>
+          <p>读书活动</p>
+        </div>
+        <div class="zxw_quick">
+          <div class="zxw_quickIcon">
+            <svg viewBox="0 0 40 40"><rect x="6" y="10" width="28" height="22" rx="2" fill="none" stroke="#333" stroke-width="2.5"/><line x1="6" y1="16" x2="34" y2="16" stroke="#333" stroke-width="2.5"/><path d="M11 22h9M11 27h6" stroke="#3aa856" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <p>豆瓣书单</p>
+        </div>
+      </div>
+
+      <div class="zxw_sectionHead">
+        <span class="zxw_sectionTitle">新书速递</span>
+        <span class="zxw_all">全部 302 ›</span>
+      </div>
+
+      <div class="zxw_chips">
+        <span class="zxw_chip zxw_chipOn">全部</span>
+        <span class="zxw_chip">文学</span>
+        <span class="zxw_chip">小说</span>
+        <span class="zxw_chip">历史文化</span>
+        <span class="zxw_chip">社会纪实</span>
+        <span class="zxw_chip">科学新知</span>
+      </div>
+
+      <div class="zxw_bookRow">
+        <div class="zxw_bookCard">
+          <div class="zxw_bookCover"><img src="img/zxw-book-zhivago.jpg" alt="日瓦戈医生"></div>
+          <div class="zxw_bookInfo">
+            <h3>日瓦戈医生</h3>
+            <p class="zxw_bookMeta">1653人想读 / [苏] 鲍里…</p>
+            <div class="zxw_bookTags"><span>文学</span><span>苏联</span></div>
+            <p class="zxw_bookDesc">帕斯捷尔纳克的唯一长篇小说，小说以1905年革命至…</p>
+          </div>
+        </div>
+        <div class="zxw_bookCard">
+          <div class="zxw_bookCover"><img src="img/zxw-book-zhivago.jpg" alt="我本芬芳"></div>
+          <div class="zxw_bookInfo">
+            <h3>我本芬芳</h3>
+            <p class="zxw_bookMeta">907人想读 / 杨本芬</p>
+            <div class="zxw_bookTags"><span>文学</span><span>女性</span></div>
+            <p class="zxw_bookDesc">继《秋园》《浮木》后，八旬奶奶讲述六十年的婚姻…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="zxw_sectionTitle zxw_mt">豆瓣榜单</div>
+      <div class="zxw_posterBanner">
+        <img src="img/zxw-banner-hotmovie.jpg" alt="每月热门图书榜">
+        <div class="zxw_posterMask">
+          <span class="zxw_posterTag">豆瓣榜单</span>
+          <h2>每月热门图书榜</h2>
+          <p class="zxw_rank"><i>1</i> 落在我身上的雨　★★★★★ <em>9.1</em></p>
+          <p class="zxw_rank"><i>2</i> 空地</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 频道面板4：播客 -->
+    <section class="zxw_panel" id="zxw_panel_podcast">
+      <div class="zxw_sectionTitle">今日播客推荐</div>
+
+      <div class="zxw_podcastRow">
+        <div class="zxw_podcastCard">
+          <div class="zxw_podcastCover zxw_coverBeige">
+            <img src="img/zxw-podcast-jianzhu.jpg" alt="简筑">
+          </div>
+          <p class="zxw_podcastName">简筑｜聊听花絮</p>
+          <p class="zxw_podcastEp">番外篇：隧道起火，我们该怎么逃？</p>
+          <p class="zxw_podcastTime">37分钟</p>
+          <div class="zxw_podcastBar">
+            <span class="zxw_plusList">+≡</span>
+            <span class="zxw_playBtn">▶</span>
+          </div>
+        </div>
+        <div class="zxw_podcastCard">
+          <div class="zxw_podcastCover zxw_coverDark">
+            <img src="img/zxw-podcast-hardcore.jpg" alt="硬核电台">
+          </div>
+          <p class="zxw_podcastName">硬核说</p>
+          <p class="zxw_podcastEp">走进神曲时代之：土味与乡音才是今世主旋律</p>
+          <p class="zxw_podcastTime">1小时44分钟</p>
+          <div class="zxw_podcastBar">
+            <span class="zxw_plusList">+≡</span>
+            <span class="zxw_playBtn">▶</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="zxw_podcastAd">
+        <div class="zxw_podcastAdText">
+          <p><b>豆瓣播客</b>　本周热点播客</p>
+          <h3>真人秀正在成为当下最重要的社会文本吗？</h3>
+        </div>
+        <span class="zxw_adPlay">▶ 立即播放</span>
+      </div>
+
+      <div class="zxw_banner zxw_bannerGray">
+        <span class="zxw_bannerOrange">豆瓣榜单</span>
+        <span class="zxw_bannerRight">每周一更新</span>
+        <h2>本周热门单集Top10 ›</h2>
+      </div>
+    </section>
+
+    <!-- 频道面板5：音乐 -->
+    <section class="zxw_panel" id="zxw_panel_music">
+      <div class="zxw_sectionHead">
+        <span class="zxw_sectionTitle">热门单曲榜</span>
+        <span class="zxw_all">全部 30 ›</span>
+      </div>
+
+      <div class="zxw_albumGrid">
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-intentions.jpg" alt="Intentions"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_albumName">Intentions</p>
+          <p class="zxw_albumArtist">宇多田光</p>
+          <p class="zxw_stars">★★★★☆ <em>7.7</em></p>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-calico.jpg" alt="Calico Christmas"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_albumName">Calico Christmas</p>
+          <p class="zxw_albumArtist">Lana Del Rey</p>
+          <p class="zxw_noScore">暂无评分</p>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-hongkong.jpg" alt="Hong Kong"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_albumName">Hong Kong</p>
+          <p class="zxw_albumArtist">The Weeknd</p>
+          <p class="zxw_stars">★★★★☆ <em>7.4</em></p>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-intentions.jpg" alt="DEPENDS"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_albumName">DEPENDS</p>
+          <p class="zxw_albumArtist">XG</p>
+          <p class="zxw_stars">★★★★☆ <em>7.9</em></p>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-calico.jpg" alt="慌啥子嘛"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_albumName">慌啥子嘛</p>
+          <p class="zxw_albumArtist">赵本山</p>
+          <p class="zxw_noScore">暂无评分</p>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-hongkong.jpg" alt="NA-sty"><span class="zxw_fav">♡+</span></div>
+          <p class="zxw_albumName">NA-sty</p>
+          <p class="zxw_albumArtist">NAYEON</p>
+          <p class="zxw_stars">★★★☆☆ <em>6.2</em></p>
+        </div>
+      </div>
+
+      <div class="zxw_sectionHead zxw_mt">
+        <span class="zxw_sectionTitle">新碟榜</span>
+        <span class="zxw_all">全部 26 ›</span>
+      </div>
+      <div class="zxw_subTabs">
+        <span class="zxw_subTab zxw_subOn">华语</span>
+        <span class="zxw_subTab">欧美</span>
+        <span class="zxw_subTab">日韩</span>
+      </div>
+      <div class="zxw_albumGrid">
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-calico.jpg" alt="新碟1"><span class="zxw_fav">♡+</span></div>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-intentions.jpg" alt="新碟2"><span class="zxw_fav">♡+</span></div>
+        </div>
+        <div class="zxw_album">
+          <div class="zxw_cover"><img src="img/zxw-music-hongkong.jpg" alt="新碟3"><span class="zxw_fav">♡+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 频道面板6：同城 -->
+    <section class="zxw_panel" id="zxw_panel_city">
+      <div class="zxw_cityBar">
+        <p>当前城市：<b>北京</b> ›</p>
+        <p>类型 时间 地点 ›</p>
+      </div>
+
+      <div class="zxw_sectionHead">
+        <span class="zxw_sectionTitle">热门活动</span>
+        <span class="zxw_all">全部 11 ›</span>
+      </div>
+
+      <div class="zxw_cityRow">
+        <div class="zxw_cityCard">
+          <div class="zxw_cover"><img src="img/zxw-city-waltz.jpg" alt="新年圆舞曲"></div>
+          <p class="zxw_cityName">1月1日·新年圆舞曲之夜—2027室…</p>
+          <p class="zxw_cityDate">2027-01-01</p>
+        </div>
+        <div class="zxw_cityCard">
+          <div class="zxw_cover"><img src="img/zxw-city-concert.jpg" alt="恒哈图"></div>
+          <p class="zxw_cityName">北京站-恒哈图乐队2026-2027巡…</p>
+          <p class="zxw_cityDate">2027-01-03</p>
+        </div>
+        <div class="zxw_cityCard">
+          <div class="zxw_cover"><img src="img/zxw-city-xr.jpg" alt="情定爱琴海"></div>
+          <p class="zxw_cityName">《情定爱琴海》—XR沉浸式探索…</p>
+          <p class="zxw_cityDate">2025-12-29</p>
+        </div>
+      </div>
+
+      <div class="zxw_sectionHead zxw_mt">
+        <span class="zxw_sectionTitle">猫眼售票</span>
+        <span class="zxw_all">全部 99+ ›</span>
+      </div>
+      <div class="zxw_cityRow">
+        <div class="zxw_cityCard">
+          <div class="zxw_cover"><img src="img/zxw-city-waltz.jpg" alt="乌龙笑探"></div>
+          <p class="zxw_cityName">北京夺命连环局沉浸式爆笑喜剧…</p>
+          <p class="zxw_cityDate">2026-12-20</p>
+        </div>
+        <div class="zxw_cityCard">
+          <div class="zxw_cover"><img src="img/zxw-city-concert.jpg" alt="脱口秀"></div>
+          <p class="zxw_cityName">大笑喜剧三里屯脱口秀｜天天…</p>
+          <p class="zxw_cityDate">2026-12-28</p>
+        </div>
+        <div class="zxw_cityCard">
+          <div class="zxw_cover"><img src="img/zxw-city-xr.jpg" alt="李常超"></div>
+          <p class="zxw_cityName">李常超非同寻常2.0演唱会-北京</p>
+          <p class="zxw_cityDate">2027-01-14</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="zxw_bottomSpace"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Section 3：我的（原 mine.html 个人中心）                       -->
+  <!-- ============================================================ -->
+  <section class="zxw_page" id="zxw_page_mine">
+
+    <header class="zxw_topbar">
+      <span class="zxw_hamburger"><i></i><i></i><i></i></span>
+      <div class="zxw_searchBox">
+        <span class="zxw_searchIcon">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#999" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="zxw_searchText">张震岳po文被指低…</span>
+      </div>
+      <span class="zxw_headIcon">
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#00b51d" stroke-width="2"/><rect x="2.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/><rect x="17.5" y="13.5" width="4" height="6" rx="1.5" fill="#00b51d"/></svg>
+      </span>
+      <span class="zxw_headIcon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#00b51d" stroke-width="2"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="#00b51d" stroke-width="2"/></svg>
+      </span>
+    </header>
+
+    <nav class="zxw_tabrow">
+      <span class="zxw_tabItem2 zxw_tabOn2">主页</span>
+      <span class="zxw_tabItem2">动态</span>
+      <span class="zxw_tabItem2">相册</span>
+      <span class="zxw_tabItem2 zxw_badgeItem">🏅 徽章</span>
+      <span class="zxw_tabSearch">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#999" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+    </nav>
+
+    <main class="zxw_mybody">
+      <!-- 创建书影音 TOP10 -->
+      <div class="zxw_card zxw_top10">
+        <img class="zxw_topAvatarSmall" src="img/zxw-avatar-douyou.jpg" alt="">
+        <span class="zxw_top10Text">创建我的书影音</span>
+        <span class="zxw_top10Badge">T<span class="zxw_top10Heart">♥</span>P10</span>
+        <div class="zxw_top10Cards">
+          <span class="zxw_deck zxw_deckPink"></span>
+          <span class="zxw_deck zxw_deckYellow"></span>
+          <span class="zxw_deck zxw_deckBlue"></span>
+        </div>
+      </div>
+
+      <!-- 快速记录 -->
+      <div class="zxw_card zxw_quickRecord">
+        <span class="zxw_rocket">🚀</span>
+        <span class="zxw_quickText">快速记录我看过的影视</span>
+        <span class="zxw_arrow">›</span>
+      </div>
+
+      <!-- 书影音档案 -->
+      <div class="zxw_card zxw_archiveCard">
+        <div class="zxw_archiveHead">
+          <span class="zxw_archiveTitle">书影音档案 ›</span>
+          <div class="zxw_memoriesTag">
+            <img src="img/zxw-podcast-jianzhu.jpg" alt="Memories">
+            <div>
+              <p class="zxw_memTitle">Memories</p>
+              <p class="zxw_memSub">我的书影音档案故事</p>
+            </div>
+          </div>
+        </div>
+        <div class="zxw_archiveGrid">
+          <div class="zxw_archiveItem">
+            <p class="zxw_archiveItemTitle">图书 ›</p>
+            <div class="zxw_archiveIcon zxw_bookIcon">📕</div>
+            <p class="zxw_archiveDesc">记录你想读、在读、读过的书籍</p>
+          </div>
+          <div class="zxw_archiveItem">
+            <p class="zxw_archiveItemTitle">影视 ›</p>
+            <div class="zxw_archiveIcon zxw_filmIcon">🎬</div>
+            <p class="zxw_archiveDesc">记录你想看、在看、看过的影视</p>
+          </div>
+          <div class="zxw_archiveItem">
+            <p class="zxw_archiveItemTitle">音乐 ›</p>
+            <div class="zxw_archiveIcon zxw_musicIcon">🎵</div>
+            <p class="zxw_archiveDesc">记录你想听、在听、听过的音乐</p>
+          </div>
+        </div>
+        <div class="zxw_archiveFoot">▦ ⌄</div>
+      </div>
+
+      <!-- 我的小组 -->
+      <div class="zxw_card zxw_simpleRow">
+        <span class="zxw_rowTitle">我的小组</span>
+        <span class="zxw_rowHint">你还没有加入任何小组 ›</span>
+      </div>
+
+      <!-- 文集 -->
+      <div class="zxw_card zxw_simpleRow">
+        <span class="zxw_rowTitle">文集</span>
+        <span class="zxw_rowHint">把你的精彩内容按主题收录到文集里吧 ›</span>
+      </div>
+
+      <!-- 动态/全部切换 -->
+      <div class="zxw_filterRow">
+        <span class="zxw_filterItem zxw_filterOn">动态</span>
+        <span class="zxw_filterItem">全部</span>
+      </div>
+
+      <!-- 进入后台管理（个人中心页内入口） -->
+      <div style="text-align:center;padding:18px 0 6px">
+        <a id="zxw_enterAdmin" href="javascript:void(0)" style="font-size:12px;color:#bbb;text-decoration:none">⚙ 进入后台管理</a>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 唯一一套底部 Tabbar（合并后全页共用）                          -->
+  <!-- ============================================================ -->
+  <nav class="zxw_tabbar" id="zxw_mainTabbar">
+    <a class="zxw_tabItem zxw_tabOn" data-page="zxw_page_home" href="javascript:void(0)">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="none" stroke="#00b51d" stroke-width="1.8"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="zxw_tabItem" data-page="zxw_page_douban" href="javascript:void(0)">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="13" height="16" rx="2" fill="#999"/><path d="M19 6l-3 1 2 9-3-1 1 3h-4" fill="#999"/></svg>
+      <span>书影音</span>
+    </a>
+    <a class="zxw_tabItem" data-page="zxw_page_home" href="javascript:void(0)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#999" stroke-width="1.8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" fill="none" stroke="#999" stroke-width="1.4"/></svg>
+      <span>小组</span>
+    </a>
+    <a class="zxw_tabItem" data-page="zxw_page_home" href="javascript:void(0)">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z" fill="none" stroke="#999" stroke-width="1.8"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#999" stroke-width="1.8"/></svg>
+      <span>市集</span>
+    </a>
+    <a class="zxw_tabItem" data-page="zxw_page_mine" href="javascript:void(0)">
+      <span class="zxw_meCircle">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="#999" stroke-width="1.8"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="#999" stroke-width="1.8"/></svg>
+      </span>
+      <span>我</span>
+    </a>
+  </nav>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- AI 智能客服悬浮入口（点击新标签打开四级项目3 客服页，后端端口 8325）-->
+<!-- ============================================================ -->
+<a class="zxw_aiEntry" id="zxw_aiEntry" href="http://localhost:8325/" target="_blank" title="AI 智能客服 · 豆小">
+  <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1v-6H7v-1a5 5 0 0 1 10 0v1h-1v6h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7z" fill="#fff"/><path d="M9 17v3a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-3" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+  <span>AI 客服</span>
+</a>
+
+<!-- ============================================================ -->
+<!-- 内嵌后台管理视图（默认隐藏，点「我」进入）                       -->
+<!-- ============================================================ -->
+<div class="zxw_admin" id="zxw_adminView" style="display:none">
+
+  <aside class="zxw_sidebar" id="zxw_sidebar">
+    <div class="zxw_brand">
+      <span class="zxw_logo">豆</span>
+      <span class="zxw_brandText">书影音后台</span>
+    </div>
+    <nav class="zxw_menu">
+      <a class="zxw_menuItem zxw_menuOn" data-view="dashboard"><span class="zxw_menuIcon">📊</span><span class="zxw_menuText">数据看板</span></a>
+      <a class="zxw_menuItem" data-view="content"><span class="zxw_menuIcon">📚</span><span class="zxw_menuText">内容管理</span></a>
+      <a class="zxw_menuItem" data-view="comment"><span class="zxw_menuIcon">💬</span><span class="zxw_menuText">评论审核</span></a>
+      <a class="zxw_menuItem" data-view="user"><span class="zxw_menuIcon">👤</span><span class="zxw_menuText">用户管理</span></a>
+      <a class="zxw_menuItem" id="zxw_backToFeed"><span class="zxw_menuIcon">↩️</span><span class="zxw_menuText">返回我的</span></a>
+    </nav>
+    <div class="zxw_sidebarFoot">管理员：admin</div>
+    <button class="zxw_collapseBtn" id="zxw_collapseBtn" aria-expanded="true">◀</button>
+  </aside>
+
+  <main class="zxw_main">
+    <header class="zxw_topbarAdmin">
+      <h1 class="zxw_pageTitle" id="zxw_pageTitle">数据看板</h1>
+      <span class="zxw_adminTag">张曦文 24002120320</span>
+    </header>
+
+    <section class="zxw_view zxw_viewOn" id="zxw_view_dashboard">
+      <div class="zxw_statGrid" id="zxw_statGrid"></div>
+      <div class="zxw_panelBox">
+        <h2 class="zxw_boxTitle">近期内容动态</h2>
+        <div class="zxw_activityList" id="zxw_activityList">
+          <p class="zxw_loading">数据加载中…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zxw_view" id="zxw_view_content">
+      <div class="zxw_toolbar">
+        <input type="text" class="zxw_searchInput" id="zxw_contentSearch" placeholder="搜索内容标题…">
+        <button class="zxw_btn zxw_btnPrimary" id="zxw_contentAdd">＋ 新增内容</button>
+      </div>
+      <table class="zxw_table">
+        <thead><tr><th>ID</th><th>标题</th><th>类型</th><th>评分</th><th>状态</th><th>发布日期</th><th>操作</th></tr></thead>
+        <tbody id="zxw_contentTbody"><tr><td colspan="7" class="zxw_loading">数据加载中…</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="zxw_view" id="zxw_view_comment">
+      <div class="zxw_toolbar"><span class="zxw_tip">待审核评论将优先置顶显示</span></div>
+      <table class="zxw_table">
+        <thead><tr><th>ID</th><th>用户</th><th>评论内容</th><th>时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="zxw_commentTbody"><tr><td colspan="6" class="zxw_loading">数据加载中…</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="zxw_view" id="zxw_view_user">
+      <table class="zxw_table">
+        <thead><tr><th>ID</th><th>昵称</th><th>手机号</th><th>地区</th><th>等级</th><th>注册时间</th><th>操作</th></tr></thead>
+        <tbody id="zxw_userTbody"><tr><td colspan="7" class="zxw_loading">数据加载中…</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+<script src="js/douban.js"></script>
+<script src="js/mine.js"></script>
+<script>
+  // ============================================================
+  // 合并单页专用脚本：底部 Tabbar 切换三个 section
+  // 姓名：张曦文 | 2026-12-08 | Kimi-K3
+  // ============================================================
+
+  // 底部 Tabbar 点击：切换 section 并同步高亮
+  function zxw_spaPageSwitch(pageId) {
+    var pages = document.querySelectorAll('.zxw_page');
+    var tabs = document.querySelectorAll('#zxw_mainTabbar .zxw_tabItem');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('zxw_pageOn');
+    for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('zxw_tabOn');
+    document.getElementById(pageId).classList.add('zxw_pageOn');
+    // 高亮被点击的 Tab
+    for (var k = 0; k < tabs.length; k++) {
+      if (tabs[k].getAttribute('data-page') === pageId) tabs[k].classList.add('zxw_tabOn');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 初始化：给底部每个 Tab 绑定切换事件（「我」也先切到个人中心页，后台入口见个人中心页内链接）
+  function zxw_spaInitTabbar() {
+    var tabs = document.querySelectorAll('#zxw_mainTabbar .zxw_tabItem');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        var page = this.getAttribute('data-page');
+        zxw_spaPageSwitch(page);
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', zxw_spaInitTabbar);
+</script>
+
+</body>
+</html>

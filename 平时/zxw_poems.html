@@ -1,0 +1,177 @@
+<!--
+  作者：张曦文
+  建立时间：2026-12-04
+  使用大模型：Kimi-K3
+  功能名称：古诗卡片练习页（fetch 取 JSON 数据渲染）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古诗卡片 · fetch 数据渲染 · 张曦文</title>
+<style>
+  /* 全局重置与宣纸风背景 */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5efe3;
+    font-family: "Microsoft YaHei", "KaiTi", serif;
+    color: #3a2f22;
+    padding: 30px 16px 60px;
+  }
+  .zxw_wrap { max-width: 1000px; margin: 0 auto; }
+
+  /* 页头 */
+  .zxw_header { text-align: center; margin-bottom: 26px; }
+  .zxw_header h1 { font-size: 30px; color: #8b5e34; letter-spacing: 4px; }
+  .zxw_header p { color: #9a8a6f; font-size: 14px; margin-top: 8px; }
+
+  /* 工具按钮行 */
+  .zxw_toolbar { text-align: center; margin-bottom: 26px; }
+  .zxw_btn {
+    border: none; cursor: pointer; font-size: 16px; font-weight: bold;
+    padding: 11px 28px; border-radius: 24px; margin: 0 6px;
+    transition: transform .1s ease, box-shadow .2s ease;
+  }
+  .zxw_btn:hover { transform: translateY(-2px); }
+  .zxw_btnFetch { background: #8b5e34; color: #fff; box-shadow: 0 4px 10px rgba(139,94,52,.3); }
+  .zxw_btnClear { background: #fff; color: #8b5e34; border: 1px solid #d8c9b0; }
+
+  /* 状态提示 */
+  .zxw_tip { text-align: center; font-size: 14px; min-height: 22px; margin-bottom: 18px; color: #b0703a; }
+
+  /* 古诗卡片网格 */
+  .zxw_jlist {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none;
+  }
+  .zxw_card {
+    background: #fffdf8; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 6px 16px rgba(120, 90, 50, .12);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .zxw_card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(120, 90, 50, .2); }
+  .zxw_card img { width: 100%; height: 150px; object-fit: cover; display: block; background: #e8e0d0; }
+  .zxw_cover {
+    display: flex; align-items: center; justify-content: center;
+    height: 150px; font-size: 54px;
+    background: linear-gradient(135deg, #efe3cd, #dcc9a8);
+  }
+  .zxw_cardBody { padding: 14px 16px 18px; }
+  .zxw_cardBody h3 { font-size: 19px; color: #6b4423; margin-bottom: 8px; }
+  .zxw_cardBody p { font-size: 14px; line-height: 1.7; color: #5a4a35; }
+
+  /* 作者信息条 */
+  .zxw_authorBar {
+    max-width: 1000px; margin: 30px auto 0; text-align: center;
+    color: #a08c6a; font-size: 12px;
+  }
+
+  /* 响应式：窄屏改为两列/单列 */
+  @media (max-width: 820px) { .zxw_jlist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .zxw_jlist { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="zxw_wrap">
+
+  <!-- 页头 -->
+  <div class="zxw_header">
+    <h1>古 诗 卡 片</h1>
+    <p>优先从本地 Express 接口取 JSON；服务未启动时自动使用内置示例数据</p>
+  </div>
+
+  <!-- 工具按钮 -->
+  <div class="zxw_toolbar">
+    <button class="zxw_btn zxw_btnFetch" id="zxw_fetchBtn">获取古诗数据</button>
+    <button class="zxw_btn zxw_btnClear" id="zxw_clearBtn">清空</button>
+  </div>
+
+  <!-- 状态提示 -->
+  <div class="zxw_tip" id="zxw_tip">点击「获取古诗数据」开始 ↓</div>
+
+  <!-- 卡片挂载容器 -->
+  <ul class="zxw_jlist" id="zxw_jlist"></ul>
+
+</div>
+
+<!-- 作者信息条（界面可见） -->
+<div class="zxw_authorBar">
+  姓名：张曦文 | 学号：24002120320 | 时间：2026-12-04 | 大模型：Kimi-K3 | 功能名称：古诗卡片练习页
+</div>
+
+<script>
+  var zxw_list = document.getElementById('zxw_jlist');
+  var zxw_tip = document.getElementById('zxw_tip');
+
+  // 服务未启动时使用的内置示例数据
+  var zxw_fallbackPoems = [
+    { emoji: '🌙', title: '静夜思', content: '床前明月光，疑是地上霜。\n举头望明月，低头思故乡。' },
+    { emoji: '⛰️', title: '登鹳雀楼', content: '白日依山尽，黄河入海流。\n欲穷千里目，更上一层楼。' },
+    { emoji: '🌸', title: '春晓', content: '春眠不觉晓，处处闻啼鸟。\n夜来风雨声，花落知多少。' },
+    { emoji: '🌊', title: '望庐山瀑布', content: '日照香炉生紫烟，遥看瀑布挂前川。\n飞流直下三千尺，疑是银河落九天。' },
+    { emoji: '🌲', title: '鹿柴', content: '空山不见人，但闻人语响。\n返景入深林，复照青苔上。' },
+    { emoji: '🛶', title: '早发白帝城', content: '朝辞白帝彩云间，千里江陵一日还。\n两岸猿声啼不住，轻舟已过万重山。' }
+  ];
+
+  // 把一条古诗数据渲染成一张卡片并挂到列表
+  function zxw_renderCard(poem) {
+    var li = document.createElement('li');
+    li.className = 'zxw_card';
+
+    var cover = document.createElement('div');
+    cover.className = 'zxw_cover';
+    cover.textContent = poem.emoji || '📜';
+
+    var body = document.createElement('div');
+    body.className = 'zxw_cardBody';
+
+    var title = document.createElement('h3');
+    title.textContent = poem.title;
+
+    var content = document.createElement('p');
+    content.textContent = poem.content;
+
+    body.appendChild(title);
+    body.appendChild(content);
+    li.appendChild(cover);
+    li.appendChild(body);
+    zxw_list.appendChild(li);
+  }
+
+  // 清空已渲染的卡片
+  function zxw_clearCards() {
+    zxw_list.innerHTML = '';
+  }
+
+  // fetch 从本地接口取古诗数据并渲染（async/await 写法）
+  async function zxw_fetchPoems() {
+    zxw_tip.textContent = '正在请求 http://localhost:3004/api/poems …';
+    try {
+      var res = await fetch('http://localhost:3004/api/poems');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var poems = await res.json();          // ② 拆箱：响应体转对象数组
+      if (!Array.isArray(poems) || !poems.length) throw new Error('接口没有返回数据');
+      zxw_clearCards();
+      poems.forEach(function (p) { zxw_renderCard(p); });
+      zxw_tip.textContent = '成功渲染 ' + poems.length + ' 张古诗卡片 ✓';
+    } catch (err) {
+      // ③ 服务未启动时回退到内置数据，保证页面可用
+      zxw_clearCards();
+      zxw_fallbackPoems.forEach(function (p) { zxw_renderCard(p); });
+      zxw_tip.textContent = '本地接口未连接（' + err.message + '），已展示 ' +
+        zxw_fallbackPoems.length + ' 张内置示例卡片';
+    }
+  }
+
+  // 绑定按钮
+  document.getElementById('zxw_fetchBtn').addEventListener('click', zxw_fetchPoems);
+  document.getElementById('zxw_clearBtn').addEventListener('click', function () {
+    zxw_clearCards();
+    zxw_tip.textContent = '已清空，点击「获取古诗数据」重新加载';
+  });
+
+  // 打开页面即尝试加载，失败时展示内置示例
+  zxw_fetchPoems();
+</script>
+</body>
+</html>

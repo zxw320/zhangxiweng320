@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- 姓名：张曦文 | 学号：24002120320 | 时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f34e471d-dc5d-40da-b846-701a9cac0622
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接 · 星河视界</title>
+  <meta name="description" content="输入 MySQL 用户名与密码，测试后端数据库连接" />
+  <link rel="stylesheet" href="css/zxw_index.css" />
+  <link rel="stylesheet" href="css/zxw_database.css" />
+</head>
+<body>
+  <canvas id="zxwBgCanvas" class="zxw-bg-canvas" aria-hidden="true"></canvas>
+  <div class="zxw-aurora zxw-aurora--one" aria-hidden="true"></div>
+  <div class="zxw-aurora zxw-aurora--two" aria-hidden="true"></div>
+
+  <div class="zxw-page">
+    <header class="zxw-hero">
+      <a class="zxw_db_back" href="index.html">← 返回首页</a>
+      <p class="zxw-eyebrow">Database · MySQL 连接测试</p>
+      <h1 class="zxw-title zxw_db_title">数据库连接</h1>
+      <p class="zxw-desc">输入 MySQL 用户名与密码，由后端建立连接并返回服务器版本信息。默认参数来自服务端配置，可直接点击连接。</p>
+    </header>
+
+    <main class="zxw-main">
+      <section class="zxw_db_panel" aria-labelledby="zxwDbFormTitle">
+        <div class="zxw_db_panel_head">
+          <h2 class="zxw_db_panel_title" id="zxwDbFormTitle">连接信息</h2>
+          <span class="zxw_db_panel_tag">mysql2 · 8422</span>
+        </div>
+
+        <form class="zxw_db_form" id="zxwDbForm" novalidate>
+          <label class="zxw_db_switch" for="zxwDbUseDefault">
+            <input class="zxw_db_checkbox" id="zxwDbUseDefault" type="checkbox" checked />
+            <span class="zxw_db_switch_text">
+              使用服务端默认账号连接
+              <em class="zxw_db_switch_hint">账号密码取自 backend/.env，不会下发到浏览器</em>
+            </span>
+          </label>
+
+          <div class="zxw_db_field">
+            <label class="zxw_db_label" for="zxwDbUser">用户名</label>
+            <input
+              class="zxw_db_input"
+              id="zxwDbUser"
+              name="zxwDbUser"
+              type="text"
+              placeholder="请输入 MySQL 用户名"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="zxw_db_field">
+            <label class="zxw_db_label" for="zxwDbPassword">密码</label>
+            <input
+              class="zxw_db_input"
+              id="zxwDbPassword"
+              name="zxwDbPassword"
+              type="password"
+              placeholder="请输入 MySQL 密码"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="zxw_db_actions">
+            <button class="zxw_db_btn" id="zxwDbSubmit" type="submit">连接数据库</button>
+            <button class="zxw_db_btn zxw_db_btn--ghost" id="zxwDbReset" type="button">清空</button>
+          </div>
+        </form>
+
+        <!-- 连接状态提示：idle / loading / success / error -->
+        <div class="zxw_db_status" id="zxwDbStatus" data-state="idle" role="status" aria-live="polite">
+          等待连接，请输入用户名和密码后点击“连接数据库”。
+        </div>
+
+        <!-- 连接成功后的详细信息 -->
+        <dl class="zxw_db_result" id="zxwDbResult" hidden>
+          <div class="zxw_db_result_item">
+            <dt>主机</dt>
+            <dd id="zxwDbHostValue">-</dd>
+          </div>
+          <div class="zxw_db_result_item">
+            <dt>端口</dt>
+            <dd id="zxwDbPortValue">-</dd>
+          </div>
+          <div class="zxw_db_result_item">
+            <dt>用户名</dt>
+            <dd id="zxwDbUserValue">-</dd>
+          </div>
+          <div class="zxw_db_result_item">
+            <dt>MySQL 版本</dt>
+            <dd id="zxwDbVersionValue">-</dd>
+          </div>
+          <div class="zxw_db_result_item">
+            <dt>耗时</dt>
+            <dd id="zxwDbCostValue">-</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="zxw-footer">
+      <span>张曦文 · 24002120320</span>
+      <span class="zxw-footer-sep">/</span>
+      <span>高级网页设计课程作业 · 2026</span>
+    </footer>
+  </div>
+
+  <!-- 复用首页的背景动画与后端健康检查 -->
+  <script src="js/zxw_index.js"></script>
+  <script src="js/zxw_database.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!--
+  作者：张曦文
+  建立时间：2026-12-08
+  使用大模型：Kimi-K3
+  功能名称：豆瓣书影音后台管理页（数据看板/内容/评论/用户管理）
+-->
+<!--
+  姓名：张曦文 | 学号：24002120320 |
+  时间：2026-12-08 | 大模型：Kimi-K3
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豆瓣书影音 · 后台管理（张曦文 24002120320）</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="zxw_admin">
+
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="zxw_sidebar" id="zxw_sidebar">
+    <div class="zxw_brand">
+      <span class="zxw_logo">豆</span>
+      <span class="zxw_brandText">书影音后台</span>
+    </div>
+    <nav class="zxw_menu">
+      <a class="zxw_menuItem zxw_menuOn" data-view="dashboard"><span class="zxw_menuIcon">📊</span><span class="zxw_menuText">数据看板</span></a>
+      <a class="zxw_menuItem" data-view="content"><span class="zxw_menuIcon">📚</span><span class="zxw_menuText">内容管理</span></a>
+      <a class="zxw_menuItem" data-view="comment"><span class="zxw_menuIcon">💬</span><span class="zxw_menuText">评论审核</span></a>
+      <a class="zxw_menuItem" data-view="user"><span class="zxw_menuIcon">👤</span><span class="zxw_menuText">用户管理</span></a>
+      <a class="zxw_menuItem" href="index.html"><span class="zxw_menuIcon">📱</span><span class="zxw_menuText">返回前台</span></a>
+    </nav>
+    <div class="zxw_sidebarFoot">管理员：admin</div>
+    <button class="zxw_collapseBtn" id="zxw_collapseBtn" aria-expanded="true">◀</button>
+  </aside>
+
+  <!-- ===== 主区域 ===== -->
+  <main class="zxw_main">
+
+    <!-- 顶栏 -->
+    <header class="zxw_topbar">
+      <h1 class="zxw_pageTitle" id="zxw_pageTitle">数据看板</h1>
+      <span class="zxw_adminTag">张曦文 24002120320</span>
+    </header>
+
+    <!-- 视图1：数据看板 -->
+    <section class="zxw_view zxw_viewOn" id="zxw_view_dashboard">
+      <div class="zxw_statGrid" id="zxw_statGrid">
+        <!-- JS 渲染统计卡片 -->
+      </div>
+      <div class="zxw_panelBox">
+        <h2 class="zxw_boxTitle">近期内容动态</h2>
+        <div class="zxw_activityList" id="zxw_activityList">
+          <p class="zxw_loading">数据加载中…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图2：内容管理 -->
+    <section class="zxw_view" id="zxw_view_content">
+      <div class="zxw_toolbar">
+        <input type="text" class="zxw_searchInput" id="zxw_contentSearch" placeholder="搜索内容标题…">
+        <button class="zxw_btn zxw_btnPrimary" id="zxw_contentAdd">＋ 新增内容</button>
+      </div>
+      <table class="zxw_table">
+        <thead>
+          <tr><th>ID</th><th>标题</th><th>类型</th><th>评分</th><th>状态</th><th>发布日期</th><th>操作</th></tr>
+        </thead>
+        <tbody id="zxw_contentTbody">
+          <tr><td colspan="7" class="zxw_loading">数据加载中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 视图3：评论审核 -->
+    <section class="zxw_view" id="zxw_view_comment">
+      <div class="zxw_toolbar">
+        <span class="zxw_tip">待审核评论将优先置顶显示</span>
+      </div>
+      <table class="zxw_table">
+        <thead>
+          <tr><th>ID</th><th>用户</th><th>评论内容</th><th>时间</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="zxw_commentTbody">
+          <tr><td colspan="6" class="zxw_loading">数据加载中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 视图4：用户管理 -->
+    <section class="zxw_view" id="zxw_view_user">
+      <table class="zxw_table">
+        <thead>
+          <tr><th>ID</th><th>昵称</th><th>手机号</th><th>地区</th><th>等级</th><th>注册时间</th><th>操作</th></tr>
+        </thead>
+        <tbody id="zxw_userTbody">
+          <tr><td colspan="7" class="zxw_loading">数据加载中…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
